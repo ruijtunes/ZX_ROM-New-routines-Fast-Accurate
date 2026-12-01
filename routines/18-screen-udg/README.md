@@ -17,4 +17,4 @@ SCREEN\$ (x,y) gives the character that is printed at line x and column y. It kn
 
 ## License
 
-CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).
+Free to use. Credit: Andrew Owen (OpenSE BASIC, GPL v2) for the idea of the UDGs in SCREEN$ (the code is new).

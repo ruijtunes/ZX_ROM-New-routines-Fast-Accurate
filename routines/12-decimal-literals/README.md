@@ -17,4 +17,4 @@ DEC-TO-FP converts a decimal literal such as 3.6 or 5.81608357 into the five-byt
 
 ## License
 
-CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [license](../../licenses/CC-BY-NC-4.0.txt) and the [notice](../../NOTICE.md)).

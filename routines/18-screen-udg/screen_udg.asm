@@ -2,7 +2,7 @@
 ; SCREEN$ recognises the UDGs
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: the end of the search of SCREEN$ (S-SCRN$-S)
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
+; Author: ruijtunes (github.com/ruijtunes)   Free to use
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; The entry points of the 1982 ROM are kept.
 ; ---------------------------------------------------------------------------

@@ -2,7 +2,7 @@
 
 Faster and more accurate replacements for routines of the ZX Spectrum 48K ROM: graphics (PLOT, CIRCLE, DRAW arcs), arithmetic (SQR, ABS/NEGATE, integer powers, RND, EXP, LN, SIN/COS/TAN/ATN, the multiplication loop, INT, decimal literals, a new addition and a tolerant comparison), SCREEN$ that recognises the UDGs, a faster POINTERS, corrections of errors of the 1982 ROM and a letter-by-letter editor with a tokenizer.
 
-Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The chapters of the *New ZX Spectrum ROM Reference Manual* that explain the routines will be added folder by folder; [`routines/02-draw-arc`](routines/02-draw-arc) already has its chapter, as a sample.
+Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The chapters of the *New ZX Spectrum ROM Reference Manual* that explain the routines will be added folder by folder; [`routines/02-draw-arc`](routines/02-draw-arc) and [`routines/05-sqr`](routines/05-sqr) already have theirs.
 
 > Status: all the measurements were made in an emulator of the Z80 with the ROM in place; none was repeated on real hardware. The entry points of the 1982 ROM are kept.
 

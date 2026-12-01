@@ -2,7 +2,7 @@
 ; DRAW x,y,angle: circular arcs
 ; ZX Spectrum 48K ROM replacement routine
 ; Replaces: DR-3-PRMS and the arc routine of the 1982 ROM (291 bytes)
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 

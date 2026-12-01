@@ -2,7 +2,7 @@
 
 ## What is published
 
-Only the new routines written for this project, with a short description of each, and chapter 3 of the reference manual (DRAW) as a sample. The full ROM source, the compiled ROM, the rest of the reference manual and the test scripts are not published.
+Only the new routines written for this project, with a short description of each, and chapters 3 (DRAW) and 6 (SQR) of the reference manual. The full ROM source, the compiled ROM, the other chapters of the reference manual and the test scripts are not published.
 
 ## The original ROM and its descendants
 
@@ -19,7 +19,7 @@ The ZX Spectrum 48K ROM is the work of Sinclair Research (Steve Vickers and John
 
 ## Licenses
 
-The routines marked `License: CC BY-NC 4.0` in their files are the ones developed for this project (the new editor, the arcs of DRAW, the square root, the integer powers, the polynomials and the new algorithms of EXP, LN, SIN, COS and ATN, the decimal literals, the multiplication loop, the new addition, the tolerant comparison, SCREEN$ with the UDGs and POINTERS). Any commercial use of them (including the inclusion in a product that is sold) needs the written permission of the author. The other routines, and the ones marked *Free to use*, have no license: they are free to use, keeping the credits above.
+The routines marked `License: CC BY-NC 4.0` in their files are the ones developed for this project (the arcs of DRAW, the square root, the integer powers, the polynomials and the new algorithms of EXP, LN, SIN, COS and ATN, the decimal literals, the multiplication loop, the new addition, the tolerant comparison and POINTERS). Any commercial use of them (including the inclusion in a product that is sold) needs the written permission of the author. The text of the license is in [`licenses/CC-BY-NC-4.0.txt`](licenses/CC-BY-NC-4.0.txt). The other routines, and the ones marked *Free to use*, have no license: they are free to use, keeping the credits above.
 
 ## No warranty
 

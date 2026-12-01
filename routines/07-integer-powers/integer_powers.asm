@@ -2,7 +2,7 @@
 ; Integer powers by squaring
 ; ZX Spectrum 48K ROM replacement routine
 ; Replaces: TO-POWER for integer exponents (the 1982 ROM computes every power through LN and EXP)
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 ; Editor: letter-by-letter keywords and the tokenizer
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: The K mode of the keyboard decoding (keyword tables) and the keyword-from-key path of the editor
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
+; Author: ruijtunes (github.com/ruijtunes)   Free to use
 ; The labels (label_XXXX) are those of the standard ROM disassembly; the routine
 ; assembles inside the ROM source (sjasmplus).
 ; Credit: Andrew Owen (OpenSE BASIC, GPL v2): the key assignments SYM+Q/E/W and SYM+digit in E mode follow OpenSE BASIC; the code is new.

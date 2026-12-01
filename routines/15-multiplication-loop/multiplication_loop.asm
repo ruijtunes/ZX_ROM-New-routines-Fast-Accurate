@@ -2,7 +2,7 @@
 ; Multiplication: a loop one byte at a time
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: The 33-step loop of MULTIPLY
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
 ; The labels (label_XXXX) are those of the standard ROM disassembly; the routine
 ; assembles inside the ROM source (sjasmplus).
 ; ---------------------------------------------------------------------------

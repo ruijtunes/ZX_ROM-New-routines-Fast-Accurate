@@ -19,4 +19,4 @@ Compared with the original ROM, listings from books and magazines can be typed a
 
 ## License
 
-CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).
+Free to use. Credit: Andrew Owen (OpenSE BASIC, GPL v2) for the key assignments SYMBOL SHIFT + Q, E, W and the symbols of the digit keys in extended mode (the behavior only; the code is new).

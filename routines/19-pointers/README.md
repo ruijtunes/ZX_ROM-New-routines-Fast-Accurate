@@ -17,4 +17,4 @@ POINTERS is the routine that MAKE-ROOM and RECLAIM call to correct the system po
 
 ## License
 
-CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [license](../../licenses/CC-BY-NC-4.0.txt) and the [notice](../../NOTICE.md)).
