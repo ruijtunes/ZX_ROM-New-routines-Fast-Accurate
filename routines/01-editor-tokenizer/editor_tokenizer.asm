@@ -1,7 +1,6 @@
 ; ---------------------------------------------------------------------------
 ; Editor: letter-by-letter keywords and the tokenizer
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $38F1-$39EA, $3C97-$3CBC, $3C47-$3C62, $38D8-$38E7   (332 bytes)
 ; Replaces: The K mode of the keyboard decoding (keyword tables) and the keyword-from-key path of the editor
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
 ; The labels (label_XXXX) are those of the standard ROM disassembly; the routine
@@ -29,7 +28,7 @@ label_3CDD:
 ;   pressed - and only for a program line or a direct command, never for INPUT -
 ;   the words of the line are replaced by their tokens, once, before the syntax
 ;   check.  VAL and VAL$ do the same with their string.  The words are looked up in
-;   the token table of the ROM at $0095, so there is no table of its own.
+;   the token table of the ROM, so there is no table of its own.
 ;
 ;   A word is turned into a token when
 ;     - it starts where a word can start: not inside a string, not after REM,

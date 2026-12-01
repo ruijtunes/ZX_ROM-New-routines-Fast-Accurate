@@ -1,10 +1,9 @@
 ; ---------------------------------------------------------------------------
 ; CIRCLE: integer midpoint algorithm
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $2320-$2354, $238E-$23F6   (158 bytes)
-; Replaces: CIRCLE at $2320
+; Replaces: CIRCLE
 ; Author: ruijtunes (github.com/ruijtunes)   License: Free to use
-; The routine assembles inside the ROM source (sjasmplus) at the addresses given here.
+; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 
 ;
@@ -33,7 +32,7 @@ label_2320:
 
         jr      label_22DC
 
-;;; C-R-GRE-1  71 bytes ($233B  $2381)
+;;; C-R-GRE-1  71 bytes
 label_233B:
        call   label_2314	; STK_TO_A      ;  A = radius
        EX AF,AF'

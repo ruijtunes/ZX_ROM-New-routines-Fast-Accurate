@@ -1,9 +1,8 @@
 ; ---------------------------------------------------------------------------
 ; RND: integer generator
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $25F8-$2624   (45 bytes)
-; Replaces: RND (S-RND) at $25F8
-; The routine assembles inside the ROM source (sjasmplus) at the addresses given here.
+; Replaces: RND (S-RND)
+; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 
 ;************************************************************************************->

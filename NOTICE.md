@@ -2,7 +2,7 @@
 
 ## What is published
 
-Only the new routines written for this project, with a short description of each. The full ROM source, the compiled ROM, the reference manual and the test scripts are not published.
+Only the new routines written for this project, with a short description of each, and chapter 3 of the reference manual (DRAW) as a sample. The full ROM source, the compiled ROM, the rest of the reference manual and the test scripts are not published.
 
 ## The original ROM and its descendants
 

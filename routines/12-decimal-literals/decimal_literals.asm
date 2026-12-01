@@ -1,7 +1,6 @@
 ; ---------------------------------------------------------------------------
 ; Decimal literals rounded once
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $2CD8-$2CE2, $3BD3-$3BE9, $3CBD-$3CD7   (61 bytes)
 ; Replaces: The conversion of the digits of a number (DEC-TO-FP)
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
 ; The labels (label_XXXX) are those of the standard ROM disassembly; the routine

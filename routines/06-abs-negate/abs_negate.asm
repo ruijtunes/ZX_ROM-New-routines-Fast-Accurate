@@ -1,14 +1,13 @@
 ; ---------------------------------------------------------------------------
 ; ABS and NEGATE
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $346A-$3491   (40 bytes)
-; Replaces: ABS ($346A) and NEGATE ($346E)
+; Replaces: ABS and NEGATE
 ; Author: ruijtunes (github.com/ruijtunes)   License: Free to use
-; The routine assembles inside the ROM source (sjasmplus) at the addresses given here.
+; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 
 label_346A:
-	jr	ABS_BODY	; the body is placed after negate, so that negate keeps its address $346E
+	jr	ABS_BODY	; the body is placed after negate, so that negate keeps its entry point
 	DEFB	$FF, $FF	; (2 free bytes)
 
 ;   Unary so on entry HL points to last value, DE to STKEND.  Both are preserved.
