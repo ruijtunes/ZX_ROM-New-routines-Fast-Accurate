@@ -17,4 +17,4 @@ SCREEN\$ (x,y) gives the character that is printed at line x and column y. It kn
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

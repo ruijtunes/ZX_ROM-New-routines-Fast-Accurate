@@ -17,4 +17,4 @@ Two numbers that differ by a few ulp now compare as equal. The exact addition of
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

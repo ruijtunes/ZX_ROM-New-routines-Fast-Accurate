@@ -17,4 +17,4 @@ MULTIPLY spends two thirds of its time in one loop of 33 steps, and the multipli
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

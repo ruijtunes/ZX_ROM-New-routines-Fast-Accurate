@@ -17,4 +17,4 @@ EXP is 31% faster (about 145,000 T-states become about 100,000) and its maximum 
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

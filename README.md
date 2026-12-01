@@ -44,13 +44,11 @@ sjasmplus --lst=zxrom.lst rom.asm
 
 ## Credits
 
-- Random numbers: the generator of the SAM Coupé ROM v3.0 by Dr. Andy Wright, who in 2008 allowed all his ROMs to be freely redistributed.
-- Square root: Júlia's Regression, by Júlia Helena Pimenta Ferreira and her mathematics teacher Frederico Ferreira.
-- Decimal literals: the `DIVISOR` routine (10^f), on which the new conversion relies, comes from the Looking Glass ROM and the Gosh Wonderful ROM, both by Geoff Wearmouth.
+- Random numbers: Dr. Andy Wright (SAM Coupé ROM v3.0), who in 2008 allowed all his SAM Coupé ROMs to be freely redistributed.
+- Square root: Júlia Helena Pimenta Ferreira and Frederico Ferreira (Júlia's Regression).
+- Decimal literals: Geoff Wearmouth (author of the Gosh Wonderful ROM, GW03, and of the Looking Glass ROM, LG18): the `DIVISOR` routine (10^f) on which the new conversion relies.
+- Editor keys and SCREEN$ with the UDGs: Andrew Owen (OpenSE BASIC, GPL v2): the key assignments SYMBOL SHIFT + Q, E, W (LOAD, RUN, CODE), the symbols of the digit keys in extended mode and the idea of the UDGs in SCREEN$; only the behavior was adopted, the code is new.
 - Circle: the midpoint (Bresenham-style) circle algorithm.
-- Editor keys: the assignments SYMBOL SHIFT + Q, E, W (LOAD, RUN, CODE) and the symbols of the digit keys in extended mode follow OpenSE BASIC by Andrew Owen (Source Solutions, GPL v2); only the behavior was adopted.
-- SCREEN$ and the UDGs: the idea is from OpenSE BASIC by Andrew Owen; the code is new.
-- The small changes of EXCHANGE, STR-&-NO and the semitone table of BEEP: the ideas are also in the zx82 ROM source; the code is not copied.
+- Small changes of the calculator and of BEEP: the zx82 ROM source; the ideas only, the code is not copied.
+- The original ROM: Sinclair Research (Steve Vickers and John Grant); the annotated disassembly: Dr. Ian Logan and Dr. Frank O'Hara.
 - See [NOTICE.md](NOTICE.md) for the third-party material and the position about the original ROM.
-
-

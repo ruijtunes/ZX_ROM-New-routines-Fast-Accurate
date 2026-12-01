@@ -17,4 +17,4 @@ PLOT-SUB, the routine that sets one pixel, is used by PLOT and by DRAW-LINE, so 
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use.

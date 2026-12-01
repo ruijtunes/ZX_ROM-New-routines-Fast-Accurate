@@ -17,4 +17,4 @@ The new ROM replaces the CIRCLE routine with an integer algorithm. The 1982 CIRC
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use.

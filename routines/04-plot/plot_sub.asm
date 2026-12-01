@@ -2,7 +2,7 @@
 ; PLOT-SUB: a lookup table for the pixel mask
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: PLOT-SUB
-; Author: ruijtunes (github.com/ruijtunes)   License: Free to use
+; Author: ruijtunes (github.com/ruijtunes)   Free to use
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 

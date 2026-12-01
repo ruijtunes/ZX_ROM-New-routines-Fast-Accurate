@@ -17,4 +17,4 @@ SIN and COS are 2.0 and 2.1 times faster, TAN 2.4 times, ATN 2.5 to 2.6 times, a
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

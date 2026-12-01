@@ -12,4 +12,4 @@ The 1982 ROM contains a number of known errors, cataloged in several published l
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use.

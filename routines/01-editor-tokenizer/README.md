@@ -19,4 +19,4 @@ Compared with the original ROM, listings from books and magazines can be typed a
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

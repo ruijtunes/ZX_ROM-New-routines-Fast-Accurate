@@ -315,4 +315,4 @@ Table 3.4 summarizes the deliberate differences between the 1982 and new impleme
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

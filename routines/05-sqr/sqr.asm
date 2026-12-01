@@ -3,7 +3,7 @@
 ; ZX Spectrum 48K ROM replacement routine 
 ; Replaces: SQR (it was x ** 0.5)
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
-; The routine ; assembles inside the ROM source (sjasmplus) at the addresses given here.
+; The routine assembles inside the ROM source (sjasmplus).
 ; ---------------------------------------------------------------------------
 
 ; THE 'SQUARE ROOT' FUNCTION  (Offset $28: 'sqr')

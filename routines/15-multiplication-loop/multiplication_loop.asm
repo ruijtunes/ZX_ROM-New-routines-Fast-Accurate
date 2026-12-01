@@ -4,7 +4,7 @@
 ; Replaces: The 33-step loop of MULTIPLY
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
 ; The labels (label_XXXX) are those of the standard ROM disassembly; the routine
-; assembles inside the ROM source (sjasmplus) at the addresses given here.
+; assembles inside the ROM source (sjasmplus).
 ; ---------------------------------------------------------------------------
 
 ; THE LOOP OF THE MULTIPLICATION, ONE BYTE OF THE MULTIPLIER AT A TIME  (Chapter 18)

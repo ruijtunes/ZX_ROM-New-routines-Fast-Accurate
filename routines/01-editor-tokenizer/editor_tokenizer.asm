@@ -4,8 +4,8 @@
 ; Replaces: The K mode of the keyboard decoding (keyword tables) and the keyword-from-key path of the editor
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
 ; The labels (label_XXXX) are those of the standard ROM disassembly; the routine
-; assembles inside the ROM source (sjasmplus) at the addresses given here.
-; Credit: key assignments (SYM+Q/E/W, SYM+digit in E mode) follow OpenSE BASIC by Andrew Owen (GPL v2); the code is new.
+; assembles inside the ROM source (sjasmplus).
+; Credit: Andrew Owen (OpenSE BASIC, GPL v2): the key assignments SYM+Q/E/W and SYM+digit in E mode follow OpenSE BASIC; the code is new.
 ; ---------------------------------------------------------------------------
 
 label_3CDD:

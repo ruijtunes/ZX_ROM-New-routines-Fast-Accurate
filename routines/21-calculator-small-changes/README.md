@@ -40,4 +40,4 @@ The three ideas (EXCHANGE, STR-&-NO, the table) are also in the `zx82` ROM sourc
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use.

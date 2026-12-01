@@ -17,4 +17,4 @@ INT is now 13 bytes of Z80 code: a zero or a small integer is returned as it is,
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use.

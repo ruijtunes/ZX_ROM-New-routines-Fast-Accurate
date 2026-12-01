@@ -17,4 +17,4 @@ LN takes about 71,000 T-states instead of 229,000, 69% less, with the accuracy o
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

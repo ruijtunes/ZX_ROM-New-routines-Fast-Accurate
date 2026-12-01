@@ -2,7 +2,7 @@
 ; Calculator literal $3C: multiply by 2
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: The pair duplicate, addition ($31 $0F) used wherever a value is doubled
-; Author: ruijtunes (github.com/ruijtunes)   License: Free to use
+; Author: ruijtunes (github.com/ruijtunes)   Free to use
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 

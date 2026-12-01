@@ -17,4 +17,4 @@ The new SQR takes 111 bytes and averages 15,808 T-states (4.5 ms at 3.5 MHz), 24
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+CC BY-NC 4.0 (see the [LICENSE](../../LICENSE) file and the [notice](../../NOTICE.md)).

@@ -2,7 +2,7 @@
 ; POINTERS: the adjustment of the system pointers
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: POINTERS (called by MAKE-ROOM and RECLAIM)
-; Author: ruijtunes (github.com/ruijtunes)   License: Free to use
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; The entry points of the 1982 ROM are kept.
 ; ---------------------------------------------------------------------------

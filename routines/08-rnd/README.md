@@ -17,4 +17,4 @@ RND now uses an integer routine instead of the floating-point calculator. The ge
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use. Credit: Dr. Andy Wright (SAM Coupé ROM v3.0), who in 2008 allowed all his SAM Coupé ROMs to be freely redistributed; the credit has to be kept.

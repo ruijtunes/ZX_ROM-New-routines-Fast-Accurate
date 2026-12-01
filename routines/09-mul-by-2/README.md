@@ -17,4 +17,4 @@ The calculator has a new literal, \$3C, that multiplies the number on top of the
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use.

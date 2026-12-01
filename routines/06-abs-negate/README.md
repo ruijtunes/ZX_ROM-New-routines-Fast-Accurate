@@ -17,4 +17,4 @@ The routines ABS and NEGATE were rewritten in the same 40-byte slot and now take
 
 ## License
 
-Free to use (see the [notice](../../NOTICE.md)).
+Free to use.
