@@ -1,10 +1,9 @@
 ; ---------------------------------------------------------------------------
 ; DRAW x,y,angle: circular arcs
 ; ZX Spectrum 48K ROM replacement routine
-; ROM address range(s): $2355-$2381, $23F7-$23FF, $2408-$24B6   (229 bytes)
 ; Replaces: DR-3-PRMS and the arc routine of the 1982 ROM (291 bytes)
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
-; The routine assembles inside the ROM source (sjasmplus) at the addresses given here.
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
+; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 
 DR_3_PRMS:

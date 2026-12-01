@@ -1,12 +1,11 @@
 ; ---------------------------------------------------------------------------
 ; Decimal literals rounded once
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $2CD8-$2CE2, $3BD3-$3BE9, $3CBD-$3CD7   (61 bytes)
 ; Replaces: The conversion of the digits of a number (DEC-TO-FP)
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
 ; The labels (label_XXXX) are those of the standard ROM disassembly; the routine
-; assembles inside the ROM source (sjasmplus) at the addresses given here.
-; Credit: the DIVISOR routine (10^f), called from here, comes from the Looking Glass ROM and the Gosh Wonderful ROM, both by Geoff Wearmouth.
+; assembles inside the ROM source (sjasmplus).
+; Credit: the DIVISOR routine (10^f), called from here, is by Geoff Wearmouth (author of the Gosh Wonderful ROM, GW03, and of the Looking Glass ROM, LG18).
 ; ---------------------------------------------------------------------------
 
 ; ---- DEC_DIV: D = 10^f counted from CH-ADD (the first fraction digit), then divides the stack top by D

@@ -1,10 +1,9 @@
 ; ---------------------------------------------------------------------------
 ; INT and FP-TO-BC / FP-TO-A
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $36AF-$36BB, $3772-$377F, $2DA2-$2DAC, $2CE3-$2CEA, $3ADF-$3AF2, $3BEA-$3BFA   (83 bytes)
-; Replaces: INT ($36AF), FP-TO-BC ($2DA2) and FP-TO-A ($2DD5)
-; Author: ruijtunes (github.com/ruijtunes)   License: Free to use
-; The routine assembles inside the ROM source (sjasmplus) at the addresses given here.
+; Replaces: INT, FP-TO-BC and FP-TO-A
+; Author: ruijtunes (github.com/ruijtunes)   Free to use
+; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 
 ; FPBC_OLD: the old rounding (x + 1/2, then INT) for negative numbers and for numbers of 32768 or more

@@ -1,14 +1,13 @@
 ; ---------------------------------------------------------------------------
 ; SQR: Júlia's method plus one Newton step
 ; ZX Spectrum 48K ROM replacement routine 
-; ROM address range(s): $384A-$3850, $386E-$38D7   (113 bytes)
-; Replaces: SQR at $384A (it was x ** 0.5)
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
-; The routine ; assembles inside the ROM source (sjasmplus) at the addresses given here.
+; Replaces: SQR (it was x ** 0.5)
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
+; The routine assembles inside the ROM source (sjasmplus).
 ; ---------------------------------------------------------------------------
 
 ; THE 'SQUARE ROOT' FUNCTION  (Offset $28: 'sqr')
-;   The entry stays at $384A, in the 7 bytes of the original routine (which went into to-power):
+;   The entry stays, in the 7 bytes of the original routine (which went into to-power):
 ;   re-stack, fetch the exponent, test for zero and jump to the rest of the routine, which starts
 ;   at SQR_REST with the RET Z of that test.
 SQR:
@@ -26,7 +25,7 @@ SQR:
 ;   Newton-Raphson loop with its iteration counter and its toggle.  Uses calculator mem-3 (the original routine, through LN and EXP, wrote mem-0 to mem-3).
 
 SQR_REST:
-         RET Z             ; return if so - with zero on the stack (A = e, flags set at the entry, $384A)
+         RET Z             ; return if so - with zero on the stack (A = e, flags set at the entry)
 
 ; --- 1. Read the mantissa as x' = M + F/65536 and work out the exponent ----
 

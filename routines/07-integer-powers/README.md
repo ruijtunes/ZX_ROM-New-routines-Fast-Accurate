@@ -1,24 +1,20 @@
-# Integer powers by squaring
+# Integer powers
 
-**ROM address range:** $3A6C-$3AAB  
-**Size of the ranges:** 64 bytes (including the padding inside them)  
 **Replaces:** TO-POWER for integer exponents (the 1982 ROM computes every power through LN and EXP)  
-**Manual:** chapter 8 of the *New ZX Spectrum ROM Reference Manual* (summary below)
+**Manual:** chapter 7 of the *New ZX Spectrum ROM Reference Manual* (not published yet).
 
 ## Summary
 
-For an integer exponent n with 1 <= |n| <= 64 the new routine, `IPOW` (64 bytes), computes the power by repeated squaring, and the original TO-POWER, shared and untouched, handles every other case. Negative exponents use the reciprocal. Negative bases, which raised an error in the original, now work.
+The power operator ^ has a fast path, IPOW, for an integer exponent n with 1 ≤ \|n\| ≤ 64. It computes xⁿ by repeated squaring, and 1/x^\|n\| for a negative n. Positive exponents are 10 to 27 times faster and negative ones 8 to 17 times faster. Negative bases now work: (−2)^3 is −8, where the 1982 ROM gives report A. The exponent 0.5 is sent to SQR (see Chapter 6): X^0.5 is 22 times faster and its error falls from 3.0 to 1.3 units. Every other exponent goes to the general power, which computes EXP(y · LN x) in about 174,000 T-states (376,000 in 1982).
 
-## Results
+## Result
 
-- Up to 37 times faster than the original (10,008 T-states for |n| from 1 to 8, against about 371,800).
-- The error is much smaller: rms 0.6 to 4.9 ulp against 9 to 13 for the original.
-- The limit of 64 is where the error of the squares grows past that of LN/EXP.
+- 10 to 27 times faster for positive exponents; X^0.5 through SQR; negative bases work
 
 ## Code
 
-[`integer_powers.asm`](integer_powers.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus), at the addresses above.
+[`integer_powers.asm`](integer_powers.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.
 
 ## License
 
-CC BY-NC 4.0: free to use and adapt with credit; commercial use needs written permission. See the [LICENSE](../../LICENSE) and [NOTICE](../../NOTICE.md).
+CC BY-NC 4.0 (see the [license](../../licenses/CC-BY-NC-4.0.txt) and the [notice](../../NOTICE.md)).

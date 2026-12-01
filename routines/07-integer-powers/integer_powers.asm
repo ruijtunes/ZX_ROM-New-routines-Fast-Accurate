@@ -1,10 +1,9 @@
 ; ---------------------------------------------------------------------------
 ; Integer powers by squaring
 ; ZX Spectrum 48K ROM replacement routine
-; ROM address range(s): $3A6C-$3AAB   (64 bytes)
 ; Replaces: TO-POWER for integer exponents (the 1982 ROM computes every power through LN and EXP)
-; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see LICENSE)
-; The routine assembles inside the ROM source (sjasmplus) at the addresses given here.
+; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
+; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 
 ; ----------------------------------------------------------------------------
@@ -15,7 +14,7 @@
 ;   multiplication per bit set (about 2 to 6 times faster than n multiplications);
 ;   for a negative n the result is inverted at the end (1/r), about 8 to 18 times faster than LN/EXP.
 ;   The result is exact when it fits in 32 bits, and negative bases work ((-2)^3 = -8).  Anything else (n = 0,
-;   |n| > 64, a fraction, or a number in floating-point form) goes on to the old TO-POWER at $3851, untouched.
+;   |n| > 64, a fraction, or a number in floating-point form) goes on to the old TO-POWER, untouched.
 ;   Entry: HL -> X, DE -> Y (as for every binary operation).  Uses calculator mem-0 and the ROM's INT-FETCH.
 ;   Above 64 the error of the squares grows with n (up to 86 ulp at 255), so those go to LN/EXP as before.
 

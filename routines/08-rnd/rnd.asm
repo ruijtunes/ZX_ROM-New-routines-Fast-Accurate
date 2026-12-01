@@ -1,16 +1,14 @@
 ; ---------------------------------------------------------------------------
 ; RND: integer generator
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; ROM address range(s): $25F8-$2624   (45 bytes)
-; Replaces: RND (S-RND) at $25F8
-; The routine assembles inside the ROM source (sjasmplus) at the addresses given here.
+; Replaces: RND (S-RND)
+; Free to use. Credit: Dr. Andy Wright (SAM Coupé ROM v3.0); in 2008 he allowed all his SAM Coupé ROMs to be freely redistributed.
+; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; ---------------------------------------------------------------------------
 
 ;************************************************************************************->
-; RND based on SAM Coupe ROM 3.0 Last official release, source code on github https://github.com/simonowen/samrom/tree/master
-; SAM ROM by (Andrew J.A. Wright 1989-90); Dr. Andy Wright
-; In 2008, he granted permission for all of his SAM Coupe titles and ROMs to be freely redistributed
-; Dr. Wright was known for developing and selling BetaBASIC
+; RND is based on the SAM Coupé ROM v3.0 (Andrew J.A. Wright, 1989-90), source at github.com/simonowen/samrom
+; Credit: Dr. Andy Wright (SAM Coupé ROM v3.0); in 2008 he allowed all his SAM Coupé ROMs to be freely redistributed.
 ; This RND implementation is much faster than the original ZX Spectrum implementation (more than 5x) using only integer operations
 ;***************************************************************************************
 
