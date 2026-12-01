@@ -1,5 +1,5 @@
 ; ---------------------------------------------------------------------------
-; SQR: Júlia's method plus one Newton step
+; SQR: Júlia's progression, a straight line and one Newton step
 ; ZX Spectrum 48K ROM replacement routine 
 ; Replaces: SQR (it was x ** 0.5)
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
@@ -19,8 +19,8 @@ SQR:
 	JR	SQR_REST		; to the RET Z that completes the test
 
 
-; THE 'SQUARE ROOT' FUNCTION   (Offset $28: 'sqr')   - Julia's method + one Newton-Raphson step, 111 bytes
-;   sqr x ~ n + (x - n^2)/(2n+1) (Julia's regression, in integer arithmetic) followed by ONE
+; THE 'SQUARE ROOT' FUNCTION   (Offset $28: 'sqr')   - Julia's progression + linear interpolation + one Newton-Raphson step, 111 bytes
+;   sqr x ~ n + (x - n^2)/(2n+1) (linear interpolation between n^2 and (n+1)^2, in integer arithmetic) followed by ONE
 ;   Newton-Raphson step.  Replaces the original routine (x ** 0.5 through to-power) and the
 ;   Newton-Raphson loop with its iteration counter and its toggle.  Uses calculator mem-3 (the original routine, through LN and EXP, wrote mem-0 to mem-3).
 
@@ -79,7 +79,7 @@ SQ_LOOP:     INC BC
          OR E
          JR Z,SQ_EXACT        ; x' = n^2 exactly
 
-; --- 4. Julia's regression:  Q = INT((x' - n^2) * 65536 / (2n+1)) ---------
+; --- 4. Linear interpolation:  Q = INT((x' - n^2) * 65536 / (2n+1)) ---------
 ;     Restoring division of HL:DE by BC. HL < BC, so the quotient has
 ;     16 bits; they are shifted into DE as the dividend bits move out.
 

@@ -1,4 +1,4 @@
-# SQR: Júlia’s method plus one Newton step
+# SQR: Júlia’s progression, a straight line and one Newton step
 
 **Replaces:** SQR (it was x ** 0.5)  
 **Manual:** chapter 6 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3 and 6 are published; the other chapters are not published yet.
@@ -14,12 +14,12 @@ The new SQR takes 111 bytes and averages 15,808 T-states (4.5 ms at 3.5 MHz), 24
 The 1982 ROM has no square-root routine of its own: SQR x is EXP(0.5 · LN x), through the general power routine \[15\]. It costs about 380,000 T-states for an exact square and carries the rounding errors of both functions. The new routine has three steps:
 
 - Júlia’s progression finds the integer part of the root. It is the sum of odd numbers, n² + n + (n + 1) = (n + 1)², in the form created at age 11 by Júlia Helena Pimenta Ferreira, from Belo Horizonte (Brazil), and formalized with her mathematics teacher, Frederico Ferreira, as the “Regressão de Júlia”.
-- Júlia’s regression adds a last approximation between the two squares that surround x. It is computed in integers on the Z80 and gives about 5 digits (relative error 7.6E-6, about 17 bits).
+- A straight line between the two squares that surround x gives the next digits: sqrt(x) ≈ n + (x − n²)/(2n + 1), plain linear interpolation. The denominator 2n + 1 is the odd number that the progression has just added. It is computed in integers on the Z80 and gives about 5 digits (relative error 7.6E-6, about 17 bits).
 - One Newton-Raphson step brings the root to the full precision of the 40-bit format.
 
 Zero returns zero and a negative argument gives report A, as before. An exact square leaves after the progression, with no division and no Newton step, and comes out exact.
 
-Why one step is enough. Newton’s step doubles the number of correct bits. From the 17 bits of Júlia’s regression one step gives about 34, more than the 32 of the mantissa. A first guess made only from the exponent, the usual choice, has about 1 bit and needs five steps (1, 2, 4, 8, 16, 32 bits).
+Why one step is enough. Newton’s step doubles the number of correct bits. From the 17 bits of the straight line one step gives about 34, more than the 32 of the mantissa. A first guess made only from the exponent, the usual choice, has about 1 bit and needs five steps (1, 2, 4, 8, 16, 32 bits).
 
 ## 6.3 Newton-Raphson and the Spectrum
 
@@ -27,7 +27,7 @@ The Newton-Raphson method, new guess = (guess + x/guess)/2, finds a square root 
 
 The price is visible. The original Spectrum routines get the root of 25 slightly wrong, and that the Commodore 64, which also computes x^0.5 through its power routine, gets the root of 9 slightly wrong \[9\].
 
-This ROM keeps Newton’s step and changes the starting point. A better start is cheaper than more iterations: Júlia’s progression and regression run in integers and replace four of the five divisions that a start from the exponent would need. There is an irony in this: in 1982 SQR was X^0.5, computed through LN and EXP. Now it is the other way round: the power operator recognizes the exponent 0.5 and calls SQR, so that X^0.5 takes about 17,000 T-states instead of 374,000 and 25^.5 is exactly 5 (the 1982 ROM gave 5.0000000019, and only 3 of 10 sampled perfect squares came out exact).
+This ROM keeps Newton’s step and changes the starting point. A better start is cheaper than more iterations: Júlia’s progression and the straight line run in integers and replace four of the five divisions that a start from the exponent would need. There is an irony in this: in 1982 SQR was X^0.5, computed through LN and EXP. Now it is the other way round: the power operator recognizes the exponent 0.5 and calls SQR, so that X^0.5 takes about 17,000 T-states instead of 374,000 and 25^.5 is exactly 5 (the 1982 ROM gave 5.0000000019, and only 3 of 10 sampled perfect squares came out exact).
 
 Table 6.1 — Three ways of computing SQR.
 
@@ -35,7 +35,7 @@ Table 6.1 — Three ways of computing SQR.
 |-----------------------------------|-----------------------------------|----------------------------|---------------------|--------------------------|
 | 1982: EXP(0.5 · LN x)             | none                              | none                       | 258,375             | \$20000001 (one bit out) |
 | Looking Glass (lg18v08, measured) | exponent halved, about 1 bit      | 5 or 6, as stated in \[7\] | 63,901              | \$20000000               |
-| This ROM                          | Júlia’s regression, about 17 bits | 1                          | 11,109              | \$20000000               |
+| This ROM                          | Júlia’s progression + straight line, about 17 bits | 1                          | 11,109              | \$20000000               |
 
 ## 6.4 In the ROM
 

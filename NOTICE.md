@@ -13,7 +13,7 @@ The ZX Spectrum 48K ROM is the work of Sinclair Research (Steve Vickers and John
 - **Editor keys and SCREEN\$ with the UDGs:** the key assignments SYMBOL SHIFT + Q, E, W (LOAD, RUN, CODE), the symbols of the digit keys in extended mode and the idea of the UDGs in SCREEN\$ follow Andrew Owen (OpenSE BASIC, GPL v2). Only the behavior was adopted (no OpenSE code is included); the code in this repository is new.
 - **RND:** the generator is by Dr. Andy Wright (SAM Coupé ROM v3.0), whose ROMs may be freely redistributed (2008). The credit has to be kept.
 - **Decimal literals:** the `DIVISOR` routine (builds 10^f by multiplying by ten once per fractional digit), called by the new code, is by Geoff Wearmouth (author of the Gosh Wonderful ROM, GW03, and of the Looking Glass ROM, LG18).
-- **SQR:** Júlia Helena Pimenta Ferreira and Frederico Ferreira (Júlia's Regression).
+- **SQR:** Júlia Helena Pimenta Ferreira (the progression of sums of consecutive odd numbers, formalized by her teacher Frederico Ferreira as the “Regressão de Júlia”); the Newton-Raphson step is the classic method, as in the Jupiter Ace manual (Steve Vickers) and in the Looking Glass ROM of Geoff Wearmouth.
 - **Small changes of the calculator and of BEEP:** the zx82 ROM source; the ideas only, the code is not copied.
 - **CIRCLE and DRAW arcs:** classical algorithms (midpoint circle, incremental rotation of a vector); the references are in the manual (not published yet).
 
