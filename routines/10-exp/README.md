@@ -5,11 +5,11 @@
 
 ## Summary
 
-EXP is 31% faster (about 145,000 T-states become about 100,000) and its maximum error is 1.2 ulp for every argument tested, of either sign, against 75 ulp. The error of the 1982 routine grew with the size of the argument.
+EXP is 39% faster (about 145,000 T-states become about 88,000) and its maximum error is 1.2 ulp for every argument tested, of either sign, against 75 ulp. The error of the 1982 routine grew with the size of the argument.
 
 ## Result
 
-- Maximum error from 75 ulp to 1.2 ulp; 31% faster
+- Maximum error from 75 ulp to 1.2 ulp; 39% faster
 
 ## Code
 

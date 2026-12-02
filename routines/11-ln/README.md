@@ -5,11 +5,11 @@
 
 ## Summary
 
-LN takes about 71,000 T-states instead of 229,000, 69% less, with the accuracy of the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 174,000 T-states instead of 376,000.
+LN takes about 65,000 T-states instead of 229,000, 72% less, with the accuracy of the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 157,000 T-states instead of 376,000.
 
 ## Result
 
-- The accuracy of 1982; 69% less time (229,000 → 71,000 T-states)
+- The accuracy of 1982; 72% less time (229,000 → 65,000 T-states)
 
 ## Code
 

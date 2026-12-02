@@ -1,5 +1,5 @@
 ; ---------------------------------------------------------------------------
-; SIN, COS, TAN, ATN: Horner generator and minimum-error polynomials
+; SIN, COS, TAN, ATN: Horner generator, in Z80, and minimum-error polynomials
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: series-xx, the polynomial of SIN, COS and ATN, TAN, ASN and ACS
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)
@@ -7,20 +7,39 @@
 ; The entry points of the 1982 ROM are kept.
 ; ---------------------------------------------------------------------------
 
-; ---- the series generator
+; ---- the series generator: the first constant and the copy of w go through the calculator, the loop of the turns does not
 label_3449:
 	ld	b, a
 	call	label_335E
-	DEFB	$C0,$02,$38
+	DEFB	$C0,$02,$38		;;st-mem-0, delete, end-calc
 	call	label_33C6
-	call	label_3362
-label_3453:
-	DEFB	$E0,$04,$38
+SER_LOOP:
+	ld	hl, ($5C68)
+	call	label_33C0
+	call	SER_PAIR
+	call	label_30CA		;; multiply, called directly
+	jp	SER_B
+
+; ---- SER_B: the second half of a turn
+SER_B:
 	call	label_33C6
-	call	label_3362
-	DEFB	$0F,$35
-	DEFB	label_3453-$
-	DEFB	$38
+	call	SER_PAIR
+	call	label_3014		;; addition, called directly
+	push	hl
+	ld	hl, $5C67
+	dec	(hl)
+	pop	hl
+	jp	nz, SER_LOOP
+	ret
+
+; ---- SER_PAIR: HL = DE-10 (x) and DE = DE-5 (y), as the dispatch of a binary literal leaves them
+SER_PAIR:
+	ex	de, hl
+	ld	bc, $FFFB
+	add	hl, bc
+	ld	d, h
+	ld	e, l
+	add	hl, bc
 	ret
 
 ; ---- RED: the reduction to the nearest quarter turn
