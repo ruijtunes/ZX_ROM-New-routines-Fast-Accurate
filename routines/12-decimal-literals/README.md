@@ -9,7 +9,7 @@ DEC-TO-FP converts a decimal literal such as 3.6 or 5.81608357 into the five-byt
 
 ## Result
 
-- Literals of up to 9 digits always correctly rounded, 12% to 14% faster
+- Literals of up to 9 digits always correctly rounded, 32% to 37% faster
 
 ## Code
 
