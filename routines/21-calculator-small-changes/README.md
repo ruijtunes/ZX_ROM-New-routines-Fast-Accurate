@@ -1,7 +1,7 @@
 # Small changes of the calculator and of BEEP
 
-**Replaces:** EXCHANGE, STR-&-NO, the semitone table of BEEP and the dispatch of the calculator  
-**Manual:** these four changes are not in a chapter of the manual; this page is their description.
+**Replaces:** EXCHANGE, STR-&-NO, the semitone table of BEEP, the dispatch of the calculator and the end of the loop of the division  
+**Manual:** these five changes are not in a chapter of the manual; this page is their description.
 
 *Kind: improvement.*
 
@@ -29,6 +29,18 @@ The two instructions that restore DE are faster than saving and restoring it on 
 ## 21.4 The semitone table of BEEP
 
 Eight of the twelve values of the table of the 1982 ROM were up to 1.5 units of the last bit of the mantissa away from the value they stand for. The table now has the values 440 × 2^((n−9)/12) rounded to the nearest. The pitch and the duration that BEEPER receives for BEEP 1,n with n from −60 to 69 are the same as before (the error is far below what the integer period of BEEPER can show), so nothing is heard; the table is only right.
+
+## 21.5 DIVISION: the 34th bit is always registered
+
+The division routine of 1982 discards the 33rd and the 34th bits of the quotient, because the JR at the end of its loop goes to DIV-START instead of DIV-34TH. As a result 1/3 is \$2AAAAAAA instead of the correctly rounded \$2AAAAAAB, and .1 ends in \$4CCCCCCC instead of \$4CCCCCCD. Logan and O'Hara describe the repair: the JR has to go to DIV-34TH. An earlier version of this ROM went through a small routine of 10 bytes that tested bit 0 of RASP, so that a program could choose the old behavior. That switch is gone: the JR goes straight to DIV-34TH. The 10 bytes are free and each division is 30 T-states faster.
+
+| What was measured | Result |
+|---|---|
+| 1/3 and .1, with RASP even or odd | \$2AAAAAAB and \$4CCCCCCD in both cases |
+| 150 comparisons, 594 literals and 11 functions against the previous version of the ROM | identical results |
+| 9 BASIC programs | the RAM after RUN and LIST is identical |
+
+The error `1/2 <> 0.5` that SkoolKid linked in the forum is not this one. It comes from the conversion of the literal .5 (it was 7F 7F FF FF FF in 1982) and is cured by the new conversion (see [decimal literals](../12-decimal-literals/)): .5 is exact even with the division of 1982 put back.
 
 ## Credits
 

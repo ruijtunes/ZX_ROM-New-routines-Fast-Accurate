@@ -1,7 +1,7 @@
 ; ---------------------------------------------------------------------------
 ; Small changes of the calculator and of BEEP
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
-; Replaces: EXCHANGE, STR-&-NO, the semitone table of BEEP and the dispatch of the calculator
+; Replaces: EXCHANGE, STR-&-NO, the semitone table of BEEP, the dispatch of the calculator and the end of the loop of the division
 ; Author: ruijtunes (github.com/ruijtunes)   Free to use
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; The entry points of the 1982 ROM are kept.
@@ -82,3 +82,11 @@ SCONS_B:
 	pop	hl
 	exx
 	ret
+
+; ---- DIVISION: the end of the loop. The jump goes to DIV-34TH: the 33rd and the 34th bits of the quotient are registered
+label_31FA:
+	inc	b
+	jp	m, label_31D2
+	push	af
+	jr	z, label_31DB		;; DIV-34TH (in 1982 this JR went to DIV-START)
+

@@ -5,7 +5,7 @@
 
 ## Summary
 
-DEC-TO-FP converts a decimal literal such as 3.6 or 5.81608357 into the five-byte number of the calculator, when a line is entered and for VAL. A literal of up to 9 digits now always gets the correctly rounded value. For 123.456 the 1982 ROM stores the mantissa \$76E978D6, one bit too high; the new ROM stores \$76E978D5. Literals of more than 9 digits and literals with an exponent keep the roundings of the old method.
+DEC-TO-FP converts a decimal literal such as 3.6 or 5.81608357 into the five-byte number of the calculator, when a line is entered and for VAL. A literal of up to 9 digits now always gets the correctly rounded value. For 123.456 the 1982 ROM stores the mantissa \$76E978D6, one bit too high; the new ROM stores \$76E978D5. Literals of more than 9 digits are converted as the integer part plus the fraction divided by a power of ten (the method of the Looking Glass ROM, with two roundings), and the exponent of a literal such as 1E10 is applied by the 1982 routine.
 
 ## Result
 

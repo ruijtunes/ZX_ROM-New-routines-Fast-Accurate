@@ -30,7 +30,7 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 18 | [SCREEN\$ and the UDGs](routines/18-screen-udg) | UDGs found: 0 of 21 → 21 of 21; the same 75 bytes; 12 bytes in free blocks |
 | 19 | [POINTERS: the adjustment of the system pointers](routines/19-pointers) | 39% less time per call (2,118 → 1,298 T-states); 3 bytes fewer |
 | 20 | [Corrections](routines/20-corrections) | 28 of the 45 cataloged entries corrected, resolved or not reproducible |
-| 21 | [Small changes of the calculator and of BEEP](routines/21-calculator-small-changes) | The dispatch of the literals 0.6% to 2.0% faster in the functions; EXCHANGE 1 byte shorter; exact semitone table |
+| 21 | [Small changes of the calculator and of BEEP](routines/21-calculator-small-changes) | The dispatch of the literals 0.6% to 2.0% faster in the functions; EXCHANGE 1 byte shorter; exact semitone table; the division always registers the 34th bit |
 
 Times are T-states at 3.5 MHz measured in the emulator; "ulp" is one unit in the last place of the 32-bit mantissa.
 
