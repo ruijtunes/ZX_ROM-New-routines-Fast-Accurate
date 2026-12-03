@@ -44,7 +44,7 @@ The error `1/2 <> 0.5` that SkoolKid linked in the forum is not this one. It com
 
 ## Credits
 
-The three ideas (EXCHANGE, STR-&-NO, the table) are also in the `zx82` ROM source. No code was copied: the changes are two or three instructions and the table values were computed independently (they are equal to those of `zx82`).
+The three ideas (EXCHANGE, STR-&-NO, the table) are also in the ROM source `zx82.asm` of Dániel Nagy ([zx-rom-mods](https://github.com/nagydani/zx-rom-mods)). No code was copied: the changes are two or three instructions and the table values were computed independently (they are equal to those of `zx82.asm`).
 
 ## Code
 

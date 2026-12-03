@@ -49,6 +49,6 @@ sjasmplus --lst=zxrom.lst rom.asm
 - Decimal literals: Geoff Wearmouth (author of the Gosh Wonderful ROM, GW03, and of the Looking Glass ROM, LG18): the `DIVISOR` routine (10^f) on which the new conversion relies.
 - Editor keys and SCREEN\$ with the UDGs: Andrew Owen (OpenSE BASIC, GPL v2): the key assignments SYMBOL SHIFT + Q, E, W (LOAD, RUN, CODE), the symbols of the digit keys in extended mode and the idea of the UDGs in SCREEN\$; only the behavior was adopted, the code is new.
 - Circle: the midpoint (Bresenham-style) circle algorithm.
-- Small changes of the calculator and of BEEP: the zx82 ROM source; the ideas only, the code is not copied.
+- Small changes of the calculator and of BEEP: Dániel Nagy (zx-rom-mods, zx82.asm); the ideas only, the code is not copied.
 - The original ROM: Sinclair Research (Steve Vickers and John Grant); the annotated disassembly: Dr. Ian Logan and Dr. Frank O'Hara.
 - See [NOTICE.md](NOTICE.md) for the third-party material and the position about the original ROM.
