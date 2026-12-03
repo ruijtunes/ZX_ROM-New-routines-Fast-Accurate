@@ -18,7 +18,7 @@
 ; that specify the generator
 ; X0 is the "seed" or "start value"
 ; ZX81, ZX Spectrum uses m=2^16+1, a =75, c=0
-; SAM uses X_(n+1) = (254 Ã (X_n + 1) mod 65537)-1 = (254ÃX_n + 253) mod 65537
+; SAM uses X_(n+1) = (254 x (X_n + 1) mod 65537)-1 = (254 x X_n + 253) mod 65537
 ; m=65537 is a Fermat(4) prime 2^16+1
 ; 254 like 75 is a primitive root modulo 65537 ; c= 253
 ; Output: (X_n -1)/2^16   in [0,1[
@@ -40,7 +40,7 @@ label_25FD:
 				;  (overflow)
  	SBC A,B			; A = H - carry  (B=0)
                       		; captures the overflow bit into A
-                       		; A:HL now holds 2ÃX_n as a 32-bit value
+                       		; A:HL now holds 2 x X_n as a 32-bit value
  	EX DE,HL  	
 	SBC HL,DE		
  							; carry_out = borrow from low 16-bit subtraction
@@ -49,7 +49,7 @@ label_25FD:
                         	; propagates borrow into high byte
                         	; A now holds high byte of the 32-bit result
 
-	LD C,A			; C = A  â  BC = A (since B=0, C is low byte)
+	LD C,A			; C = A  ->  BC = A (since B=0, C is low byte)
 	SBC HL,BC		; HL = HL - A - carry
                        		; subtracting A completes the mod 65537 reduction
  	JR NC,IMRND1		; if no borrow, result is in [0, 65536], skip adjustment
