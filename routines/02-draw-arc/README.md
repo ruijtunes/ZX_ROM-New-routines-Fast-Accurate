@@ -1,7 +1,7 @@
 # DRAW x,y,angle: circular arcs
 
 **Replaces:** the arc routine of DRAW  
-**Manual:** chapter 3 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3 and 6 are published; the other chapters are not published yet.
+**Manual:** chapter 3 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3, 6, 7, 8 and 11 are published; the other chapters are not published yet.
 
 KIND: IMPROVEMENT, WITH ONE NEW OPTION.
 

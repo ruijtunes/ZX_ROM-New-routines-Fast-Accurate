@@ -1,15 +1,35 @@
 # RND: a faster random number generator
 
 **Replaces:** RND (S-RND)  
-**Manual:** chapter 8 of the *New ZX Spectrum ROM Reference Manual* (not published yet).
+**Manual:** chapter 8 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3, 6, 7, 8 and 11 are published; the other chapters are not published yet.
 
-## Summary
+*Kind: improvement.*
+
+## 8.1 What it does
 
 RND now uses an integer routine instead of the floating-point calculator. The generator is the one of the SAM Coupé ROM v3.0 by Dr. Andy Wright, who in 2008 allowed all his ROMs to be freely redistributed. It keeps the 16-bit seed in the same system variable (SEED, \$5C76), returns numbers in the same range \[0, 1) and has the same period of 65,536 values. It is 24 times faster and 2 bytes shorter than the 1982 routine.
 
-## Result
+## 8.2 How it works
 
-- 24 times faster; full period of 65,536
+The 1982 ROM uses a Lehmer generator, X → 75·(X + 1) mod 65537 − 1, with all the arithmetic done by the calculator. The modulus 65537 is prime and 75 is a primitive root, so the sequence visits all 65,536 values. The new routine keeps the modulus and uses the multiplier 254, also a primitive root, so the period is the same.
+
+No multiplication or division is needed, because 254 = 256 − 2 and 2¹⁶ ≡ −1 (mod 65537). Multiplying by 256 only moves a byte; subtracting 2X (ADD HL,HL) gives 254·X + 253 as a 32-bit value; the part above 16 bits is folded back with one subtraction, which replaces the division of the modular reduction.
+
+## 8.3 In the ROM
+
+The generator replaces S-RND and ends at S-RND-END. It changes AF, BC, DE and HL, leaves the new seed in SEED and the new number, as a five-byte float, on the calculator stack. RANDOMIZE and the seed work as before. The sequence after RANDOMIZE n is not the one of the 1982 ROM, because the multiplier is different (for seed 0 the first state is 253 instead of 74).
+
+## 8.4 Results
+
+Table 8.1 — RND in the 1982 ROM and in the new ROM (T-states, emulator, 5,000 consecutive calls).
+
+| **Operation**           | **1982 ROM** | **New ROM** | **Faster** |
+|-------------------------|--------------|-------------|------------|
+| The function RND        | 47,069       | 1,972       | 23.9×      |
+| LET A=RND               | 52,735       | 7,685       | 6.9×       |
+| FOR loop with LET A=RND | 66,330       | 20,583      | 3.2×       |
+
+The new RND costs about as much as reading a variable: LET A=I takes 7,343 T-states. Verification: for 300 random seeds the routine gives (254·(X + 1) mod 65537) − 1, and the recurrence started at 0 visits 65,536 distinct states.
 
 ## Code
 

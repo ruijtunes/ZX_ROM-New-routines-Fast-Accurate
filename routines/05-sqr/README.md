@@ -1,7 +1,7 @@
 # SQR: Júlia’s progression, a straight line and one Newton step
 
 **Replaces:** SQR (it was x ** 0.5)  
-**Manual:** chapter 6 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3 and 6 are published; the other chapters are not published yet.
+**Manual:** chapter 6 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3, 6, 7, 8 and 11 are published; the other chapters are not published yet.
 
 KIND: IMPROVEMENT.
 
