@@ -32,7 +32,7 @@ Eight of the twelve values of the table of the 1982 ROM were up to 1.5 units of 
 
 ## 21.5 DIVISION: the 34th bit is always registered
 
-The division routine of 1982 discards the 33rd and the 34th bits of the quotient, because the JR at the end of its loop goes to DIV-START instead of DIV-34TH. As a result 1/3 is \$2AAAAAAA instead of the correctly rounded \$2AAAAAAB, and .1 ends in \$4CCCCCCC instead of \$4CCCCCCD. Logan and O'Hara describe the repair: the JR has to go to DIV-34TH. An earlier version of this ROM went through a small routine of 10 bytes that tested bit 0 of RASP, so that a program could choose the old behavior. That switch is gone: the JR goes straight to DIV-34TH. The 10 bytes are free and each division is 30 T-states faster.
+The division routine of 1982 discards the 33rd and the 34th bits of the quotient, because the JR at the end of its loop goes to DIV-START instead of DIV-34TH. As a result 1/3 is \$2AAAAAAA instead of the correctly rounded \$2AAAAAAB, and .1 ends in \$4CCCCCCC instead of \$4CCCCCCD. Logan and O'Hara describe the repair: the JR has to go to DIV-34TH.
 
 | What was measured | Result |
 |---|---|
