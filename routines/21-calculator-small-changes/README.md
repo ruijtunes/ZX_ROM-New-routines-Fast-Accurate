@@ -40,7 +40,6 @@ The division routine of 1982 discards the 33rd and the 34th bits of the quotient
 | 150 comparisons, 594 literals and 11 functions against the previous version of the ROM | identical results |
 | 9 BASIC programs | the RAM after RUN and LIST is identical |
 
-The error `1/2 <> 0.5` that SkoolKid linked in the forum is not this one. It comes from the conversion of the literal .5 (it was 7F 7F FF FF FF in 1982) and is cured by the new conversion (see [decimal literals](../12-decimal-literals/)): .5 is exact even with the division of 1982 put back.
 
 ## Credits
 
