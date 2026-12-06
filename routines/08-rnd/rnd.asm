@@ -62,7 +62,7 @@ IMRND1: LD ($5C76),HL  		; store X_(n+1) in SEED for next starting point.
 	LD B,H
 	call	label_2D2B
 	call	label_3297	; RE-STACK, called directly instead of RST 28 / re-stack / end-calc: it saves about 600 T-states
-				; (the idea is from the faster RND of the thread "ZX original RND number generator, sped up", Spectrum Computing forum, t=8510)
+				; (the idea is from the faster RND of sn3j (Germany), thread "ZX original RND number generator, sped up", Spectrum Computing forum, t=8510)
 				; EXP WILL BE 00 IF ZERO, ELSE 81-90H; HL -> the number
 
 	LD A, (HL)

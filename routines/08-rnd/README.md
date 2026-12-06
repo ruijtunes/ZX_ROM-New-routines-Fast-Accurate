@@ -17,7 +17,7 @@ No multiplication or division is needed, because 254 = 256 − 2 and 2¹⁶ ≡ 
 
 ## 8.3 In the ROM
 
-The generator replaces S-RND and ends at S-RND-END. The five-byte number is built by STACK-BC and RE-STACK, which the routine calls directly instead of going through the calculator: that saves about 600 T-states, 31% of the routine, and it is the suggestion of the author of the faster RND of the Spectrum Computing forum [25]. It changes AF, BC, DE and HL, leaves the new seed in SEED and the new number, as a five-byte float, on the calculator stack. RANDOMIZE and the seed work as before. The sequence after RANDOMIZE n is not the one of the 1982 ROM, because the multiplier is different (for seed 0 the first state is 253 instead of 74).
+The generator replaces S-RND and ends at S-RND-END. The five-byte number is built by STACK-BC and RE-STACK, which the routine calls directly instead of going through the calculator: that saves about 600 T-states, 31% of the routine, and it is the suggestion of sn3j, the author of the faster RND of the Spectrum Computing forum [25]. It changes AF, BC, DE and HL, leaves the new seed in SEED and the new number, as a five-byte float, on the calculator stack. RANDOMIZE and the seed work as before. The sequence after RANDOMIZE n is not the one of the 1982 ROM, because the multiplier is different (for seed 0 the first state is 253 instead of 74).
 
 ## 8.4 Results
 
