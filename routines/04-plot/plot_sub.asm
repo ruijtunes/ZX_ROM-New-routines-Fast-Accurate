@@ -48,9 +48,7 @@ label_22FD:
 label_2303:
 	ld	(hl), a
 	jp	$0BDB
-	nop 			     ; 3 free byte for alignment
-	nop
-	nop
+	DEFB	$FF,$FF,$FF		; 3 free bytes (they were NOPs, for alignment)
 
 
 Mask_tab:

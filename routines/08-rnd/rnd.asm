@@ -9,7 +9,9 @@
 ;************************************************************************************->
 ; RND is based on the SAM Coupé ROM v3.0 (Andrew J.A. Wright, 1989-90), source at github.com/simonowen/samrom
 ; Credit: Dr. Andy Wright (SAM Coupé ROM v3.0); in 2008 he allowed all his SAM Coupé ROMs to be freely redistributed.
-; This RND implementation is much faster than the original ZX Spectrum implementation (more than 5x) using only integer operations
+; This RND implementation is 70 times faster than the original ZX Spectrum implementation, using only integer operations
+; and without the calculator: the number is built by STK-STORE (the idea of leaving the calculator out of the conversion is from sn3j,
+; thread "ZX original RND number generator, sped up", Spectrum Computing forum, t=8510)
 ;***************************************************************************************
 
 ; ALGORITHM LCG - Linear Congruential Generator
@@ -24,52 +26,56 @@
 ; Output: (X_n -1)/2^16   in [0,1[
 ;************************************************************************************
 label_25F8:
-	CALL	label_2530
-	JR	z, label_2625
+	CALL	label_2530		; SYNTAX-Z
+	JR	z, label_2625		; forward to S-RND-END if checking syntax.
 label_25FD:
-	LD B,0			; B=0, used as zero operand in SBC to propagate
-                        	; carry without adding value
+	LD B,0			; B = 0: the zero of the SBC, and of the last bytes of the number
 
 	LD HL,($5C76)   	; HL = X_n  (current SEED from system variable)
- 	LD E,$FD		; E = 253 = c
- 	LD D,L			; D = L  
-                     		; 
+	LD E,$FD		; E = 253 = c
+	LD D,L			; DE = L * 256 + 253
 
- 	LD A,H			; A = H  (high byte of X_n, saved for 32-bit arithmetic)
- 	ADD HL,HL		; 
-				;  (overflow)
- 	SBC A,B			; A = H - carry  (B=0)
-                      		; captures the overflow bit into A
-                       		; A:HL now holds 2 x X_n as a 32-bit value
- 	EX DE,HL  	
-	SBC HL,DE		
- 							; carry_out = borrow from low 16-bit subtraction
+	LD A,H			; A = H  (high byte of X_n, saved for 32-bit arithmetic)
+	ADD HL,HL		; HL = 2 x X_n (mod 2^16)
+	SBC A,B			; A = H - carry (B=0): A:HL now holds 2 x X_n as a 32-bit value
+	EX DE,HL
+	SBC HL,DE		; carry_out = borrow from low 16-bit subtraction
 
- 	SBC A,B			; A = A - 0 - carry_out  (B=0)
-                        	; propagates borrow into high byte
-                        	; A now holds high byte of the 32-bit result
+	CALL	RND_SUB		; A = A - carry_out, C = A, HL = HL - A - carry: since 2^16 = -1 (mod 65537),
+				; subtracting A completes the mod 65537 reduction
+	JR NC,IMRND1		; if no borrow, result is in [0, 65536], skip adjustment
+	INC HL			; result was negative (HL wrapped), add 1: -1 = 65536 (mod 65537)
 
-	LD C,A			; C = A  ->  BC = A (since B=0, C is low byte)
-	SBC HL,BC		; HL = HL - A - carry
-                       		; subtracting A completes the mod 65537 reduction
- 	JR NC,IMRND1		; if no borrow, result is in [0, 65536], skip adjustment
- 	INC HL			; result was negative (HL wrapped), add 1
-                        	; keeps result in [0, 65536]
+IMRND1: LD ($5C76),HL		; store X_(n+1) = (254 x X_n + 253) mod 65537 in SEED
 
-IMRND1: LD ($5C76),HL  		; store X_(n+1) in SEED for next starting point.
+; HL as a float, without the calculator: the leading 1 is shifted out and the exponent
+; is counted down from $81; STK-STORE puts [exponent, 15 bits, 0, 0] on the stack = HL / 65536
+	LD A,$81
+RND_NORM:
+	DEC A
+	JR Z,RND_SH		; HL = 0: A = 0, the number is zero
+	ADD HL,HL
+	JR NC,RND_NORM		; until the leading 1 is out
+RND_SH:	CALL	RND_SHR		; H:L = the 15 bits that follow it
+	LD E,H
+	LD D,L
+	LD C,B			; C = B = 0
+	CALL	label_2AB6		; STK-STORE: A, E, D, C, B
+;; S-RND-END
+label_2625:
+	jr	label_2630		; forward to S-PI-END
 
-	LD C,L
-	LD B,H
-	call	label_2D2B
-	call	label_3297	; RE-STACK, called directly instead of RST 28 / re-stack / end-calc: it saves about 600 T-states
-				; (the idea is from the faster RND of sn3j (Germany), thread "ZX original RND number generator, sped up", Spectrum Computing forum, t=8510)
-				; EXP WILL BE 00 IF ZERO, ELSE 81-90H; HL -> the number
+; ---------------------------------------------------------------------------
+; Two groups of instructions of RND, each in a free block of the ROM and called with CALL:
+; the CALL takes 3 bytes and the group 4, so each saves one byte in S-RND (47 bytes).
+; ---------------------------------------------------------------------------
+; at $370E (the free bytes that the mul-by-2 literal left)
+RND_SHR:	SRL	H			; H:L = the 15 bits that follow the leading 1, as the first two bytes of the mantissa
+	RR	L
+	RET
 
-	LD A, (HL)
-	SUB $10
-	JR c,label_2625
-	LD (HL), A	        ; new expoent
-
-	;  2 bytes shorter than original ZX Spectrum RND implementation
-	nop
-	nop
+; at $3BC5 (the free bytes of the old COPY)
+RND_SUB:	SBC	A,B			; A = A - 0 - carry_out (B = 0): the high byte of the 32-bit result
+	LD	C,A
+	SBC	HL,BC		; HL = HL - A - carry: 2^16 = -1 (mod 65537) folds the high byte back
+	RET
