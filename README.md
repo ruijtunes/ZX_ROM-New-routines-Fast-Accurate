@@ -17,7 +17,7 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 05 | [SQR](routines/05-sqr) | 24 times faster; maximum error 0.8 ulp (45 in 1982) |
 | 06 | [ABS and NEGATE](routines/06-abs-negate) | NEGATE 3.5 times faster on floats; ABS up to 3 times faster on integers |
 | 07 | [Integer powers](routines/07-integer-powers) | 10 to 27 times faster for positive exponents; X^0.5 through SQR; negative bases work |
-| 08 | [RND](routines/08-rnd) | 24 times faster; full period of 65,536 |
+| 08 | [RND](routines/08-rnd) | 34 times faster; full period of 65,536 |
 | 09 | [Multiply by 2](routines/09-mul-by-2) | About 2,400 T-states become about 290 per use |
 | 10 | [EXP](routines/10-exp) | Maximum error from 75 ulp to 1.2 ulp; 39% faster |
 | 11 | [LN](routines/11-ln) | The accuracy of 1982; 72% less time (229,000 → 65,000 T-states) |
@@ -44,7 +44,7 @@ sjasmplus --lst=zxrom.lst rom.asm
 
 ## Credits
 
-- Random numbers: Dr. Andy Wright (SAM Coupé ROM v3.0), who in 2008 allowed all his SAM Coupé ROMs to be freely redistributed.
+- Random numbers: Dr. Andy Wright (SAM Coupé ROM v3.0), who in 2008 allowed all his SAM Coupé ROMs to be freely redistributed; the direct call of RE-STACK comes from the faster RND of the thread “ZX original RND number generator, sped up” on the Spectrum Computing forum (t=8510).
 - Square root: Júlia Helena Pimenta Ferreira (the progression of sums of consecutive odd numbers, formalized by her teacher Frederico Ferreira as the “Regressão de Júlia”); the Newton-Raphson step is the classic method, as in the Jupiter Ace manual (Steve Vickers) and in the Looking Glass ROM of Geoff Wearmouth.
 - Decimal literals: Geoff Wearmouth (author of the Gosh Wonderful ROM, GW03, and of the Looking Glass ROM, LG18): the `DIVISOR` routine (10^f) on which the new conversion relies.
 - Editor keys and SCREEN\$ with the UDGs: Andrew Owen (OpenSE BASIC, GPL v2): the key assignments SYMBOL SHIFT + Q, E, W (LOAD, RUN, CODE), the symbols of the digit keys in extended mode and the idea of the UDGs in SCREEN\$; only the behavior was adopted, the code is new.
