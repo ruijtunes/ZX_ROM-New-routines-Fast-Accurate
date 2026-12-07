@@ -122,12 +122,13 @@ SQ_DNEXT:    DEC A
 ;     Here D = E = 0.
 
 SQ_EXACT:    SRL C             ; C = n AND $7F
+         LD E,C            ; E = 1st mantissa byte
+         LD C,D
+         LD B,D            ; other mantissa bytes = 0
          POP AF            ; A = exponent = 136 + k
-         LD B,D            ; B = 0 (here D = E = 0)
-         CALL label_35BF   ; STK-PNTRS: HL -> x, which is where the result goes; DE = STKEND
-         LD (HL),A         ; exponent of n * 2^k
-         INC HL
-         LD (HL),C         ; first byte of the mantissa
-         INC HL
-         LD (HL),B         ; second byte = 0 (the 3rd and 4th are already 0 in an exact square)
-         JP label_35BF     ; STK-PNTRS again: HL -> the result, DE = STKEND, and RETurn
+         CALL label_2AB6    ; stack n * 2^k               x, sqr x
+         RST $28
+         DEFB $01          ;;exchange                    sqr x, x
+         DEFB $02          ;;delete                      sqr x
+         DEFB $38
+         RET               ; return with square root on the stack

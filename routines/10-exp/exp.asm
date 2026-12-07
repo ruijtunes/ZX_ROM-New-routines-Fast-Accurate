@@ -37,15 +37,14 @@ label_370C:
 	ld	(hl), a
 	ret
 
-; ---- EXP_NEGT (11 bytes) and EXP_NZ (4 bytes, in the free bytes at $002B)
+; ---- EXP_NEGT and EXP_NZ
 EXP_NEGT:
-	jp	c,EXP_NZ
+	jr	c,EXP_NZ
 	sub	(hl)
-	jp	nc,EXP_NZ
+	jr	nc,EXP_NZ
 	neg
 	ld	(hl),a
 	ret
-; at $002B:
 EXP_NZ:	xor	a
 	jp	label_350B
 ASN_REST:
