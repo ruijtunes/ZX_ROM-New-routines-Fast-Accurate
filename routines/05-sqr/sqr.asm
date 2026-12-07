@@ -8,13 +8,11 @@
 
 ; THE 'SQUARE ROOT' FUNCTION  (Offset $28: 'sqr')
 ;   The entry stays, in the 7 bytes of the original routine (which went into to-power):
-;   re-stack, fetch the exponent, test for zero and jump to the rest of the routine, which starts
+;   RE-STACK (called directly), fetch the exponent, test for zero and jump to the rest of the routine, which starts
 ;   at SQR_REST with the RET Z of that test.
 SQR:
-	RST	28h			;; FP-CALC                    x
-	DEFB	$3D			;;re-stack                    x  (full f.p. form)
-	DEFB	$38
-	LD	A,(HL)			; A = e  (end-calc leaves HL -> exponent byte of the value on top)
+	CALL	label_3297		; RE-STACK, called directly (it was RST 28, re-stack, end-calc: 3 bytes too, and 592 T-states more): x in full f.p. form
+	LD	A,(HL)			; A = e  (RE-STACK leaves HL -> exponent byte of the value on top)
 	AND	A
 	JR	SQR_REST		; to the RET Z that completes the test
 

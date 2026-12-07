@@ -7,7 +7,7 @@ KIND: IMPROVEMENT.
 
 ## 6.1 What it does
 
-The new SQR takes 111 bytes and averages 15,808 T-states (4.5 ms at 3.5 MHz), 24 times less than the 1982 routine. Its maximum error is 0.8 ulp, against 45 ulp, and 82% of its results are correctly rounded, against 16%. One ulp is one unit in the last place of the 32-bit mantissa. The 1982 routine gets SQR 25 one bit wrong (the mantissa is \$20000001 instead of \$20000000) and SQR 2 one bit wrong (\$3504F335 instead of \$3504F334); the new one gives 5 exactly, and every exact square comes out exact.
+The new SQR takes 111 bytes and averages 15,216 T-states (4.3 ms at 3.5 MHz), 25 times less than the 1982 routine. Its maximum error is 0.8 ulp, against 45 ulp, and 82% of its results are correctly rounded, against 16%. One ulp is one unit in the last place of the 32-bit mantissa. The 1982 routine gets SQR 25 one bit wrong (the mantissa is \$20000001 instead of \$20000000) and SQR 2 one bit wrong (\$3504F335 instead of \$3504F334); the new one gives 5 exactly, and every exact square comes out exact.
 
 ## 6.2 How it works
 
@@ -23,7 +23,7 @@ Why one step is enough. Newton’s step doubles the number of correct bits. From
 
 ## 6.3 Newton-Raphson and the Spectrum
 
-The Newton-Raphson method, new guess = (guess + x/guess)/2, finds a square root with the four basic operations. With more space, the much faster Newton-Raphson method could have been used, as on the Jupiter Ace \[2\]. The ROM of 1982 takes the shortest path in bytes, exponentiation by one half, which reuses LN and EXP.
+The Newton-Raphson method, new guess = (guess + x/guess)/2, finds a square root with the four basic operations. With more space, the much faster Newton-Raphson method could have been used, as in the Jupiter Ace manual (Steve Vickers), whose FORTH routine Geoff Wearmouth translated for the ZX81 and the Spectrum in 2002 \[9\]. The ROM of 1982 takes the shortest path in bytes, exponentiation by one half, which reuses LN and EXP.
 
 The price is visible. The original Spectrum routines get the root of 25 slightly wrong, and that the Commodore 64, which also computes x^0.5 through its power routine, gets the root of 9 slightly wrong \[9\].
 
@@ -31,10 +31,10 @@ This ROM keeps Newton’s step and changes the starting point. A better start is
 
 Table 6.1 — Three ways of computing SQR.
 
-| **Method**                        | **First guess**                   | **Newton steps**           | **Time (T-states)** | **SQR 25 mantissa**      |
-|-----------------------------------|-----------------------------------|----------------------------|---------------------|--------------------------|
-| 1982: EXP(0.5 · LN x)             | none                              | none                       | 258,375             | \$20000001 (one bit out) |
-| Looking Glass (lg18v08, measured) | exponent halved, about 1 bit      | 5 or 6, as stated in \[7\] | 63,901              | \$20000000               |
+| **Method**                        | **First guess**                                    | **Newton steps**           | **Time (T-states)** | **SQR 25 mantissa**      |
+|-----------------------------------|----------------------------------------------------|----------------------------|---------------------|--------------------------|
+| 1982: EXP(0.5 · LN x)             | none                                               | none                       | 258,375             | \$20000001 (one bit out) |
+| Looking Glass (lg18v08, measured) | exponent halved, about 1 bit                       | 5 or 6, as stated in \[7\] | 63,901              | \$20000000               |
 | This ROM                          | Júlia’s progression + straight line, about 17 bits | 1                          | 11,109              | \$20000000               |
 
 ## 6.4 In the ROM
@@ -47,8 +47,8 @@ Table 6.2 — SQR in the 1982 ROM, in the real Looking Glass ROM (lg18v08) and i
 
 | **Measure**                       | **1982 ROM**                        | **Looking Glass** | **New ROM** |
 |-----------------------------------|-------------------------------------|-------------------|-------------|
-| Time, random arguments (T-states) | 384,690                             | 96,750            | 15,808      |
-| Time, exact squares (T-states)    | 382,015                             | 23,338            | 3,085       |
+| Time, random arguments (T-states) | 384,690                             | 96,750            | 15,216      |
+| Time, exact squares (T-states)    | 382,015                             | 23,338            | 2,493       |
 | Maximum error (ulp)               | 45.0                                | 0.74              | 0.75        |
 | Mean error (ulp)                  | 9.25                                | 0.25              | 0.26        |
 | Correctly rounded                 | 16%                                 | 84%               | 82%         |

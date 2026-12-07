@@ -14,7 +14,7 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 02 | [DRAW x,y,angle](routines/02-draw-arc) | 218 bytes instead of 291; no report B on multiples of 2π; 28% less time |
 | 03 | [CIRCLE](routines/03-circle) | 16.8 times faster; error never above 0.50 pixel |
 | 04 | [PLOT](routines/04-plot) | 21% fewer T-states for the pixel part; 14.5% for the whole routine |
-| 05 | [SQR](routines/05-sqr) | 24 times faster; maximum error 0.8 ulp (45 in 1982) |
+| 05 | [SQR](routines/05-sqr) | 25 times faster; maximum error 0.8 ulp (45 in 1982) |
 | 06 | [ABS and NEGATE](routines/06-abs-negate) | NEGATE 3.5 times faster on floats; ABS up to 3 times faster on integers |
 | 07 | [Integer powers](routines/07-integer-powers) | 10 to 27 times faster for positive exponents; X^0.5 through SQR; negative bases work |
 | 08 | [RND](routines/08-rnd) | 70 times faster; full period of 65,536 |
@@ -22,7 +22,7 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 10 | [EXP](routines/10-exp) | Maximum error from 75 ulp to 1.2 ulp; 39% faster |
 | 11 | [LN](routines/11-ln) | The accuracy of 1982; 72% less time (229,000 → 65,000 T-states) |
 | 12 | [Decimal literals](routines/12-decimal-literals) | Literals of up to 9 digits always correctly rounded, 32% to 37% faster |
-| 13 | [Trigonometric functions](routines/13-trigonometry) | SIN and COS 2.2 and 2.3 times faster, TAN 2.6 times, all accurate to 1 unit up to 100,000 rad; ATN 2.8 to 2.9 times; ASN and ACS 5.7 to 7.6 times |
+| 13 | [Trigonometric functions](routines/13-trigonometry) | SIN and COS 2.2 and 2.3 times faster, TAN 2.6 times, all accurate to 1 unit up to 100,000 rad; ATN 2.8 to 2.9 times; ASN and ACS 5.7 to 7.7 times |
 | 14 | [INT and FP-TO-BC / FP-TO-A](routines/14-int-fp-to-bc) | Same results as in 1982, 3 to 10 times faster |
 | 15 | [The loop of the multiplication](routines/15-multiplication-loop) | Multiplication 15.5% faster; the functions 6% to 9% |
 | 16 | [The new addition](routines/16-new-addition) | Addition and subtraction correctly rounded in 100% of the cases tested (86% and 87% before); the addition 15% and the subtraction 22% faster than in 1982 |
