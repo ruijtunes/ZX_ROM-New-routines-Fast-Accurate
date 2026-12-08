@@ -130,6 +130,21 @@ The 1982 ROM gets 0.1 wrong by one ulp; the lg18v08 ROM gets it right but still 
 
 For 3.6 the lg18v08 ROM computes 3 + 6/10. The division gives 0.6, which is not representable in binary and is rounded; the addition 3 + 0.6 then rounds again, and the result ends one ulp high.
 
+#### An idea that is not in the ROM: the exponent in the same operation
+
+The literals with an exponent still go through E-TO-FP, which applies the exponent bit by bit: the number is divided or multiplied by 10, 100, 10⁴, 10⁸ and so on, one after the other, and every step rounds again (the powers from 10¹⁶ up are not exact in 32 bits either). A literal such as 1.33E-5 is rounded three times, in the division by 10², in the division by 10 and in the division by 10⁴, and it ends one ulp above the exact value, like 83.06E-8 and 4.0E-23 in Table 11.4. The idea is to put the exponent in the same operation as the decimal point. DEC-TO-FP already has the exact integer N and the number f of digits of the fraction, so the literal is N × 10^k with k = e − f, and a single multiplication or division by 10^\|k\| rounds once as long as 10^\|k\| is exact, that is, up to 10¹³. Table 11.5 shows the result of a model of the operations of the ROM (a 32-bit mantissa, rounding to the nearest) with 11,094 random literals of 1 to 9 digits and exponents from −38 to 38, against the exact value rounded to the nearest.
+
+Table 11.5 — Share of the literals with an exponent that come out correctly rounded, by the total power of ten k = e − f: today, and with the exponent in the same operation, with and without the old code for \|k\| above 13 (a model of the ROM).
+
+| **Total power of ten, k = e − f** | **Today** | **Joined, no old code** | **Joined, old code above 13** |
+|-----------------------------------|-----------|-------------------------|-------------------------------|
+| \|k\| ≤ 13 (4,054 literals)       | 79.2%     | 100%                    | 100%                          |
+| k \< −13 (4,034 literals)         | 59.4%     | 70.5%                   | 64.5%                         |
+| k \> 13 (3,006 literals)          | 77.5%     | 70.7%                   | 85.7%                         |
+| All (11,094 literals)             | 71.5%     | 81.3%                   | 83.2%                         |
+
+How it would be done with the fewest bytes. DIVISOR would count the digits of the fraction in C, instead of building 10ᶠ with the calculator (13 bytes become 10), and DEC_DIV would only call it (11 become 7). DEC_FRAC would leave N on the stack and go on to E-FORMAT with C = −f; E-FORMAT would add C to the exponent it reads, and apply C alone when there is no E; and E-TO-FP would accumulate the power on the stack, as \[x, P, 10^(2^j)\], and apply it once at the end (the loop is 6 bytes shorter, the end 7 longer: 2 bytes more). The path of the integers and DEC_BIG have to set or use C (8 bytes more). The total is about 9 bytes, 7 of them in the stretch between E-FORMAT and NUMERIC, which have fixed addresses and 1 free byte. Keeping the old loop for \|k\| above 13 would add 25 bytes to gain 2 points in all, because without it the literals with k above 13 lose 7 points and those with k below −13 gain 11. PRINT-FP uses E-TO-FP too, and its scaling of the numbers from 10¹³ to 10³⁸ would change (not tested); and a literal with a very negative k could report 6 where it gives a value today. It is not in the ROM for these reasons.
+
 ## Code
 
 [`decimal_literals.asm`](decimal_literals.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.
