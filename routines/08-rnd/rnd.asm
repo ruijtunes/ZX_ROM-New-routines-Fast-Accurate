@@ -1,81 +1,87 @@
 ; ---------------------------------------------------------------------------
-; RND: integer generator
+; RND: integer generator with the sequence of the 1982 ROM
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: RND (S-RND)
-; Free to use. Credit: Dr. Andy Wright (SAM Coupé ROM v3.0); in 2008 he allowed all his SAM Coupé ROMs to be freely redistributed.
+; Free to use. Credit: sn3j (Germany) for the idea of a faster RND that keeps the sequence of 1982; Dr. Andy Wright (SAM Coupe ROM v3.0)
+; for the reduction modulo 65537 (2^16 = -1) of the first version; in 2008 he allowed all his SAM Coupe ROMs to be freely redistributed.
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
+; RND_MUL75 sits after SQR in the ROM (20 bytes).
 ; ---------------------------------------------------------------------------
 
 ;************************************************************************************->
-; RND is based on the SAM Coupé ROM v3.0 (Andrew J.A. Wright, 1989-90), source at github.com/simonowen/samrom
-; Credit: Dr. Andy Wright (SAM Coupé ROM v3.0); in 2008 he allowed all his SAM Coupé ROMs to be freely redistributed.
-; This RND implementation is 70 times faster than the original ZX Spectrum implementation, using only integer operations
-; and without the calculator: the number is built by STK-STORE (the idea of leaving the calculator out of the conversion is from sn3j,
-; thread "ZX original RND number generator, sped up", Spectrum Computing forum, t=8510)
+; RND: the generator of the 1982 ROM and of the ZX81, with the same numbers in the same sequence, but without the calculator.
 ;***************************************************************************************
-
+;->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->->
 ; ALGORITHM LCG - Linear Congruential Generator
 ; X_(n+1)=(aX_n+c) mod m
 ; m - the "modulus" ; a - the "multiplier"; c - the "increment" are integer constants
 ; that specify the generator
 ; X0 is the "seed" or "start value"
-; ZX81, ZX Spectrum uses m=2^16+1, a =75, c=0
-; SAM uses X_(n+1) = (254 x (X_n + 1) mod 65537)-1 = (254 x X_n + 253) mod 65537
-; m=65537 is a Fermat(4) prime 2^16+1
-; 254 like 75 is a primitive root modulo 65537 ; c= 253
-; Output: (X_n -1)/2^16   in [0,1[
+; ZX81, ZX Spectrum uses m=2^16+1, a =75, c=0 on Y = X + 1:  X_(n+1) = (75 * (X_n + 1) mod 65537) - 1
+; m=65537 is a Fermat(4) prime 2^16+1 and 75 is a primitive root modulo 65537
+; Output: X_(n+1)/2^16   in [0,1[
+; The calculator did it all (stk-data, multiply, n-mod-m, ...) in 47,069 T-states. Here the product 75 * Y (24 bits) is made with Z80 additions
+; (RND_MUL75, 20 bytes, in the place of the exact-square shortcut that SQR had), and the reduction uses 2^16 = -1 (mod 65537):
+; 75 * Y = high * 2^16 + low = low - high (mod 65537). The result is stacked by STACK-BC and RE-STACK, and its exponent is lowered by 16.
+; The new SEED and the five bytes of the number are the same as those of the 1982 routine, for every seed.
+; (An earlier version of this ROM used the multiplier 254 of the SAM Coupe ROM 3.0 (Andrew J.A. Wright, https://github.com/simonowen/samrom)
+; and left the calculator out of the conversion as well, following the idea of sn3j (Germany), thread "ZX original RND number generator,
+; sped up", Spectrum Computing forum: 608 T-states in 57 bytes. But its sequence was another one, and a program that calls RND without
+; RANDOMIZE, like the game Moria, gets another dungeon: it was dropped for the sequence of 1982.)
 ;************************************************************************************
+; S-RND 
 label_25F8:
-	CALL	label_2530		; SYNTAX-Z
-	JR	z, label_2625		; forward to S-RND-END if checking syntax.
-label_25FD:
-	LD B,0			; B = 0: the zero of the SBC, and of the last bytes of the number
-
-	LD HL,($5C76)   	; HL = X_n  (current SEED from system variable)
-	LD E,$FD		; E = 253 = c
-	LD D,L			; DE = L * 256 + 253
-
-	LD A,H			; A = H  (high byte of X_n, saved for 32-bit arithmetic)
-	ADD HL,HL		; HL = 2 x X_n (mod 2^16)
-	SBC A,B			; A = H - carry (B=0): A:HL now holds 2 x X_n as a 32-bit value
-	EX DE,HL
-	SBC HL,DE		; carry_out = borrow from low 16-bit subtraction
-
-	CALL	RND_SUB		; A = A - carry_out, C = A, HL = HL - A - carry: since 2^16 = -1 (mod 65537),
-				; subtracting A completes the mod 65537 reduction
-	JR NC,IMRND1		; if no borrow, result is in [0, 65536], skip adjustment
-	INC HL			; result was negative (HL wrapped), add 1: -1 = 65536 (mod 65537)
-
-IMRND1: LD ($5C76),HL		; store X_(n+1) = (254 x X_n + 253) mod 65537 in SEED
-
-; HL as a float, without the calculator: the leading 1 is shifted out and the exponent
-; is counted down from $81; STK-STORE puts [exponent, 15 bits, 0, 0] on the stack = HL / 65536
-	LD A,$81
-RND_NORM:
-	DEC A
-	JR Z,RND_SH		; HL = 0: A = 0, the number is zero
-	ADD HL,HL
-	JR NC,RND_NORM		; until the leading 1 is out
-RND_SH:	CALL	RND_SHR		; H:L = the 15 bits that follow it
-	LD E,H
-	LD D,L
-	LD C,B			; C = B = 0
-	CALL	label_2AB6		; STK-STORE: A, E, D, C, B
+	CALL	label_2530      ; routine SYNTAX-Z
+	JR	z, label_2625   ; forward to S-RND-END if checking syntax.
+	LD	HL,($5C76)	; HL = X_n (the SEED)
+	LD	DE,1
+	ADD	HL,DE		; HL = X_n + 1 (low 16 bits), carry = 1 if X_n + 1 = 65536
+	LD	A,0
+	RLA			; A:HL = Y = X_n + 1, in [1, 65536]
+	LD	C,A		; C = the high byte of Y (0 or 1)
+	LD	D,H
+	LD	E,L		; DE = the low 16 bits of Y
+	CALL	RND_MUL75	; A:HL = 75 * Y, E = A, carry = 0
+	LD	D,0		; DE = the high byte
+	SBC	HL,DE		; HL = low - high (2^16 = -1 mod 65537), carry = borrow
+	JR	C,IMRND1	; a borrow: HL (wrapped) = (75 Y mod 65537) - 1 already
+	DEC	HL		; no borrow: (75 Y mod 65537) - 1
+IMRND1:	LD	($5C76),HL	; X_(n+1) = (75 * (X_n + 1) mod 65537) - 1 is the new SEED
+	LD	C,L
+	LD	B,H		; BC = X_(n+1)
+	CALL	label_2D2B	; STACK-BC: X_(n+1) in the small integer form
+	CALL	label_3297	; RE-STACK: in full f.p. form (HL -> the exponent byte)
+	LD	A,(HL)
+	SUB	$10		; exponent - 16: X_(n+1) / 65536
+	JR	C,label_2625	; the number is zero: it stays zero
+	LD	(HL),A
 ;; S-RND-END
 label_2625:
-	jr	label_2630		; forward to S-PI-END
+	jr	label_2630   ; forward to S-PI-END
 
-; ---------------------------------------------------------------------------
-; Two groups of instructions of RND, each in a free block of the ROM and called with CALL:
-; the CALL takes 3 bytes and the group 4, so each saves one byte in S-RND (47 bytes).
-; ---------------------------------------------------------------------------
-; at $370E (the free bytes that the mul-by-2 literal left)
-RND_SHR:	SRL	H			; H:L = the 15 bits that follow the leading 1, as the first two bytes of the mantissa
-	RR	L
-	RET
-
-; at $3BC5 (the free bytes of the old COPY)
-RND_SUB:	SBC	A,B			; A = A - 0 - carry_out (B = 0): the high byte of the 32-bit result
-	LD	C,A
-	SBC	HL,BC		; HL = HL - A - carry: 2^16 = -1 (mod 65537) folds the high byte back
-	RET
+; ---------------------------------------------------------------
+;   RND_MUL75 (for S-RND): A:HL = 75 * Y, with Y = A:HL = C:DE on entry (Y in [1, 65536]).
+;   Horner on the bits of 75 = 1001011: P = Y, and for the bits 0 0 1 0 1 1 that follow the first one: P = 2P, and P = P + Y when the bit is 1.
+;   ADD HL,HL / RLA doubles the 24 bits, ADD HL,DE / ADC A,C adds Y.  On return E = A (the high byte) and the carry is 0 (75 * 65536 < 2^24).
+RND_MUL75:
+         ADD HL,HL         ; 2Y
+         RLA
+         ADD HL,HL         ; 4Y
+         RLA
+         ADD HL,HL         ; 8Y
+         RLA
+         ADD HL,DE         ; 9Y
+         ADC A,C
+         ADD HL,HL         ; 18Y
+         RLA
+         ADD HL,HL         ; 36Y
+         RLA
+         ADD HL,DE         ; 37Y
+         ADC A,C
+         ADD HL,HL         ; 74Y
+         RLA
+         ADD HL,DE         ; 75Y
+         ADC A,C
+         LD E,A
+         RET
+         ASSERT $ == $38D8 ; the 20 bytes of the old exact-square shortcut: the table of the symbol gate follows where it was

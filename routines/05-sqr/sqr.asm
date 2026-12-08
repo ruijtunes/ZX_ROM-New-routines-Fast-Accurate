@@ -17,7 +17,7 @@ SQR:
 	JR	SQR_REST		; to the RET Z that completes the test
 
 
-; THE 'SQUARE ROOT' FUNCTION   (Offset $28: 'sqr')   - Julia's progression + linear interpolation + one Newton-Raphson step, 111 bytes
+; THE 'SQUARE ROOT' FUNCTION   (Offset $28: 'sqr')   - Julia's progression + linear interpolation + one Newton-Raphson step, 91 bytes
 ;   sqr x ~ n + (x - n^2)/(2n+1) (linear interpolation between n^2 and (n+1)^2, in integer arithmetic) followed by ONE
 ;   Newton-Raphson step.  Replaces the original routine (x ** 0.5 through to-power) and the
 ;   Newton-Raphson loop with its iteration counter and its toggle.  Uses calculator mem-3 (the original routine, through LN and EXP, wrote mem-0 to mem-3).
@@ -69,15 +69,7 @@ SQ_LOOP:     INC BC
          POP DE            ; DE = F
                            ; x' - n^2 = HL + DE/65536
 
-; --- 3. Shortcut for perfect squares: x' - n^2 = 0 -------------------------
-
-         LD A,H
-         OR L
-         OR D
-         OR E
-         JR Z,SQ_EXACT        ; x' = n^2 exactly
-
-; --- 4. Linear interpolation:  Q = INT((x' - n^2) * 65536 / (2n+1)) ---------
+; --- 3. Linear interpolation:  Q = INT((x' - n^2) * 65536 / (2n+1)) ---------
 ;     Restoring division of HL:DE by BC. HL < BC, so the quotient has
 ;     16 bits; they are shifted into DE as the dividend bits move out.
 
@@ -106,7 +98,7 @@ SQ_DNEXT:    DEC A
          POP AF            ; A = exponent = 136 + k
          CALL label_2AB6    ; stack r ~ sqr x             x, r
 
-; --- 5. One Newton-Raphson step:   r = (x/r + r) / 2 ------------------------
+; --- 4. One Newton-Raphson step:   r = (x/r + r) / 2 ------------------------
 
          RST $28           ;; FP-CALC                    x, r
          DEFB $C3          ;;st-mem-3                    x, r       (mem-3 = r)
@@ -116,19 +108,4 @@ SQ_DNEXT:    DEC A
          DEFB $38
                            ; HL -> exponent byte of x/r + r
          DEC (HL)          ; exponent - 1:               (x/r + r) / 2
-         RET               ; return with square root on the stack
-
-; --- 3a. Exact square:  sqr x = n * 2^k -------------------------------------
-;     Here D = E = 0.
-
-SQ_EXACT:    SRL C             ; C = n AND $7F
-         LD E,C            ; E = 1st mantissa byte
-         LD C,D
-         LD B,D            ; other mantissa bytes = 0
-         POP AF            ; A = exponent = 136 + k
-         CALL label_2AB6    ; stack n * 2^k               x, sqr x
-         RST $28
-         DEFB $01          ;;exchange                    sqr x, x
-         DEFB $02          ;;delete                      sqr x
-         DEFB $38
          RET               ; return with square root on the stack

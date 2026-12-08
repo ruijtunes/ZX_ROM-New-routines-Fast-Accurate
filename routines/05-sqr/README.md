@@ -3,11 +3,11 @@
 **Replaces:** SQR (it was x ** 0.5)  
 **Manual:** chapter 6 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3, 6, 7, 8 and 11 are published; the other chapters are not published yet.
 
-KIND: IMPROVEMENT.
+*Kind: improvement.*
 
 ## 6.1 What it does
 
-The new SQR takes 111 bytes and averages 15,216 T-states (4.3 ms at 3.5 MHz), 25 times less than the 1982 routine. Its maximum error is 0.8 ulp, against 45 ulp, and 82% of its results are correctly rounded, against 16%. One ulp is one unit in the last place of the 32-bit mantissa. The 1982 routine gets SQR 25 one bit wrong (the mantissa is \$20000001 instead of \$20000000) and SQR 2 one bit wrong (\$3504F335 instead of \$3504F334); the new one gives 5 exactly, and every exact square comes out exact.
+The new SQR takes 91 bytes and averages 15,216 T-states (4.3 ms at 3.5 MHz), 25 times less than the 1982 routine. Its maximum error is 0.8 ulp, against 45 ulp, and 82% of its results are correctly rounded, against 16%. One ulp is one unit in the last place of the 32-bit mantissa. The 1982 routine gets SQR 25 one bit wrong (the mantissa is \$20000001 instead of \$20000000) and SQR 2 one bit wrong (\$3504F335 instead of \$3504F334); the new one gives 5 exactly, and every exact square comes out exact.
 
 ## 6.2 How it works
 
@@ -17,7 +17,7 @@ The 1982 ROM has no square-root routine of its own: SQR x is EXP(0.5 · LN x), t
 - A straight line between the two squares that surround x gives the next digits: sqrt(x) ≈ n + (x − n²)/(2n + 1), plain linear interpolation. The denominator 2n + 1 is the odd number that the progression has just added. It is computed in integers on the Z80 and gives about 5 digits (relative error 7.6E-6, about 17 bits).
 - One Newton-Raphson step brings the root to the full precision of the 40-bit format.
 
-Zero returns zero and a negative argument gives report A, as before. An exact square leaves after the progression, with no division and no Newton step, and comes out exact.
+Zero returns zero and a negative argument gives report A, as before. An exact square needs no special case: after the progression its remainder is zero, the straight line gives n exactly and the Newton step leaves it unchanged, (x/n + n)/2 = n, so it comes out exact.
 
 Why one step is enough. Newton’s step doubles the number of correct bits. From the 17 bits of the straight line one step gives about 34, more than the 32 of the mantissa. A first guess made only from the exponent, the usual choice, has about 1 bit and needs five steps (1, 2, 4, 8, 16, 32 bits).
 
@@ -39,7 +39,7 @@ Table 6.1 — Three ways of computing SQR.
 
 ## 6.4 In the ROM
 
-SQR is the calculator literal \$28 (111 bytes). It uses calculator memory 3 and the routine STK-STORE. Only SQR, ASN and ACS call it, so ASN and ACS are faster for this reason and because of the new ATN (Chapter 14).
+SQR is the calculator literal \$28 (91 bytes). It uses calculator memory 3 and the routine STK-STORE. Only SQR, ASN and ACS call it, so ASN and ACS are faster for this reason and because of the new ATN (Chapter 14).
 
 ## 6.5 Results
 
@@ -48,11 +48,11 @@ Table 6.2 — SQR in the 1982 ROM, in the real Looking Glass ROM (lg18v08) and i
 | **Measure**                       | **1982 ROM**                        | **Looking Glass** | **New ROM** |
 |-----------------------------------|-------------------------------------|-------------------|-------------|
 | Time, random arguments (T-states) | 384,690                             | 96,750            | 15,216      |
-| Time, exact squares (T-states)    | 382,015                             | 23,338            | 2,493       |
+| Time, exact squares (T-states)    | 382,015                             | 23,338            | 13,374      |
 | Maximum error (ulp)               | 45.0                                | 0.74              | 0.75        |
 | Mean error (ulp)                  | 9.25                                | 0.25              | 0.26        |
 | Correctly rounded                 | 16%                                 | 84%               | 82%         |
-| Bytes of the routine              | 7 (the general power does the work) | not counted       | 111         |
+| Bytes of the routine              | 7 (the general power does the work) | not counted       | 91          |
 
 The Looking Glass routine, measured on its real ROM, is as accurate as this one (it is even slightly better in the share of correctly rounded results, 84% against 82%) and about 4 times faster than the 1982 routine, but 6.1 times slower than the new one: the difference is the starting point of the iteration. Neither reaches 100%, because both end with the same two operations, a division and an addition, each with its rounding: a result can be one bit from the correctly rounded value. The difference of two points is in the step itself: the straight line gives about 17 bits and one step about 34, which leaves up to 0.1 ulp of the method before the two roundings, while the Looking Glass iterates until the guess no longer changes, so that its last step starts from a converged value and has only the roundings. A second step on the result of this ROM lowered the maximum error from 0.80 to 0.75 ulp and raised the share of correctly rounded results by 1.5 points, in a sample of 400 arguments, which is the size of the difference to the Looking Glass ROM. Verification: the 170 arguments were compared with the exact root computed with 50 digits; zero and the negative arguments give the same result as in 1982.
 
