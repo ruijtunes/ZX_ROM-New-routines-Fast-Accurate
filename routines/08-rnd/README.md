@@ -45,6 +45,10 @@ Table 8.2 — The three versions of RND (the function alone, T-states in the emu
 | First version of this ROM (SAM Coupé) | 254            | different    | 57 (47 + 10) | 608          |
 | This ROM                              | 75             | 1982         | 67 (47 + 20) | 1,460        |
 
+#### Historical note
+
+The generator is a multiplicative congruential generator of the kind that D. H. Lehmer proposed in 1949: X → a·X mod m with m prime. Here m = 65537 = 2¹⁶ + 1 is a Fermat prime, which lets the state of 16 bits visit all its values and lets the reduction use 2¹⁶ ≡ −1 (mod 65537); the ZX81 and the Spectrum use a = 75. Appendix F gives the timeline.
+
 [`rnd.asm`](rnd.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.
 
 ## License
