@@ -17,7 +17,7 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 05 | [SQR](routines/05-sqr) | 25 times faster; maximum error 0.8 ulp (45 in 1982) |
 | 06 | [ABS and NEGATE](routines/06-abs-negate) | NEGATE 3.5 times faster on floats; ABS up to 3 times faster on integers |
 | 07 | [Integer powers](routines/07-integer-powers) | 10 to 27 times faster for positive exponents; X^0.5 through SQR; negative bases work |
-| 08 | [RND](routines/08-rnd) | 41 times faster; the same numbers as the 1982 ROM |
+| 08 | [RND](routines/08-rnd) | 32 times faster; the same numbers as the 1982 ROM |
 | 09 | [Multiply by 2](routines/09-mul-by-2) | About 2,400 T-states become about 290 per use |
 | 10 | [EXP](routines/10-exp) | Maximum error from 75 ulp to 1.2 ulp; 39% faster |
 | 11 | [LN](routines/11-ln) | The accuracy of 1982; 72% less time (229,000 → 65,000 T-states) |
