@@ -1,6 +1,6 @@
 # New routines for the ZX Spectrum 48K ROM
 
-Faster and more accurate replacements for routines of the ZX Spectrum 48K ROM: graphics (PLOT, CIRCLE, DRAW arcs), arithmetic (SQR, ABS/NEGATE, integer powers, RND, EXP, LN, SIN/COS/TAN/ATN, the multiplication loop, INT, decimal literals, a new addition and a tolerant comparison), SCREEN\$ that recognises the UDGs, a faster POINTERS, corrections of errors of the 1982 ROM and a letter-by-letter editor with a tokenizer.
+Faster and more accurate replacements for routines of the ZX Spectrum 48K ROM: graphics (PLOT, CIRCLE, DRAW arcs), arithmetic (SQR, ABS/NEGATE, integer powers, RND, EXP, LN, SIN/COS/TAN/ATN, the multiplication loop, INT, decimal literals, a new addition, a faster entry of the operators and the functions in expressions, and a tolerant comparison), SCREEN\$ that recognises the UDGs, a faster POINTERS, corrections of errors of the 1982 ROM and a letter-by-letter editor with a tokenizer.
 
 Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The chapters of the *New ZX Spectrum ROM Reference Manual* that explain the routines will be added folder by folder; [`routines/02-draw-arc`](routines/02-draw-arc), [`routines/05-sqr`](routines/05-sqr), [`routines/07-integer-powers`](routines/07-integer-powers), [`routines/08-rnd`](routines/08-rnd) and [`routines/12-decimal-literals`](routines/12-decimal-literals) already have theirs.
 
@@ -25,12 +25,13 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 13 | [Trigonometric functions](routines/13-trigonometry) | SIN and COS 2.2 and 2.3 times faster, TAN 2.6 times, all accurate to 1 unit up to 100,000 rad; ATN 2.8 to 2.9 times; ASN and ACS 5.7 to 7.7 times |
 | 14 | [INT and FP-TO-BC / FP-TO-A](routines/14-int-fp-to-bc) | Same results as in 1982, 3 to 10 times faster |
 | 15 | [The loop of the multiplication](routines/15-multiplication-loop) | Multiplication 15.5% faster; the functions 6% to 9% |
-| 16 | [The new addition](routines/16-new-addition) | Addition and subtraction correctly rounded in 100% of the cases tested (86% and 87% before); the addition 15% and the subtraction 22% faster than in 1982 |
+| 16 | [The new addition](routines/16-new-addition) | Addition and subtraction correctly rounded in 100% of the cases tested (86% and 87% before); the addition 16% and the subtraction 23% faster than in 1982 |
 | 17 | [Tolerant comparison](routines/17-tolerant-comparison) | 40 of 40 test equalities true (26 in 1982); 32 bytes |
 | 18 | [SCREEN\$ and the UDGs](routines/18-screen-udg) | UDGs found: 0 of 21 → 21 of 21; the same 75 bytes; 12 bytes in free blocks |
 | 19 | [POINTERS: the adjustment of the system pointers](routines/19-pointers) | 39% less time per call (2,118 → 1,298 T-states); 3 bytes fewer |
 | 20 | [Corrections](routines/20-corrections) | 28 of the 45 cataloged entries corrected, resolved or not reproducible |
 | 21 | [Small changes of the calculator and of BEEP](routines/21-calculator-small-changes) | The dispatch of the literals 0.6% to 2.0% faster in the functions; EXCHANGE 1 byte shorter; exact semitone table; the division always registers the 34th bit |
+| 22 | [FASTOP: operators and functions in expressions](routines/22-fastop) | 259 T-states less in every operator and every function of a BASIC expression; 10 bytes in a free block, the same size in the scanner |
 
 Times are T-states at 3.5 MHz measured in the emulator; "ulp" is one unit in the last place of the 32-bit mantissa.
 

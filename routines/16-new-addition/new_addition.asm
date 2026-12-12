@@ -17,19 +17,16 @@ ADD2:	call	label_3293
 	push	hl
 	ld	a,(de)
 	and	a
-	jp	z,ADD2_DONE
+	jp	z,ADD2_DONE		; y = 0: the sum is x
+	ld	c,a			; C = the exponent of y
 	ld	a,(hl)
 	and	a
-	jp	z,ADD2_Y
-	ld	a,(de)
-	cp	(hl)
-	jr	c,ADD2_ORD
-	ex	de,hl
+	jp	z,ADD2_Y		; x = 0: the sum is y
+	sub	c			; A = the exponent of x - the exponent of y
+	jr	nc,ADD2_ORD		; y has the smaller or the same exponent: HL is the larger
+	ex	de,hl			; HL = y, the larger
+	neg				; A = the difference of the exponents, positive
 ADD2_ORD:
-	ld	a,(de)
-	ld	c,a
-	ld	a,(hl)
-	sub	c
 	cp	41
 	jp	nc,ADD2_BIG
 	ld	b,a
@@ -119,9 +116,10 @@ ADD2_SUB:
 
 ; ---- ADD2_REDO
 ADD2_REDO:
-	pop	hl
+	pop	hl			; the smaller becomes the larger
 	push	ix
 	pop	de
+	xor	a			; the exponents are equal: the difference is 0
 	jp	ADD2_ORD
 
 ; ---- ADD2_ADD

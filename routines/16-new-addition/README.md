@@ -5,11 +5,11 @@
 
 ## Summary
 
-The addition and the subtraction are the most used routines of the calculator: every sum, every difference, every comparison and almost every function calls them. In the new ROM ADDITION works in two ways. Two small integers are added as before, in 16 bits, and the routine ADDFIX_INT repairs the one result that the 1982 code stores badly, −65536 (entry A3 of Appendix B). Everything else, two floating-point numbers or a float and an integer, goes to the new routine ADD2, which is at the address of FULL-ADDN. ADD2 does the sum in the registers of the Z80, in the manner of the Maths Pack of the Amstrad CPC (Section 18.9): it keeps in a guard byte the bits that leave the mantissa when the smaller operand is shifted, forms the sum over 40 bits and rounds it once. Both operations are correctly rounded, and the addition takes 15% less time than in 1982 and the subtraction 22% less. SUBTRACT is the same code, since x − y is x + (−y). In the source the two routines form the module ADDFIX.
+The addition and the subtraction are the most used routines of the calculator: every sum, every difference, every comparison and almost every function calls them. In the new ROM ADDITION works in two ways. Two small integers are added as before, in 16 bits, and the routine ADDFIX_INT repairs the one result that the 1982 code stores badly, −65536 (entry A3 of Appendix B). Everything else, two floating-point numbers or a float and an integer, goes to the new routine ADD2, which is at the address of FULL-ADDN. ADD2 does the sum in the registers of the Z80, in the manner of the Maths Pack of the Amstrad CPC (Section 18.9): it keeps in a guard byte the bits that leave the mantissa when the smaller operand is shifted, forms the sum over 40 bits and rounds it once. Both operations are correctly rounded, and the addition takes 16% less time than in 1982 and the subtraction 23% less. The order of the operands comes out of the same subtraction of the exponents that gives the shift (2 bytes and about 25 T-states fewer than the first version). SUBTRACT is the same code, since x − y is x + (−y). In the source the two routines form the module ADDFIX.
 
 ## Result
 
-- Addition and subtraction correctly rounded in 100% of the cases tested (86% and 87% before); the addition 15% and the subtraction 22% faster than in 1982
+- Addition and subtraction correctly rounded in 100% of the cases tested (86% and 87% before); the addition 16% and the subtraction 23% faster than in 1982
 
 ## Code
 
