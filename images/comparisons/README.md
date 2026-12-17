@@ -1,6 +1,6 @@
 # Visual comparisons: 1982 ROM against the new ROM
 
-Each GIF runs the same BASIC program on the 1982 ROM (left) and on the new ROM (right), in an emulator at 3.5 MHz without the contention of the ULA (which adds about 4.5% on real hardware). The clock is real time. In every program the final picture is identical pixel for pixel and colour for colour, except in the circles, where the new CIRCLE is more accurate and a few pixels differ.
+Each GIF runs the same BASIC program on the 1982 ROM (left) and on the new ROM (right), in an emulator (BORDER 0, PAPER 0, INK 7) at 3.5 MHz without the contention of the ULA (which adds about 4.5% on real hardware). The clock is real time. In every program the final picture is identical pixel for pixel and colour for colour, except in the circles, where the new CIRCLE is more accurate and a few pixels differ.
 
 | GIF | What it shows | 1982 ROM | New ROM | Faster |
 |---|---|---|---|---|
