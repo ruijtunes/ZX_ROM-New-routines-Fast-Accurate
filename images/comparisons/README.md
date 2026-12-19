@@ -18,6 +18,8 @@ Two charts, from the tables of the manual (mean over random arguments, 100 per t
 
 - [`chart_operations.png`](chart_operations.png): the time of one operation, in milliseconds.
 - [`chart_graphics_programs.png`](chart_graphics_programs.png): CIRCLE and whole programs, in seconds.
+- [`trig_accuracy.png`](trig_accuracy.png): the correct bits (out of 32) of SIN, COS and TAN in the 1982 ROM, in the new ROM and in four other machines, with the largest error of each (tables of the manual, 100 arguments per test).
+- [`trig_speed.png`](trig_speed.png): the speed of SIN, COS, TAN, ATN, ASN and ACS, with the 1982 ROM as 1x (Table 14.1 of the manual).
 
 ## The programs
 
