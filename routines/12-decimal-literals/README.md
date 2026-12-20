@@ -1,7 +1,7 @@
 # Decimal literals: rounded once
 
 **Replaces:** The conversion of the digits of a number (DEC-TO-FP)  
-**Manual:** chapter 11 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3, 6, 7, 8 and 11 are published; the other chapters are not published yet.
+**Manual:** chapter 11 of the *New ZX Spectrum ROM Reference Manual*, below.
 
 *Kind: improvement.*
 

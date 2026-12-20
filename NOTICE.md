@@ -2,7 +2,7 @@
 
 ## What is published
 
-The new routines written for this project, with a short description of each, and chapters 3 (DRAW), 6 (SQR), 7 (integer powers), 8 (RND) and 11 (decimal literals) of the reference manual. The compiled ROM is published in the Releases. The full ROM source, the other chapters of the reference manual and the test scripts are not published.
+The new routines written for this project, with a short description of each, the chapter of the reference manual that explains each routine (in the README of its folder) and the compiled ROM (in the Releases). The full ROM source, the rest of the manual and the test scripts are not published.
 
 ## The original ROM and its descendants
 

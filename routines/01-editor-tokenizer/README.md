@@ -1,7 +1,7 @@
 # Entering BASIC: the new editor
 
 **Replaces:** The K mode of the keyboard decoding (keyword tables) and the keyword-from-key path of the editor  
-**Manual:** chapter 2 of the *New ZX Spectrum ROM Reference Manual* (not published yet).
+**Manual:** chapter 2 of the *New ZX Spectrum ROM Reference Manual*, below.
 
 ## Summary
 
@@ -12,6 +12,74 @@ Compared with the original ROM, listings from books and magazines can be typed a
 ## Result
 
 - Listings can be typed as printed, in any capitalization
+
+## The manual: Chapter 2: Entering BASIC: the new editor
+
+
+*Kind: new capability.*
+
+### 2.1 Overview
+
+The new ROM has a single editor, and the old keyword mode (K) is gone. Keywords are typed letter by letter, the way BASIC is printed: PRINT, print or Print, in L or C mode.
+
+Compared with the original ROM, listings from books and magazines can be typed as they appear, you no longer have to remember which key holds which keyword or which mode you are in, and the cursor starts every line in L instead of K.
+
+When you press ENTER a tokenizer converts every keyword in the line in one pass, whatever the capitalization. It is careful about what it touches: text inside quotes, text after REM, numbers, and longer names such as printer, print_out or print\$ stay exactly as typed, and so does anything typed as the answer to an INPUT. It is also forgiving. The space in two-word keywords is optional (GOTO becomes GO TO), FN accepts a one-letter name with no space (fna(2) is read as FN a(2)), and the spaces around each new token are removed so the line lists exactly as it does in the original ROM.
+
+VAL and VAL\$ tokenize their strings too, so `VAL "sqr 16"` gives 4.
+
+![](images/image2.png)
+
+### 2.2 Symbols on SYMBOL SHIFT
+
+SYMBOL SHIFT with a letter key gives the characters that the 1982 keyboard cannot print in L or C mode:
+
+| **Keys**               | **Result**                                                                                    |
+|------------------------|-----------------------------------------------------------------------------------------------|
+| SYMBOL SHIFT + Y, U    | `[` and `]`                                                                                   |
+| SYMBOL SHIFT + A, S, D | `~`, the vertical bar and the backslash                                                       |
+| SYMBOL SHIFT + F, G    | `{` and `}`                                                                                   |
+| SYMBOL SHIFT + I       | © (the only key that gives it)                                                                |
+| SYMBOL SHIFT + Q, E, W | the keywords LOAD, RUN and CODE (Q gives LOAD, E gives RUN, W gives CODE), as in OpenSE BASIC |
+
+The operators `<=`, `>=` and `<>` have no key of their own: they are typed with the characters `<` (SYMBOL SHIFT + R), `=` (SYMBOL SHIFT + L) and `>` (SYMBOL SHIFT + T), and the tokenizer turns them into their tokens at ENTER, because the three tokens are in the token table. The other SYMBOL SHIFT keys give the same characters as in the original ROM. None of these keys changes the mode: the graphics mode is entered only with CAPS SHIFT + 9.
+
+### 2.3 Modes
+
+The cursor letter shows the mode.
+
+| **Mode**          | **How to enter it**                                        | **What it does**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+|-------------------|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **L** (lowercase) | The default, and the mode you return to                    | Letters are typed in lowercase.                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **C** (capitals)  | CAPS SHIFT + 2 (CAPS LOCK); press it again to go back to L | Letters are typed in capitals. Since the tokenizer ignores case, keywords work in both L and C.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **E** (extended)  | CAPS SHIFT and SYMBOL SHIFT together                       | Letters give the same as in L. The digit keys give the color codes: PAPER 0 to 7 on the digits 0 to 7, BRIGHT 0 and 1 on 8 and 9, INK 0 to 7 with CAPS SHIFT and FLASH 0 and 1 with CAPS SHIFT + 8 and + 9. SYMBOL SHIFT with a digit gives the character printed on the key (`_ ! @ # $ % & ' ( )`), the same as in L mode and as in OpenSE BASIC (in the original ROM it gave ten keywords that the editor does not use). The mode ends when a character is inserted, as in the original ROM. |
+| **G** (graphics)  | CAPS SHIFT + 9; the same keys leave it                     | Keys 1 to 8 give the block graphics (with CAPS SHIFT the inverse ones) and keys A to U the user-defined graphics. The keys V to Z give nothing in the editor: no character is inserted and the mode does not change (the original ROM gave RND, INKEY\$, PI, FN and POINT). INKEY\$ is not changed.                                                                                                                                                                                             |
+| **K**             | —                                                          | No longer exists.                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+### 2.4 What was kept and what changed
+
+The editor itself is the original ROM editor. Cursor movement, DELETE, EDIT, line editing, the INPUT handling and the screen redraw run the same EDITOR routine as before. The new code is a thin wrapper, ED_ENTRY, around it. It clears any pending mode change, forces L mode and sets the report code to OK. Then it calls the original EDITOR. When that returns, it checks the INPUT flag: if the line was typed into an INPUT, the line is left exactly as typed. Otherwise it runs the new tokenizer once, over the edit line, before the syntax check.
+
+Only the way keywords get into the line has changed. In the original ROM each keyword came from one key, through the K mode and the keyword tables in the keyboard decoding. Now the keyword is plain letters in the line, and one routine turns the letters into tokens when ENTER is pressed.
+
+### 2.5 How the tokenizer works
+
+The tokenizer makes a single pass over the line and has no table of its own: it looks the words up in the ROM’s own token table. Letters are compared in either case.
+
+- A word becomes a token only if it starts where a word can start (not inside a string, not after REM, not inside a number, including its invisible 5-byte form, and not inside an identifier) and its letters are all there.
+- A space inside a table word (GO TO, OPEN \#) is optional in the text, so GOTO works, and FN and DEF FN accept a one-letter function name (FNa(3), FNa\$(3)).
+- A word must not be followed by a letter, `_` or `$`, so printer, print_out and print\$ are not PRINT, while print1 and print: are.
+- If a word fails the test the search goes on with the next word of the table (IN is skipped for INK and INPUT, AT for ATN). If nothing fits, the whole identifier is skipped, which also keeps variable names intact.
+- The spaces around a new token are deleted (all those before it, and one after it when the word ends in a letter, because LIST adds its own), so a typed line lists exactly like a line entered with keyword keys.
+- VAL and VAL\$ run the same routine over their string, through a second small entry point called VALTOK, and leave the spaces alone.
+
+### 2.6 Other changes
+
+- The keyboard decoding lost its K path: in E mode the letters now give the same as in L mode, so E only produces the color codes on the digit keys (PAPER, INK, BRIGHT and FLASH). INVERSE stays on CAPS SHIFT + 3 and + 4, as in the original ROM. The keyword tables are gone from the keyboard decoding, which frees ROM space for other uses.
+- The table that turns SYMBOL SHIFT letter keys into symbols now gives © on (SYMBOL SHIFT + I). SYMBOL SHIFT + E and + W gave no character. They gave the tokens `<=`, `>=` and `<>` for a time and now give LOAD, RUN and CODE, which saves typing the three most used commands.
+- The previous letter-by-letter tokenizer gave up on lines such as `FNa(2)`, and after the first failure the keys typed afterwards were appended to the broken line; the new one accepts them.
+- The symbol gate (the routine that decides what a keyword from a key press becomes) has 8 pairs: AND, OR, AT, STOP, NOT, STEP, TO and THEN become the characters of the keys. A token that is not in the table (LOAD, RUN, CODE) passes through, and in graphics mode a token is swallowed: nothing is inserted and the mode does not change. It takes 28 bytes.
+- Credit: the idea of typing the keywords letter by letter and tokenizing the line at ENTER, with a thin wrapper around the original editor, comes from the Looking Glass ROM and the Gosh Wonderful ROM, both by Geoff Wearmouth (the wrapper ED_ENTRY and the TOKENIZE routine of this ROM are written anew). The assignment of SYMBOL SHIFT + Q, E and W (LOAD, RUN, CODE) and the symbols of the digit keys in extended mode follow OpenSE BASIC by Andrew Owen (Source Solutions, GPL v2). Only the behavior was adopted.
 
 ## Code
 

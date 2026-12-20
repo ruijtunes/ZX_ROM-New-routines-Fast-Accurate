@@ -1,7 +1,7 @@
 # Integer powers
 
 **Replaces:** TO-POWER for integer exponents (the 1982 ROM computes every power through LN and EXP)  
-**Manual:** chapter 7 of the *New ZX Spectrum ROM Reference Manual*, below. Chapters 3, 6, 7, 8 and 11 are published; the other chapters are not published yet.
+**Manual:** chapter 7 of the *New ZX Spectrum ROM Reference Manual*, below.
 
 *Kind: improvement.*
 
