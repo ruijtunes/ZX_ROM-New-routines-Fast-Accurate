@@ -58,7 +58,7 @@ The Looking Glass routine, measured on its real ROM, is as accurate as this one 
 
 ![](images/ch6_sqr.png)
 
-*Figure 6.1 — SQR in the 1982 ROM, in the real Looking Glass ROM (lg18v08) and in the new ROM: time, largest error and share of correctly rounded results, over 150 random arguments (Table 6.2).*
+*Figure 6.1 — SQR in the 1982 ROM and in the new ROM: time, largest error and share of correctly rounded results, over 150 random arguments (Table 6.2).*
 
 ## Code
 

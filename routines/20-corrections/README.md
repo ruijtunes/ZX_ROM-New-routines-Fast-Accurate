@@ -4,13 +4,13 @@
 
 ## Summary
 
-The 1982 ROM contains a number of known errors, cataloged in several published lists and ROM projects. The new ROM corrects those that can be corrected without breaking compatibility. Appendix B lists 45 distinct entries and gives, for each one, the correction that was suggested, its status in the new ROM and the address where it lives. Of these, 28 are corrected, resolved or not reproducible, and 17 are not corrected, by design or because they are faults of the manuals, of user code or of the hardware rather than of the ROM.
+The 1982 ROM contains a number of known errors, cataloged in several published lists and ROM projects. The new ROM corrects those that can be corrected without breaking compatibility. Appendix B lists 45 distinct entries and gives, for each one, the correction that was suggested, its status in the new ROM and the address where it lives. Of these, 30 are corrected, resolved or not reproducible, and 15 are not corrected, by design or because they are faults of the manuals, of user code or of the hardware rather than of the ROM.
 
 The complete list, with the 45 entries, their sources, the correction that was suggested, the status and where each correction lives, is in [`faults.md`](faults.md) (Appendix B of the manual).
 
 ## Result
 
-- 28 of the 45 cataloged entries corrected, resolved or not reproducible
+- 30 of the 45 cataloged entries corrected, resolved or not reproducible
 
 ## The manual: Chapter 20: Corrections to the original ROM
 
@@ -19,7 +19,7 @@ The complete list, with the 45 entries, their sources, the correction that was s
 
 ### 20.1 Overview
 
-The 1982 ROM contains a number of known errors, cataloged in several published lists and ROM projects. The new ROM corrects those that can be corrected without breaking compatibility. Appendix B lists 45 distinct entries and gives, for each one, the correction that was suggested, its status in the new ROM and the address where it lives. Of these, 28 are corrected, resolved or not reproducible, and 17 are not corrected, by design or because they are faults of the manuals, of user code or of the hardware rather than of the ROM.
+The 1982 ROM contains a number of known errors, cataloged in several published lists and ROM projects. The new ROM corrects those that can be corrected without breaking compatibility. Appendix B lists 45 distinct entries and gives, for each one, the correction that was suggested, its status in the new ROM and the address where it lives. Of these, 30 are corrected, resolved or not reproducible, and 15 are not corrected, by design or because they are faults of the manuals, of user code or of the hardware rather than of the ROM.
 
 ### 20.2 What is corrected
 
@@ -36,7 +36,7 @@ The frequency of BEEP (one byte). BEEP computes the tone period for the routine 
 
 ### 20.3 What is not corrected
 
-The 17 entries that are not corrected are listed in the Not corrected table of Appendix B. They include the faults that concern user-written channels or machine code (the FN, USR and COLOUR CONTROLS errors), the limitation of the PLOT and DRAW commands to the upper 22 lines, and the leading space on the first line, which is kept so that listings appear as in books and magazines. One of them concerns the new editor: the routine that repeats a held key, K_REPEAT, still re-inserts the stored key without testing whether it is a keyword. In the new ROM only SYMBOL SHIFT + Q, E and W, which give the keywords LOAD, RUN and CODE, can still produce a keyword that way, so the effect is much smaller than in the original ROM (entry E16).
+The 15 entries that are not corrected are listed in the Not corrected table of Appendix B. They include the faults that concern user-written channels or machine code (the FN, USR and COLOUR CONTROLS errors), the limitation of the PLOT and DRAW commands to the upper 22 lines, and the leading space on the first line, which is kept so that listings appear as in books and magazines. One of them concerns the new editor: the routine that repeats a held key, K_REPEAT, still re-inserts the stored key without testing whether it is a keyword. In the new ROM only SYMBOL SHIFT + Q, E and W, which give the keywords LOAD, RUN and CODE, can still produce a keyword that way, so the effect is much smaller than in the original ROM (entry E16).
 
 ### 20.4 Corrected implicitly
 
