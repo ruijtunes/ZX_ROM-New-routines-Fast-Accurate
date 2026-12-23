@@ -19,8 +19,8 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 07 | [Integer powers](routines/07-integer-powers) | 10 to 27 times faster for positive exponents; X^0.5 through SQR; negative bases work |
 | 08 | [RND](routines/08-rnd) | 32 times faster; the same numbers as the 1982 ROM |
 | 09 | [Multiply by 2](routines/09-mul-by-2) | About 2,400 T-states become about 290 per use |
-| 10 | [EXP](routines/10-exp) | Maximum error from 75 ulp to 1.2 ulp; 39% faster |
-| 11 | [LN](routines/11-ln) | The accuracy of 1982; 72% less time (229,000 → 65,000 T-states) |
+| 10 | [EXP](routines/10-exp) | Maximum error from 81 ulp to 1.8 ulp; 39% faster |
+| 11 | [LN](routines/11-ln) | The mean error of 1982; 72% less time (229,000 → 65,000 T-states) |
 | 12 | [Decimal literals](routines/12-decimal-literals) | Literals of up to 9 digits always correctly rounded, 32% to 37% faster |
 | 13 | [Trigonometric functions](routines/13-trigonometry) | SIN and COS 2.0 times faster, TAN 2.5 times, all accurate to about 1 unit up to 100,000 rad, also near the zeros; ATN 2.8 to 2.9 times; ASN and ACS 5.7 to 7.7 times |
 | 14 | [INT and FP-TO-BC / FP-TO-A](routines/14-int-fp-to-bc) | Same results as in 1982, 3 to 10 times faster |

@@ -5,11 +5,11 @@
 
 ## Summary
 
-LN takes about 65,000 T-states instead of 229,000, 72% less, with the accuracy of the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 157,000 T-states instead of 376,000.
+LN takes about 65,000 T-states instead of 229,000, 72% less, with the same mean error as the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 157,000 T-states instead of 376,000.
 
 ## Result
 
-- The accuracy of 1982; 72% less time (229,000 → 65,000 T-states)
+- The mean error of 1982; 72% less time (229,000 → 65,000 T-states)
 
 ## The manual: Chapter 10: LN: the logarithm through atanh
 
@@ -18,7 +18,7 @@ LN takes about 65,000 T-states instead of 229,000, 72% less, with the accuracy o
 
 ### 10.1 What it does
 
-LN takes about 65,000 T-states instead of 229,000, 72% less, with the accuracy of the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 157,000 T-states instead of 376,000.
+LN takes about 65,000 T-states instead of 229,000, 72% less, with the same mean error as the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 157,000 T-states instead of 376,000.
 
 ### 10.2 How it works
 
@@ -36,15 +36,15 @@ The constants of the calculator. The literals stk-zero, stk-one, stk-half, stk-p
 
 ### 10.4 Results
 
-Table 10.1 — LN and x^y in the 1982 ROM and in the new ROM. Errors in ulp (LN, over 100 arguments from 10⁻³⁰ to 10³⁰) or in units of 2⁻³² (LN of 0.5 to 2, absolute; x^y with x from 0.5 to 9 and non-integer y from 0.3 to 3.7, relative; 60 pairs).
+Table 10.1 — LN and x^y in the 1982 ROM and in the new ROM. Errors in ulp (LN, over 2,000 arguments from 10⁻³⁰ to 10³⁰) or in units of 2⁻³² (LN of 0.5 to 2, absolute; x^y with x from 0.5 to 9 and non-integer y from 0.3 to 3.7, relative; 1,000 pairs; the LN of 0.5 to 2 over 2,000 arguments).
 
 | **Operation**     | **1982 time** | **New time** | **1982 error mean / max** | **New error mean / max** |
 |-------------------|---------------|--------------|---------------------------|--------------------------|
-| LN, 10⁻³⁰ to 10³⁰ | 228,571       | 65,005       | 0.40 / 1.22               | 0.41 / 1.24              |
-| LN, 0.5 to 2      | 227,108       | 62,798       | 0.22 / 0.89               | 0.29 / 1.10              |
-| x^y               | 376,296       | 157,114      | 1.76 / 12.3               | 1.98 / 11.9              |
+| LN, 10⁻³⁰ to 10³⁰ | 228,648       | 64,743       | 0.40 / 1.24               | 0.40 / 1.84              |
+| LN, 0.5 to 2      | 227,539       | 62,672       | 0.23 / 1.12               | 0.25 / 1.12              |
+| x^y               | 377,276       | 157,649      | 1.93 / 13.8               | 1.79 / 10.9              |
 
-The accuracy of LN is that of 1982; the gain is time. The error of x^y is dominated by the rounding of the product y · LN x, whatever the accuracy of EXP. Verification: about 250 arguments with 32 significant bits and seventeen special values (1, 0.5, 2, e, 10, 10⁻³⁸, 10³⁸ and the points around 3/4 and 1.5) were compared with the exact value.
+The mean error of LN is that of 1982 (0.40 ulp) and so is its error for all the arguments tested but one: the gain is time. The exception is x = 1.1066, where ln x is only 0.10 and one ulp is very small: the error is 1.84 ulp there (0.84 in 1982), which is 0.12 units of 2⁻³² in absolute terms, as in the row for 0.5 to 2. Figure 9.1 (right; see the [chapter on EXP](../10-exp/README.md)) shows the errors of both routines. The error of x^y is dominated by the rounding of the product y · LN x, whatever the accuracy of EXP. Verification: 2,000 arguments with 32 significant bits and seventeen special values (1, 0.5, 2, e, 10, 10⁻³⁸, 10³⁸ and the points around 3/4 and 1.5) were compared with the exact value.
 
 ### 10.5 The polynomial and its coefficients
 
@@ -63,6 +63,25 @@ Table 10.2 — The polynomial of LN: the coefficients and the bytes after the li
 ##### Historical note
 
 Both the routine of 1982 and this one reduce the argument and then approximate a small remainder, which is also the structure of the first logarithm algorithms: Briggs (1624) decomposed the argument into factors 1 + q/10ⁱ with tabulated logarithms, and CORDIC, the pseudo-division of Meggitt (1962) and the Intel 8087 (1980) do the same in binary, with factors 1 + 2⁻ᵏ \[27\]. The form used here, ln m = 2·atanh((m − 1)/(m + 1)), is the one that Shirriff considers the probable basis of the first CORDIC logarithm. Appendix F tells the story and checks LN near 1 (Table F.2).
+
+### 10.6 An example: a Geiger counter
+
+A program of the kind that a BASIC programmer of the time would write uses both routines. Each atom of a sample decays after a time t that follows the exponential law, and t = −LN(1 − RND)/λ gives it from a random number. EXP gives the number of decays expected in each of 256 columns of time, N·(e^(−λx) − e^(−λ(x+1))), which line 30 draws in red before the counting starts (the 256 columns span five times 1/λ). The decays are then counted in green, one more pixel each time.
+
+    10 BORDER 0: PAPER 0: INK 7: CLS : RANDOMIZE 1
+    20 DIM c(256): LET n=3000: LET l=5/256
+    30 FOR x=0 TO 255: PLOT INK 2;x,INT (n*(EXP (-x*l)-EXP (-(x+1)*l))*2): NEXT x
+    40 FOR i=1 TO n
+    50 LET b=INT (-LN (1-RND)/l)+1
+    60 IF b<=256 THEN LET c(b)=c(b)+1: PLOT INK 4;b-1,c(b)*2-2: DRAW INK 4;0,1
+    70 IF i/25=INT (i/25) THEN PRINT AT 0,0;INK 7;i;" decays"
+    80 NEXT i
+
+With RANDOMIZE 1 both ROMs produce the same random numbers, the same 3,000 decays and the same final picture. The difference is the time: after 2 minutes the 1982 ROM has counted 650 atoms and the new ROM 1,550, and the whole run takes 7.2 minutes in 1982 against 3.6 minutes in the new ROM (Figure 10.1; measured in the emulator at 3.5 MHz, without contention). The columns are noisy because 3,000 atoms are few: a column near the origin has about 58 counts and a noise of about 13%.
+
+![](../../images/comparisons/exp_ln_decay_race.png)
+
+*Figure 10.1 — The Geiger counter with the same program and the same random numbers: in the 1982 ROM after 2 minutes (left, 650 atoms counted), in the new ROM after 2 minutes (centre, 1,550 atoms) and the finished run (right, 3,000 atoms; 7.2 minutes in 1982, 3.6 minutes in the new ROM, and the same picture). Red: the counts expected, drawn with EXP; green: the atoms counted, with their waiting times given by LN.*
 
 ## Code
 

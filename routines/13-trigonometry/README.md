@@ -65,6 +65,16 @@ The error no longer grows with the angle up to 102,942 radians: SIN with \|x\| u
 
 **VERIFICATION:** 560 calls of the other functions (the four operations, SQR, EXP, LN, ATN, ASN, ACS, the power and INT) give the same bytes as before the change; 85 DRAW arcs with random angles give the same bitmap; the 40 trigonometric equalities typed in BASIC, from SIN(PI/6)=.5 to COS 2=1−2·(SIN 1)², are all true (39 before the change); and SIN, COS and TAN were compared with the exact values at 0, 10⁻³⁸, 0.5, ±1, ±100, 10⁵ and at the limit of 102,942 radians.
 
+Figure 14.1 gives the accuracy of SIN, COS and TAN as the number of correct bits out of 32, in this ROM and in the other machines of Chapter 18, and Figure 14.2 the speed of the six functions.
+
+![](../../images/comparisons/trig_accuracy.png)
+
+*Figure 14.1 — Correct bits out of 32 in SIN, COS and TAN: the 1982 ROM, this ROM and four other machines (the largest error in 100 arguments per test, against a 50-digit reference; Table 18.7). The other machines were measured by running their own ROMs in an emulator.*
+
+![](../../images/comparisons/trig_speed.png)
+
+*Figure 14.2 — The speed of the six functions with the 1982 ROM as 1× (mean time of one call, from 50 to 70 random arguments per row; Table 14.1). The entry points are the same.*
+
 ### 14.5 The polynomials and their coefficients
 
 The series literal (\$80 + n) evaluates P(w) = c₀ + w·(c₁ + w·(c₂ + … + w·cₙ)) by Horner’s rule. The value w is on the calculator stack; the n + 1 constants follow the literal, from cₙ to c₀, each in the format of STK-DATA without its opcode: a header byte (bits 7 and 6: the number of mantissa bytes minus one, from 1 to 4; bits 5 to 0: the exponent minus \$50) and those mantissa bytes, the first with its sign in bit 7; the bytes that are not stored are zero. The tables give, for each constant, its value and the bytes of the ROM. The sine, the cosine and the arc tangent are polynomials of minimum relative error in w = r², computed with the algorithm of Remez; the maximum error of each polynomial alone, on its range, is given under its table. The same literal evaluates the polynomials of EXP (series-09, Table 9.2) and of LN (series-04, Table 10.2).
@@ -107,7 +117,6 @@ Table 14.4 — The polynomial Q(w) of the arc tangent, w = t²: atan t = t·Q(t�
 | 1 (t)                      | 1                | 31 00          |
 
 ATN: series-06 (7 constants). Range: t between 0 and tan(π/8) = 0.4142. Maximum relative error of the polynomial alone: 1.4×10⁻¹⁰ (0.58 units).
-
 ##### Historical note
 
 CORDIC (Volder, 1956 to 1959 \[30\]) computes sines and cosines with shifts, additions and a table of angles, and the 8087 used it for the first bits of the angle and a rational approximation for the rest \[27\]. The Spectrum has no table of angles and evaluates series, as this chapter describes (Appendix F).

@@ -5,11 +5,11 @@
 
 ## Summary
 
-EXP is 39% faster (about 145,000 T-states become about 88,000) and its maximum error is 1.2 ulp for every argument tested, of either sign, against 75 ulp. The error of the 1982 routine grew with the size of the argument.
+EXP is 39% faster (about 145,000 T-states become about 88,000) and its maximum error is 1.8 ulp in 5,000 random arguments, of either sign, against 81 ulp. The error of the 1982 routine grew with the size of the argument.
 
 ## Result
 
-- Maximum error from 75 ulp to 1.2 ulp; 39% faster
+- Maximum error from 81 ulp to 1.8 ulp; 39% faster
 
 ## The manual: Chapter 9: EXP: an accurate reduction and a faster polynomial
 
@@ -18,7 +18,7 @@ EXP is 39% faster (about 145,000 T-states become about 88,000) and its maximum e
 
 ### 9.1 What it does
 
-EXP is 39% faster (about 145,000 T-states become about 88,000) and its maximum error is 1.2 ulp for every argument tested, of either sign, against 75 ulp. The error of the 1982 routine grew with the size of the argument.
+EXP is 39% faster (about 145,000 T-states become about 88,000) and its maximum error is 1.8 ulp in 5,000 random arguments, of either sign, against 81 ulp. The error of the 1982 routine grew with the size of the argument.
 
 ### 9.2 How it works
 
@@ -35,17 +35,23 @@ EXP calls EXP_REDUCE (49 bytes) and uses EXP_NEGT (13 bytes) for n \< 0. The pol
 
 ### 9.4 Results
 
-Table 9.1 — EXP in the 1982 ROM and in the new ROM: mean / maximum error (ulp) and mean time (T-states), 90 random arguments per row with all 32 bits of the mantissa, against the exact value.
+Table 9.1 — EXP in the 1982 ROM and in the new ROM: mean / maximum error (ulp) and mean time (T-states), 1,000 random arguments per row with all 32 bits of the mantissa, against the exact value.
 
 | **x**      | **1982 error** | **New error** | **1982 time** | **New time** |
 |------------|----------------|---------------|---------------|--------------|
-| 0 to 2     | 0.44 / 1.53    | 0.34 / 0.96   | 141,244       | 85,888       |
-| 2 to 10    | 2.16 / 6.87    | 0.41 / 1.21   | 142,097       | 88,552       |
-| 10 to 85   | 20.15 / 74.51  | 0.40 / 1.07   | 141,690       | 88,758       |
-| −10 to 0   | 2.42 / 9.64    | 0.32 / 0.91   | 150,353       | 88,642       |
-| −85 to −10 | 19.07 / 64.73  | 0.31 / 0.92   | 150,591       | 89,147       |
+| 0 to 2     | 0.50 / 2.34    | 0.32 / 1.22   | 141,688       | 85,312       |
+| 2 to 10    | 1.94 / 8.97    | 0.35 / 1.84   | 142,143       | 88,403       |
+| 10 to 85   | 18.04 / 76.62  | 0.37 / 1.67   | 142,292       | 88,435       |
+| −10 to 0   | 2.40 / 10.68   | 0.30 / 1.09   | 150,815       | 88,174       |
+| −85 to −10 | 19.43 / 80.54  | 0.29 / 1.20   | 151,224       | 88,975       |
 
-**VERIFICATION:** 300 arguments in ten ranges and the limits listed above were compared with the exact value; the calculator stack was balanced in every case. All tests use arguments with 32 significant bits: arguments rounded to 20 or 24 bits hide errors of the reduction, because the subtraction is then exact by chance.
+**VERIFICATION:** 5,000 arguments in five ranges (1,000 in each) and the limits listed above were compared with the exact value; the calculator stack was balanced in every case. All tests use arguments with 32 significant bits: arguments rounded to 20 or 24 bits hide errors of the reduction, because the subtraction is then exact by chance.
+
+What the programmer sees. PRINT EXP n, for n from −85 to −1 and from 1 to 85, prints a wrong last digit in 35 of the 170 cases in the 1982 ROM and in one in the new ROM (EXP 68, whose exact value, 3.40427604993E+29, is a hair below a rounding boundary). PRINT EXP 85 gives 8.2230126E+36 instead of 8.2230127E+36, PRINT EXP -83 gives 8.9858261E-37 instead of 8.9858259E-37, wrong in the seventh digit, and PRINT EXP 80 gives 5.5406223E+34 instead of 5.5406224E+34. Figure 9.1 shows the error of the two routines against the argument.
+
+![](../../images/comparisons/exp_ln_accuracy.png)
+
+*Figure 9.1 — The error of EXP (left: 5,000 random arguments between −85 and 85) and of LN (right: 2,000 arguments from 10⁻³⁰ to 10³⁰) in the 1982 ROM (red) and in the new ROM (green), in ulp. The error of EXP in 1982 grows with the size of the argument, up to 81 ulp; in the new ROM it stays under 1.8. LN keeps the mean error of 1982.*
 
 ### 9.5 The polynomial and its coefficients
 
