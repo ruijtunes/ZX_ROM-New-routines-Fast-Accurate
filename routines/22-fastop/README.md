@@ -78,6 +78,10 @@ Table 18.3b — Times of Table 18.1 for the new ROM, measured again with the fin
 | ASN, \|x\| ≤ 1    | 105,732        | 107,248            | +1.4%          |
 | ACS, \|x\| ≤ 1    | 108,499        | 109,214            | +0.7%          |
 
+![](images/ch22_fastop.png)
+
+*Figure 18.3 — The time that FASTOP saves in six statements of a FOR loop of 300 iterations (Table 18.3a).*
+
 ## Code
 
 [`fastop.asm`](fastop.asm) is the part of the ROM source that implements this routine (the call in the scanner and FASTOP). It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.

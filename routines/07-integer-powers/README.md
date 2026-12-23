@@ -32,6 +32,10 @@ Table 7.1 — x^n in the 1982 ROM and in the new ROM: time (T-states) / mean err
 
 For \|n\| ≤ 8 the new results are also more accurate. For \|n\| above 8 the error of the squares is a little larger than that of LN/EXP (Chapter 22). Verification: 694 positive and 693 negative exponents gave exact results when the result fits in 32 bits; n = 0 and \|n\| above 64 give the same bytes as the 1982 routine.
 
+![](images/ch7_powers.png)
+
+*Figure 7.1 — The integer powers x^n in the new ROM as the number of times faster than in the 1982 ROM (45 random bases and exponents per row; Table 7.1).*
+
 ## Code
 
 [`integer_powers.asm`](integer_powers.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.

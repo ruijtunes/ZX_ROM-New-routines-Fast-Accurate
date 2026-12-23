@@ -67,11 +67,11 @@ The error no longer grows with the angle up to 102,942 radians: SIN with \|x\| u
 
 Figure 14.1 gives the accuracy of SIN, COS and TAN as the number of correct bits out of 32, in this ROM and in the other machines of Chapter 18, and Figure 14.2 the speed of the six functions.
 
-![](../../images/comparisons/trig_accuracy.png)
+![](images/image17.png)
 
 *Figure 14.1 — Correct bits out of 32 in SIN, COS and TAN: the 1982 ROM, this ROM and four other machines (the largest error in 100 arguments per test, against a 50-digit reference; Table 18.7). The other machines were measured by running their own ROMs in an emulator.*
 
-![](../../images/comparisons/trig_speed.png)
+![](images/image18.png)
 
 *Figure 14.2 — The speed of the six functions with the 1982 ROM as 1× (mean time of one call, from 50 to 70 random arguments per row; Table 14.1). The entry points are the same.*
 

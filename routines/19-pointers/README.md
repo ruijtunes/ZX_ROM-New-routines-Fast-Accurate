@@ -48,6 +48,9 @@ Table 21.1 — POINTERS in the 1982 ROM and in the new ROM: mean time of one cal
 | LET b\$=a\$+"x"                                  | 24,507            | 21,787           |
 
 **VERIFICATION:** 3,000 calls with random pointers (some equal to the address) and with the address below, among and above the pointers, with BC positive and negative, give the same HL, DE, BC, A and fourteen pointers in the two routines. Three BASIC programs (strings with concatenation, slices, STR\$ and VAL; lines inserted and deleted, with variables and arrays; FOR loops, GOSUB and many variables) leave the same RAM after RUN, except for 5 or 6 bytes of the unused bottom of the machine stack. Nothing was tested on hardware.
+![](images/image34.png)
+
+*Figure 21.1 — POINTERS in the new ROM as the number of times faster than in the 1982 ROM, for the routine and for four statements of BASIC (Table 21.1).*
 
 ## Code
 

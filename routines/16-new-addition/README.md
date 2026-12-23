@@ -94,6 +94,13 @@ Table 12.3 — The operations that use the addition, in the 1982 ROM and in the 
 The addition takes 16% less time than in 1982 and the subtraction 23% less (Table 12.2). The comparison of two floats takes less time than in 1982 even though it is now tolerant, and the comparison of two equal numbers, which in 1982 did the whole subtraction, takes 59% less (Table 12.3). The functions that add and subtract many times (SIN, COS, TAN, ATN, ASN, ACS, LN, EXP and the power) spend part of their time here, and their times, in Chapters 9 to 11, 14 and 18, include the gain. The BASIC programs of Table 18.3 take 11% to 88% less time than in 1982, of which the addition is only a part. Multiplication and division do not use it.
 
 **VERIFICATION.** The 2,600 pairs of Table 12.2 were compared with exact arithmetic rounded to a 32-bit mantissa (ties away from zero): 100% equal in the addition and in the subtraction, with zero operands and the extreme exponents included.
+![](images/image29.png)
+
+*Figure 12.1 — Addition and subtraction in the 1982 ROM and in the new ROM: share of correctly rounded results and time of one operation (Table 12.2).*
+
+![](images/image30.png)
+
+*Figure 12.2 — The operations that use the addition, in the new ROM as the number of times faster than in the 1982 ROM (Table 12.3).*
 
 ## Code
 

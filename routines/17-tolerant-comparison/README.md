@@ -55,6 +55,9 @@ Table 13.2 — The 40 test equalities in the 1982 ROM and in the new ROM (F = fa
 | Number of true equalities, of 40                                  | 26           | 40          |
 
 **VERIFICATION:** 12,990 comparisons were checked against the rule above with no mismatch; 480 calls of MUL, DIV, SIN, COS, TAN, ATN, ASN, ACS, LN, EXP, SQR and the power give the same result as before the change. The loops FOR and NEXT, strings and the comparison with 0 are not changed (Chapter 22).
+![](images/image31.png)
+
+*Figure 13.1 — The 40 test equalities of Table 13.2: how many come out true in the 1982 ROM and in the new ROM.*
 
 ## Code
 

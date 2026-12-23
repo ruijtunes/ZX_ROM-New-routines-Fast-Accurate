@@ -44,6 +44,10 @@ PLOT-SUB was timed from entry to return for 5000 random pixels in both ROMs, wit
 
 All measurements in this section were performed with circles constrained to the visible screen and default screen attributes.
 
+![](images/image22.png)
+
+*Figure 5.1 — The pixel routine of PLOT: in the 1982 ROM its time grows with the position of the pixel in its byte, in the new ROM it is the same at every position (5,000 random pixels; Table 5.1).*
+
 ## Code
 
 [`plot_sub.asm`](plot_sub.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.

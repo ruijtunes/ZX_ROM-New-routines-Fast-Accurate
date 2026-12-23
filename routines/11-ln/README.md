@@ -44,7 +44,11 @@ Table 10.1 — LN and x^y in the 1982 ROM and in the new ROM. Errors in ulp (LN,
 | LN, 0.5 to 2      | 227,539       | 62,672       | 0.23 / 1.12               | 0.25 / 1.12              |
 | x^y               | 377,276       | 157,649      | 1.93 / 13.8               | 1.79 / 10.9              |
 
-The mean error of LN is that of 1982 (0.40 ulp) and so is its error for all the arguments tested but one: the gain is time. The exception is x = 1.1066, where ln x is only 0.10 and one ulp is very small: the error is 1.84 ulp there (0.84 in 1982), which is 0.12 units of 2⁻³² in absolute terms, as in the row for 0.5 to 2. Figure 9.1 (right; see the [chapter on EXP](../10-exp/README.md)) shows the errors of both routines. The error of x^y is dominated by the rounding of the product y · LN x, whatever the accuracy of EXP. Verification: 2,000 arguments with 32 significant bits and seventeen special values (1, 0.5, 2, e, 10, 10⁻³⁸, 10³⁸ and the points around 3/4 and 1.5) were compared with the exact value.
+The mean error of LN is that of 1982 (0.40 ulp) and so is its error for all the arguments tested but one: the gain is time. The exception is x = 1.1066, where ln x is only 0.10 and one ulp is very small: the error is 1.84 ulp there (0.84 in 1982), which is 0.12 units of 2⁻³² in absolute terms, as in the row for 0.5 to 2. Figure 9.1 (right) shows the errors of both routines. The error of x^y is dominated by the rounding of the product y · LN x, whatever the accuracy of EXP. Verification: 2,000 arguments with 32 significant bits and seventeen special values (1, 0.5, 2, e, 10, 10⁻³⁸, 10³⁸ and the points around 3/4 and 1.5) were compared with the exact value.
+
+![](images/image27.png)
+
+*Figure 10.1 — LN and x^y in the 1982 ROM and in the new ROM: mean time and mean error (Table 10.1).*
 
 ### 10.5 The polynomial and its coefficients
 
@@ -77,11 +81,11 @@ A program of the kind that a BASIC programmer of the time would write uses both 
     70 IF i/25=INT (i/25) THEN PRINT AT 0,0;INK 7;i;" decays"
     80 NEXT i
 
-With RANDOMIZE 1 both ROMs produce the same random numbers, the same 3,000 decays and the same final picture. The difference is the time: after 2 minutes the 1982 ROM has counted 650 atoms and the new ROM 1,550, and the whole run takes 7.2 minutes in 1982 against 3.6 minutes in the new ROM (Figure 10.1; measured in the emulator at 3.5 MHz, without contention). The columns are noisy because 3,000 atoms are few: a column near the origin has about 58 counts and a noise of about 13%.
+With RANDOMIZE 1 both ROMs produce the same random numbers, the same 3,000 decays and the same final picture. The difference is the time: after 2 minutes the 1982 ROM has counted 650 atoms and the new ROM 1,550, and the whole run takes 7.2 minutes in 1982 against 3.6 minutes in the new ROM (Figure 10.2; measured in the emulator at 3.5 MHz, without contention). The columns are noisy because 3,000 atoms are few: a column near the origin has about 58 counts and a noise of about 13%.
 
-![](../../images/comparisons/exp_ln_decay_race.png)
+![](images/image16.png)
 
-*Figure 10.1 — The Geiger counter with the same program and the same random numbers: in the 1982 ROM after 2 minutes (left, 650 atoms counted), in the new ROM after 2 minutes (centre, 1,550 atoms) and the finished run (right, 3,000 atoms; 7.2 minutes in 1982, 3.6 minutes in the new ROM, and the same picture). Red: the counts expected, drawn with EXP; green: the atoms counted, with their waiting times given by LN.*
+*Figure 10.2 — The Geiger counter with the same program and the same random numbers: in the 1982 ROM after 2 minutes (left, 650 atoms counted), in the new ROM after 2 minutes (centre, 1,550 atoms) and the finished run (right, 3,000 atoms; 7.2 minutes in 1982, 3.6 minutes in the new ROM, and the same picture). Red: the counts expected, drawn with EXP; green: the atoms counted, with their waiting times given by LN.*
 
 ## Code
 

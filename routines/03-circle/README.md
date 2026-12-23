@@ -73,8 +73,8 @@ The new CIRCLE is 16.8 times faster on average: 1000 circles take approximately 
 
 Raster fidelity also improves: the maximum deviation is at most 0.50 pixel for the new routine, compared with an average of 1.28 pixels for the 1982 routine. The two implementations draw exactly the same pixels in only 3% of the tested circles, predominantly the smallest, while using almost identical numbers of lit pixels on average (246 versus 247).
 
-| **Original ROM routine**                                                               | **New circle routine**                                                                 |
-|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| **Original ROM routine**                                                                   | **New circle routine**                                                                     |
+|--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
 | ![](images/image12.png) | ![](images/image13.png) |
 
 *Figure 4.2 — The new implementation gives a more aesthetically pleasing circle than the one in the original ROM.*
@@ -85,6 +85,10 @@ Raster fidelity also improves: the maximum deviation is at most 0.50 pixel for t
 ##### Historical note
 
 The integer walk along one octant, with an error that is updated by additions only, belongs to the family of Bresenham’s algorithm \[4\], developed at IBM in 1962 and published in 1965, which draws lines and circles without multiplications or square roots. The circle drawn by the arc machinery in 1982 is the opposite choice: all the generality of the arcs, at the price of time and of the shape (Appendix F).
+
+![](images/image21.png)
+
+*Figure 4.3 — CIRCLE in the new ROM as the number of times faster than in the 1982 ROM, by radius (1,000 random circles; Table 4.1).*
 
 ## Code
 

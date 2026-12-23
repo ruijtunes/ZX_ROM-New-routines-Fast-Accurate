@@ -51,6 +51,10 @@ The generator is a multiplicative congruential generator of the kind that D. H. 
 
 [`rnd.asm`](rnd.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.
 
+![](images/ch8_rnd.png)
+
+*Figure 8.1 — RND, LET A=RND and a FOR loop with LET A=RND in the new ROM as the number of times faster than in the 1982 ROM (Table 8.1). The numbers are the same.*
+
 ## License
 
 Free to use. Credit: sn3j (Germany), whose faster RND that keeps the sequence of 1982 is the idea of this routine, and Dr. Andy Wright (SAM Coupé ROM v3.0), who in 2008 allowed all his SAM Coupé ROMs to be freely redistributed, for the reduction modulo 65537 with 2^16 = -1 of the first version; the credits have to be kept.

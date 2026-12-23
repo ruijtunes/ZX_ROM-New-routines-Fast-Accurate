@@ -38,6 +38,9 @@ Table 17.1 — Net time of doubling a floating-point number (T-states, without t
 | mul-by-2 (new)             | 288          |
 
 **VERIFICATION:** twelve operands (floats, small integers, zero, 65535 and extreme values) give the same value as duplicate, addition and leave the stack in the same state.
+![](images/image33.png)
+
+*Figure 17.1 — The net time of doubling a floating-point number: duplicate and addition (1982) and the new literal mul-by-2 (Table 17.1).*
 
 ## Code
 

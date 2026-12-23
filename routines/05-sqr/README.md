@@ -56,6 +56,10 @@ Table 6.2 — SQR in the 1982 ROM, in the real Looking Glass ROM (lg18v08) and i
 
 The Looking Glass routine, measured on its real ROM, is as accurate as this one (it is even slightly better in the share of correctly rounded results, 84% against 82%) and about 4 times faster than the 1982 routine, but 6.1 times slower than the new one: the difference is the starting point of the iteration. Neither reaches 100%, because both end with the same two operations, a division and an addition, each with its rounding: a result can be one bit from the correctly rounded value. The difference of two points is in the step itself: the straight line gives about 17 bits and one step about 34, which leaves up to 0.1 ulp of the method before the two roundings, while the Looking Glass iterates until the guess no longer changes, so that its last step starts from a converged value and has only the roundings. A second step on the result of this ROM lowered the maximum error from 0.80 to 0.75 ulp and raised the share of correctly rounded results by 1.5 points, in a sample of 400 arguments, which is the size of the difference to the Looking Glass ROM. Verification: the 170 arguments were compared with the exact root computed with 50 digits; zero and the negative arguments give the same result as in 1982.
 
+![](images/ch6_sqr.png)
+
+*Figure 6.1 — SQR in the 1982 ROM, in the real Looking Glass ROM (lg18v08) and in the new ROM: time, largest error and share of correctly rounded results, over 150 random arguments (Table 6.2).*
+
 ## Code
 
 [`sqr.asm`](sqr.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.

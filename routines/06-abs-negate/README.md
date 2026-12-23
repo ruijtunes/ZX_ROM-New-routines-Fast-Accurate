@@ -45,6 +45,9 @@ Table 15.1 — Time of the routines, called directly (T-states, mean of 40 value
 | ABS, negative floating-point number | 96           | 97          | same         |
 
 **VERIFICATION:** all 131,071 small integers, 20,000 random floats and 906 mixed operations through the calculator give the same results as the 1982 code, apart from −65536.
+![](images/image32.png)
+
+*Figure 15.1 — NEGATE and ABS in the new ROM as the number of times faster than in the 1982 ROM (Table 15.1).*
 
 ## Code
 

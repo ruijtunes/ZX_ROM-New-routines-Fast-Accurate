@@ -309,6 +309,10 @@ Table 3.4 summarizes the deliberate differences between the 1982 and new impleme
 *  
 *
 
+![](images/ch3_arcs.png)
+
+*Figure 3.8 — Arcs of DRAW in the 1982 ROM and in the new ROM: the share of arcs more than 1 pixel off the ideal circle (800 random arcs, by radius) and the time of the routine with the 1982 routine as 100% (40 random arcs, by swept angle). Tables 3.2 and 3.3.*
+
 ## Code
 
 [`draw_arc.asm`](draw_arc.asm) is the part of the ROM source that implements this routine. It depends on the labels of the rest of the ROM source and is meant to be assembled inside it (sjasmplus). The labels are those of the ROM source.
