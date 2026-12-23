@@ -5,11 +5,11 @@
 
 ## Summary
 
-EXP is 44% faster (about 145,600 T-states become about 81,100) and its maximum error is 1.1 ulp in 5,000 random arguments, of either sign, against 81 ulp. The error of the 1982 routine grew with the size of the argument.
+EXP is 45% faster (about 145,600 T-states become about 80,400) and its maximum error is 1.1 ulp in 5,000 random arguments, of either sign, against 81 ulp. The error of the 1982 routine grew with the size of the argument.
 
 ## Result
 
-- Maximum error from 81 ulp to 1.1 ulp; 44% faster
+- Maximum error from 81 ulp to 1.1 ulp; 45% faster
 
 ## The manual: Chapter 9: EXP: an accurate reduction and a faster polynomial
 
@@ -18,7 +18,7 @@ EXP is 44% faster (about 145,600 T-states become about 81,100) and its maximum e
 
 ### 9.1 What it does
 
-EXP is 44% faster (about 145,600 T-states become about 81,100) and its maximum error is 1.1 ulp in 5,000 random arguments, of either sign, against 81 ulp. The error of the 1982 routine grew with the size of the argument.
+EXP is 45% faster (about 145,600 T-states become about 80,400) and its maximum error is 1.1 ulp in 5,000 random arguments, of either sign, against 81 ulp. The error of the 1982 routine grew with the size of the argument.
 
 ### 9.2 How it works
 
@@ -42,8 +42,8 @@ Table 9.1 — EXP in the 1982 ROM and in the new ROM: mean / maximum error (ulp)
 | 0 to 2     | 0.50 / 2.34    | 0.29 / 1.00   | 141,688       | 76,726       |
 | 2 to 10    | 1.94 / 8.97    | 0.28 / 1.07   | 142,143       | 78,502       |
 | 10 to 85   | 18.04 / 76.62  | 0.30 / 1.07   | 142,292       | 78,790       |
-| −10 to 0   | 2.40 / 10.68   | 0.29 / 0.98   | 150,815       | 84,933       |
-| −85 to −10 | 19.43 / 80.54  | 0.28 / 1.05   | 151,224       | 86,430       |
+| −10 to 0   | 2.40 / 10.68   | 0.29 / 0.98   | 150,815       | 83,338       |
+| −85 to −10 | 19.43 / 80.54  | 0.28 / 1.05   | 151,224       | 84,749       |
 
 **VERIFICATION:** 5,000 arguments in five ranges (1,000 in each) and the limits listed above were compared with the exact value; the calculator stack was balanced in every case. All tests use arguments with 32 significant bits: arguments rounded to 20 or 24 bits hide errors of the reduction, because the subtraction is then exact by chance.
 
