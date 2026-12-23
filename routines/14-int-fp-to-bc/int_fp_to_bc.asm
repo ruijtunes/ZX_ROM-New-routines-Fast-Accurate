@@ -37,23 +37,20 @@ label_36AF:
 ;
 
 ; X_NEG: INT of a negative number (it was inside the routine INT: the calculator literal $27 jumps here).
-; truncate gives -3 for -3.4 but INT must give -4, so one is subtracted when there was a fraction.
+; truncate gives -3 for -3.4 but INT must give -4: with t = truncate(x), INT x = t + sgn(x - t), because x - t is in (-1, 0]
+; (exact) and is zero only for a whole number. 7 literals and no jump; the 1982 script had 10 literals and a jump.
 X_NEG:
 	rst     28h             ;; FP-CALC              x.    (= -3.4).
-        DEFB    $31
-        DEFB    $3A
-        DEFB    $C0
-        DEFB    $03
-        DEFB    $E0
-        DEFB    $01
-        DEFB    $30
-        DEFB    $00
-        DEFB    X_NEG_EXIT-$    ;;to EXIT               -3.
-        DEFB    $A1
-        DEFB    $03
-X_NEG_EXIT:
-	DEFB    $38
-        ret
+        DEFB    $31             ;;duplicate             -3.4, -3.4.
+        DEFB    $3A             ;;truncate              -3.4, -3.
+        DEFB    $C0             ;;st-mem-0              -3.4, -3.
+        DEFB    $03             ;;subtract              -.4
+        DEFB    $29             ;;sgn                   -1, or 0 when x was a whole number
+        DEFB    $E0             ;;get-mem-0             -1, -3.
+        DEFB    $0F             ;;addition              -4.
+        DEFB    $38             ;;end-calc
+        ret                     ; return.
+	DS	4,$FF			; free: 4 bytes (X_NEG was 14 bytes and is 10)
 
 
 ; ----------------------------------------------------------------------------
