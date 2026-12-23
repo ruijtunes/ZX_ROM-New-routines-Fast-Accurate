@@ -12,17 +12,15 @@ label_36C4:
 	call	EXP_REDUCE
 	rst     28h
 	DEFB	$E0	;;get-mem-0
-	DEFB	$89	;;series-09
-	DEFB	$5E,$27,$0E
-	DEFB	$61,$52,$8E
-	DEFB	$A4,$50,$5E,$B1
-	DEFB	$A7,$36,$07,$C9
-	DEFB	$AA,$08,$88,$12
-	DEFB	$EC,$2A,$AA,$AE,$79
-	DEFB	$EE,$2A,$AA,$AB,$A5
-	DEFB	$EF,$7F,$FF,$FF,$FC
-	DEFB	$F0,$7F,$FF,$FF,$FE
-	DEFB	$40,$B0,$00,$01
+	DEFB	$87	;;series-07: 8 constants, 7 turns; r is between -ln 2/2 and ln 2/2
+	DEFB	$24,$50		; a6
+	DEFB	$67,$36,$C9		; a5
+	DEFB	$6A,$08,$89		; a4
+	DEFB	$EC,$2A,$AA,$44,$A3	; a3
+	DEFB	$EE,$2A,$AA,$AA,$2D	; a2
+	DEFB	$F0,$00,$00,$00,$1E	; a1
+	DEFB	$F1,$00,$00,$00,$00	; a0 = 1
+	DEFB	$40,$B0,$00,$01	; 1, as a small integer
 	DEFB    $E3	;;get-mem-3
 	DEFB    $38	;;end-calc
         call    label_2DD5
@@ -62,7 +60,9 @@ EXP_REDUCE:
 	DEFB	$31	;;duplicate
 	DEFB	$34,$F1,$38,$AA,$3B,$29	;;stk-data
 	DEFB	$04	;;multiply
-	DEFB	$3A	;;truncate
+	DEFB	$A2	;;stk-half
+	DEFB	$0F	;;addition
+	DEFB	$27	;;int          n = INT(x/ln 2 + 1/2): rounded to the nearest
 	DEFB	$C3	;;st-mem-3
 	DEFB	$38	;;end-calc
 	call	label_2DD5
@@ -72,12 +72,11 @@ EXP_REDUCE:
 	DEFB	$05
 EXP_RED_ZERO:
 	pop	af
-	xor	a
-	jp	label_350B
+	jp	EXP_NZ
 EXP_RED_OK:
 	rst	28h
 	DEFB	$E3	;;get-mem-3
-	DEFB	$34,$F0,$31,$72,$17,$00	;;stk-data
+	DEFB	$34,$B0,$31,$72,$17	;;stk-data LN2_HI (24 bits: 3 mantissa bytes)
 	DEFB	$04	;;multiply
 	DEFB	$03	;;subtract
 	DEFB	$E3	;;get-mem-3
