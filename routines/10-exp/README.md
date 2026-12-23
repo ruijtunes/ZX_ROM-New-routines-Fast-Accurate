@@ -51,7 +51,7 @@ What the programmer sees. PRINT EXP n, for n from −85 to −1 and from 1 to 85
 
 ![](images/image15.png)
 
-*Figure 9.1 — The error of EXP (left: 5,000 random arguments between −85 and 85) and of LN (right: 2,000 arguments from 10⁻³⁰ to 10³⁰) in the 1982 ROM (red) and in the new ROM (green), in ulp. The error of EXP in 1982 grows with the size of the argument, up to 81 ulp; in the new ROM it stays under 1.8. LN keeps the mean error of 1982.*
+*Figure 9.1 — The error of EXP (left: 5,000 random arguments between −85 and 85) and of LN (right: 2,000 arguments from 10⁻³⁰ to 10³⁰) in the 1982 ROM (gray) and in the new ROM (blue), in ulp. The error of EXP in 1982 grows with the size of the argument, up to 81 ulp; in the new ROM it stays under 1.8. LN keeps the mean error of 1982.*
 
 ![](images/image26.png)
 
