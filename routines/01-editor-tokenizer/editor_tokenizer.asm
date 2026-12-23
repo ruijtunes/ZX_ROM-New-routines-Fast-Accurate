@@ -46,14 +46,20 @@ ED_ENTRY:
 label_3901:
 	call	SET_LMODE		; L mode; leaves HL = FLAGS
 	res	3, (iy + $02)		; no mode change pending
-	dec	l			; HL = ERR_NR
-	ld	(hl), $FF		; 'OK'
-	call	label_0F2C		; the original EDITOR prepares the line
-	bit	5, (iy + $37)		; FLAGX: is it INPUT?
-	ret	nz			; yes: the line stays as it was typed
+	jp	label_0F2C		; the original EDITOR prepares the line and returns to the caller. ERR_NR is left as it is,
+					; as in the 1982 ROM: the report of the last error stays in it until ENTER or LINE-SCAN.
+
+; ---- ED_POST: the tokenizer, after the editor, for the main loop (11 bytes)
+;   MAIN-EXEC calls it in place of LINE-SCAN, and it goes on to LINE-SCAN.  The two ways out of the editor meet at the
+;   instruction after the call of ED_ENTRY: the normal one (RET) and the one of ED-ENTER when ERR_NR holds a report
+;   (LD SP,HL / RET), which skips whatever follows a CALL EDITOR.  So the tokenizer cannot be inside ED_ENTRY.
+;   INPUT does not need it: its line stays as it was typed.
+ED_POST:
 	ld	hl, ($5C59)		; E_LINE
 	ld	b, 1			; B = 1: delete the spaces around a word that becomes a token
-					; and on to TOKENIZE
+	call	TOKENIZE
+	jp	label_1B17		; LINE-SCAN, which returns to MAIN-EXEC
+	DS	$3908-$,$FF		; free: 2 bytes (TOKENIZE stays where it was)
 ; THE 'TOKENIZE' ROUTINE
 ;   Enter with HL pointing to the text, which ends with a carriage return, and
 ;   B = 1 to have the spaces around a new token deleted (all those before it, and one
