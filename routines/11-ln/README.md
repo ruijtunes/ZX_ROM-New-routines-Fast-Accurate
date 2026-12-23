@@ -73,19 +73,19 @@ Both the routine of 1982 and this one reduce the argument and then approximate a
 A program of the kind that a BASIC programmer of the time would write uses both routines. Each atom of a sample decays after a time t that follows the exponential law, and t = −LN(1 − RND)/λ gives it from a random number. EXP gives the number of decays expected in each of 256 columns of time, N·(e^(−λx) − e^(−λ(x+1))), which line 30 draws in red before the counting starts (the 256 columns span five times 1/λ). The decays are then counted in green, one more pixel each time.
 
     10 BORDER 0: PAPER 0: INK 7: CLS : RANDOMIZE 1
-    20 DIM c(256): LET n=3000: LET l=5/256
-    30 FOR x=0 TO 255: PLOT INK 2;x,INT (n*(EXP (-x*l)-EXP (-(x+1)*l))*2): NEXT x
+    20 DIM c(256): LET n=6000: LET l=5/256
+    30 FOR x=0 TO 255: PLOT INK 2;x,INT (n*(EXP (-x*l)-EXP (-(x+1)*l))): NEXT x
     40 FOR i=1 TO n
     50 LET b=INT (-LN (1-RND)/l)+1
-    60 IF b<=256 THEN LET c(b)=c(b)+1: PLOT INK 4;b-1,c(b)*2-2: DRAW INK 4;0,1
+    60 IF b<=256 THEN LET c(b)=c(b)+1: PLOT INK 4;b-1,c(b)-1
     70 IF i/25=INT (i/25) THEN PRINT AT 0,0;INK 7;i;" decays"
     80 NEXT i
 
-With RANDOMIZE 1 both ROMs produce the same random numbers, the same 3,000 decays and the same final picture. The difference is the time: after 2 minutes the 1982 ROM has counted 650 atoms and the new ROM 1,550, and the whole run takes 7.2 minutes in 1982 against 3.6 minutes in the new ROM (Figure 10.2; measured in the emulator at 3.5 MHz, without contention). The columns are noisy because 3,000 atoms are few: a column near the origin has about 58 counts and a noise of about 13%.
+With RANDOMIZE 1 both ROMs produce the same random numbers, the same 6,000 decays and the same final picture. The difference is the time: after 2 minutes the 1982 ROM has counted 700 atoms and the new ROM 1,675, and the whole run takes 13.4 minutes in 1982 against 6.3 minutes in the new ROM (Figure 10.2; measured in the emulator at 3.5 MHz, without contention). The columns are less noisy with 6,000 atoms than with 3,000: a column near the origin has about 116 counts and a noise of about 9%.
 
 ![](images/image16.png)
 
-*Figure 10.2 — The Geiger counter with the same program and the same random numbers: in the 1982 ROM after 2 minutes (left, 650 atoms counted), in the new ROM after 2 minutes (centre, 1,550 atoms) and the finished run (right, 3,000 atoms; 7.2 minutes in 1982, 3.6 minutes in the new ROM, and the same picture). Red: the counts expected, drawn with EXP; green: the atoms counted, with their waiting times given by LN.*
+*Figure 10.2 — The Geiger counter with the same program and the same random numbers: in the 1982 ROM after 2 minutes (left, 700 atoms counted), in the new ROM after 2 minutes (centre, 1,675 atoms) and the finished run (right, 6,000 atoms; 13.4 minutes in 1982, 6.3 minutes in the new ROM, and the same picture). Red: the counts expected, drawn with EXP; green: the atoms counted, with their waiting times given by LN.*
 
 ## Code
 
