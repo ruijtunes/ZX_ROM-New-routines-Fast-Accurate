@@ -7,7 +7,7 @@
 
 ## 7.1 What it does
 
-The power operator ^ has a fast path, IPOW, for an integer exponent n with 1 ≤ \|n\| ≤ 64. It computes xⁿ by repeated squaring, and 1/x^\|n\| for a negative n. Positive exponents are 10 to 27 times faster and negative ones 8 to 17 times faster. Negative bases now work: (−2)^3 is −8, where the 1982 ROM gives report A. The exponent 0.5 is sent to SQR (see Chapter 6): X^0.5 is 22 times faster and its error falls from 3.0 to 1.3 units. Every other exponent goes to the general power, which computes EXP(y · LN x) in about 157,000 T-states (376,000 in 1982).
+The power operator ^ has a fast path, IPOW, for an integer exponent n with 1 ≤ \|n\| ≤ 64. It computes xⁿ by repeated squaring, and 1/x^\|n\| for a negative n. Positive exponents are 10 to 27 times faster and negative ones 8 to 17 times faster. Negative bases now work: (−2)^3 is −8, where the 1982 ROM gives report A. The exponent 0.5 is sent to SQR (see Chapter 6): X^0.5 is 22 times faster and its error falls from 3.0 to 1.3 units. Every other exponent goes to the general power, which computes EXP(y · LN x) in about 148,000 T-states (377,000 in 1982).
 
 ## 7.2 How it works
 
