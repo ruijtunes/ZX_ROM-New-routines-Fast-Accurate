@@ -11,7 +11,7 @@ Every use of a variable in a BASIC program searches the area of the variables re
 
 - The last of 26 variables is found 22% faster (`LET b=z`: 13,953 → 10,834 T-states), `LET z=z+1` with 26 variables 26% faster, `LET z=a+b+c+d` 15%; with the first variables the gain is 1.8%.
 - 14 bytes in the free block of `$3704`; the call in LOOK-VARS is the same size, only its address changes. The area of the variables is not changed.
-- v0.2.4 (not released yet): the same statements take 2% to 4% less again, because the program is read faster ([NEXT-CHAR](../25-next-char)).
+- v0.2.4: the same statements take 2% to 4% less again, because the program is read faster ([NEXT-CHAR](../25-next-char)).
 
 ## The manual: section 18.6, The search for the variables: VNO_FAST
 

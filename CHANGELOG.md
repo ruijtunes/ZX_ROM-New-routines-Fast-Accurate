@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.4 (in preparation, not released yet)
+## v0.2.4
 
 - Multiplication: `MUL_PH` does two steps in every turn of its loop (41 bytes, 23 before): 52 T-states less in every call and 208 in every multiplication (4,838 → 4,630 T-states, 4.3%, the same arguments in both ROMs), the functions 1.8% to 2.9% faster (`SIN` 73,214 → 71,078, `TAN` 120,936 → 117,508, `EXP` 78,008 → 75,824, `LN` 62,201 → 60,785, `x^y` 147,790 → 143,908, `x^n` 3.3% to 3.7%, a 9-digit decimal literal 1.4%). The results are the same, bit by bit, in all the arguments tried.
 - NEXT-CHAR: RST 20 is a JP to `NCF` (20 bytes) that decides at once the characters of `$21` or more, without SKIP-OVER. Every PCW benchmark 1.1% to 3.4% faster. GET-CHAR, TEST-CHAR (`$001C`), CH-ADD+1 and SKIP-OVER are as in 1982; the same test in GET-CHAR (14 bytes) gave 0.65% more and was not adopted.

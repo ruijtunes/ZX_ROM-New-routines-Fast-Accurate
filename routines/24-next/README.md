@@ -12,7 +12,7 @@ In 1982 every turn of a FOR loop ran two scripts of the calculator: NEXT added t
 - About 1,000 T-states less in every turn of a FOR loop: 7.0% of an empty loop (14,270 → 13,276), 5.8% to 6.9% in the loops with decimals, a countdown and a limit n/2.
 - The whole NEXT, with `NEXT_ADD`, takes the 47 bytes of the NEXT of 1982 (`$1DAB` to `$1DD9`); REPORT-1 is still at `$1DD8` and NEXT-LOOP at `$1DDA`. No free byte was used.
 - PCW benchmark 1 (an empty loop of 1000 turns): 4.08 s → 3.79 s in v0.2.3.
-- v0.2.4 (not released yet): 233 to 255 T-states less again in every turn (610 in the nested loops), because the program is read faster ([NEXT-CHAR](../25-next-char)).
+- v0.2.4: 233 to 255 T-states less again in every turn (610 in the nested loops), because the program is read faster ([NEXT-CHAR](../25-next-char)).
 
 ## The manual: section 18.6, NEXT: one script of the calculator instead of two
 

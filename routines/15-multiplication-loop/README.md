@@ -9,7 +9,7 @@ MULTIPLY spends two thirds of its time in one loop of 33 steps, and the multipli
 
 ## Result
 
-- Multiplication 19.2% faster than in 1982 (5,735 → 4,636 T-states): 15.5% from the byte-at-a-time loop (v0.2.2) and 4.3% from the two steps in every turn (v0.2.4, not released yet).
+- Multiplication 19.2% faster than in 1982 (5,735 → 4,636 T-states): 15.5% from the byte-at-a-time loop (v0.2.2) and 4.3% from the two steps in every turn (v0.2.4).
 - The functions that use it: 6% to 9% faster with the first change and 2% to 3% more with the second.
 - `MUL_PH`: 41 bytes (23 before); the results are the same, bit by bit.
 

@@ -1,5 +1,5 @@
 ; ---------------------------------------------------------------------------
-; NEXT-CHAR: the reading of the program (v0.2.4, not released yet)
+; NEXT-CHAR: the reading of the program (v0.2.4)
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: the CALL of CH-ADD+1 at $0020 (RST 20). GET-CHAR ($0018), TEST-CHAR ($001C), CH-ADD+1 ($0074) and SKIP-OVER ($007D) are as in 1982.
 ; Author: ruijtunes (github.com/ruijtunes)   License: CC BY-NC 4.0 (see licenses/CC-BY-NC-4.0.txt)

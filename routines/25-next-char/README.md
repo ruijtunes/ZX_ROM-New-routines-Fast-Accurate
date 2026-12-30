@@ -1,7 +1,7 @@
 # NEXT-CHAR: the reading of the program
 
 **Replaces:** the CALL of CH-ADD+1 at `$0020` (RST 20, NEXT-CHAR); GET-CHAR (RST 18) and TEST-CHAR (`$001C`) are as in 1982  
-**Manual:** section 18.6 of the *New ZX Spectrum ROM Reference Manual*, below. Version v0.2.4 (not released yet).
+**Manual:** section 18.6 of the *New ZX Spectrum ROM Reference Manual*, below. Version v0.2.4.
 
 ## Summary
 
