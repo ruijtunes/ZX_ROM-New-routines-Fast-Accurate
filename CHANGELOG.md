@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.3
+
+- NEXT: one script of the calculator instead of two. `NEXT_ADD` (8 bytes) fetches the limit, the value and the step once, adds, stores the sum and goes on inside NEXT-LOOP, at its `get-mem-2`. Every turn of a FOR loop takes about 1,000 T-states less (an empty loop 14,270 → 13,276, 7.0%; 5.8% to 6.9% in a countdown, a step of 0.1 and a limit n/2). The results are the same, with whole numbers and with decimals. The whole NEXT takes the 47 bytes of 1982 (`$1DAB` to `$1DD9`): REPORT-1 is at `$1DD8` and NEXT-LOOP at `$1DDA`, where they were (FOR calls NEXT-LOOP), and no free byte was used (the address of the value is kept on the stack instead of being read again from MEM).
+- LOOK-VARS: `VNO_FAST` (14 bytes, `$3704`) in place of the call of NEXT-ONE skips at once the numbers with a name of one letter (6 bytes). With 26 variables the last one is found 22% faster, `LET z=z+1` 26% faster and `LET z=a+b+c+d` 15%; with the first variables 1.8%. The area of the variables is not changed.
+- PCW benchmarks (the eight programs of *Personal Computer World*), mean of the eight: 28.0 s (1982 ROM, same method: 53.8 s; published: 55.6 s). Creative Computing 28.0 s (29.3 s in v0.2.2); Rugg and Feldman, test 8, 52.1 s (52.4 s).
+- Free space: 63 bytes in 27 blocks, the largest of 8 (`$188C` to `$1893`).
+- Tested against v0.2.2: 45 FOR loops (25 with whole numbers, 20 with decimal limits and steps, negative steps, limits of 16 bits, loops that do not run), the errors 1 and 2 of NEXT, nested loops, a loop left with GO TO, a body that changes the variable, NEXT as a command and a line with NEXT entered; 4 programs with variables of one and of several letters, strings, arrays and FOR variables: the same screen and the same variables at every step. The ROM differs from v0.2.2 in 43 bytes (`$1DBD`–`$1DD7`, `$292C`–`$292D`, `$3704`–`$3711`).
+- The manual: chapter 18 measured again with this ROM, with two new subsections (the search for the variables and NEXT) and the PCW benchmarks (18.9.4); Appendix D updated.
+- File: `rom/v0.2.3/ZX48k_HSP.rom` (and the release), 16,384 bytes, SHA-256 26892d9baad033c167d89e78ec188dafce132c90452658ebf71f6fda3fd5c6fd.
+
 ## v0.2.2
 
 - EXP: n is x/ln 2 rounded to the nearest integer (INT(x/ln 2 + 1/2)), not truncated towards zero. Then |r| is at most ln 2/2, half of what it was, the polynomial needs 7 turns instead of 9 (series-07, 8 constants, 28 bytes of constants instead of 38) and the subtraction x - n*LN2_HI is still exact (Sterbenz). EXP takes 55 bytes instead of 65. 5,000 random arguments between -85 and 85: largest error 1.07 ulp (v0.2: 1.84; 1982: 80.5), mean 0.29 (v0.2: 0.33); time 80,421 T-states against 87,860 in v0.2 (145,632 in 1982): 8% less than v0.2, 45% less than 1982 (positive arguments 77,000 to 79,000, negative ones 83,000 to 85,000, because INT of a negative number is slower). x^y takes 148,432 T-states instead of 157,649. The limits (EXP 88.02, 88.03, -88.72, -88.73), the 170 values of PRINT EXP n and 27 edge cases are as in v0.2.

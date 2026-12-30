@@ -1,8 +1,8 @@
 # New routines for the ZX Spectrum 48K ROM
 
-Faster and more accurate replacements for routines of the ZX Spectrum 48K ROM: graphics (PLOT, CIRCLE, DRAW arcs), arithmetic (SQR, ABS/NEGATE, integer powers, RND, EXP, LN, SIN/COS/TAN/ATN, the multiplication loop, INT, decimal literals, a new addition, a faster entry of the operators and the functions in expressions, and a tolerant comparison), SCREEN\$ that recognises the UDGs, a faster POINTERS, corrections of errors of the 1982 ROM and a letter-by-letter editor with a tokenizer.
+Faster and more accurate replacements for routines of the ZX Spectrum 48K ROM: graphics (PLOT, CIRCLE, DRAW arcs), arithmetic (SQR, ABS/NEGATE, integer powers, RND, EXP, LN, SIN/COS/TAN/ATN, the multiplication loop, INT, decimal literals, a new addition, a faster entry of the operators and the functions in expressions, a faster NEXT and a faster search for the variables, and a tolerant comparison), SCREEN\$ that recognises the UDGs, a faster POINTERS, corrections of errors of the 1982 ROM and a letter-by-letter editor with a tokenizer.
 
-Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The README of each folder has, below its description, the chapter of the *New ZX Spectrum ROM Reference Manual* that explains the routine (for release 0.2 of the ROM), and [`routines/20-corrections/faults.md`](routines/20-corrections/faults.md) has the complete list of the faults of the 1982 ROM (Appendix B of the manual). The ROM itself, ready to use, is in the [Releases](../../releases).
+Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The README of each folder has, below its description, the chapter of the *New ZX Spectrum ROM Reference Manual* that explains the routine (for release 0.2.3 of the ROM), and [`routines/20-corrections/faults.md`](routines/20-corrections/faults.md) has the complete list of the faults of the 1982 ROM (Appendix B of the manual). The ROM itself, ready to use, is in the [Releases](../../releases) and, for each release, in the folder [`rom/`](rom/).
 
 > Status: all the measurements were made in an emulator of the Z80 with the ROM in place; none was repeated on real hardware. The entry points of the 1982 ROM are kept.
 
@@ -32,8 +32,33 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 20 | [Corrections](routines/20-corrections) | 30 of the 45 cataloged entries corrected, resolved or not reproducible |
 | 21 | [Small changes of the calculator and of BEEP](routines/21-calculator-small-changes) | The dispatch of the literals 0.6% to 2.0% faster in the functions; EXCHANGE 1 byte shorter; exact semitone table; the division always registers the 34th bit |
 | 22 | [FASTOP: operators and functions in expressions](routines/22-fastop) | 259 T-states less in every operator and every function of a BASIC expression; 10 bytes in a free block, the same size in the scanner |
+| 23 | [LOOK-VARS: the variables of one letter](routines/23-look-vars) | The last of 26 variables found 22% faster; `LET z=z+1` with 26 variables 26% faster; 14 bytes in a free block |
+| 24 | [NEXT: one script of the calculator](routines/24-next) | About 1,000 T-states less in every turn of a FOR loop (7% of an empty one); the same results; the same 47 bytes as the NEXT of 1982 |
 
 Times are T-states at 3.5 MHz measured in the emulator; "ulp" is one unit in the last place of the 32-bit mantissa.
+
+## The PCW benchmarks
+
+The eight BASIC programs that *Personal Computer World* ran on every computer it reviewed, run on this ROM (v0.2.3, in the emulator) and set beside the published times of the machines of the time. The mean of the eight, in seconds (lower is better), and the mean of the seven tests that every machine ran (benchmarks 1 to 7):
+
+| Machine | Mean of 8 | Mean of 1 to 7 |
+|---|---|---|
+| Hewlett-Packard Integral PC | 12.0 | 10.5 |
+| Acorn BBC Micro B | 14.3 | 9.3 |
+| Sinclair ZX80 | 14.6* | 14.6 |
+| ACT Apricot | 16.7 | 14.2 |
+| Memotech MTX-500 | 19.3 | 15.6 |
+| **ZX48K HSP v0.2.3 (this ROM)** | **28.0** | **24.0** |
+| Atari 800XL | 25.7* | 25.7 |
+| Commodore 64 | 33.1 | 20.8 |
+| Sinclair ZX81, fast mode | 42.8 | 25.8 |
+| Spectrum 48K, ROM of 1982 | 55.6 | 29.4 |
+| Casio CFX-9850G calculator | 65.3 | 58.1 |
+| HP 39g+ calculator | 71.7 | 70.3 |
+
+\* No result for benchmark 8 (the ZX80 has no floating point; the Atari was not tested), so its mean is of seven tests: on those seven this ROM has 24.0 s and the Atari 25.7 s, and the Atari is placed behind it. The times of the ROM are from an emulator without the contention of the ULA: with the 1982 ROM the same method gives a mean 3.2% below the published one. The programs, the times of each test and the comparison are in section 18.9.4 of the manual.
+
+![The mean of the eight PCW benchmarks](images/manual/ch18_pcw.png)
 
 ## How to use the code
 
