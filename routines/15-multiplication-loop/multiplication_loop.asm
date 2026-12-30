@@ -37,11 +37,13 @@ MUL_LOOP:
 	DEFB	$FF
 
 
-; MUL_PH: 8 steps of the multiplication with the byte of the multiplier that is in A (the carry is its bit 0).
+; MUL_PH: the 8 steps of the multiplication with the byte of the multiplier that is in A (the carry is its bit 0), in four turns of
+; two steps (v0.2.4; the loop of v0.2.2 had eight turns of one step: 23 bytes, and 52 T-states more in every call).
 ; In every step: if the carry is set, the multiplicand is added to the product; the product is shifted right,
 ; and its lowest bit goes into A, which gives the carry of the next step. At the end A holds the 8 low bits.
+; The multiplication calls MUL_PH four times, so the saving is 208 T-states in every multiplication, whatever the numbers. 41 bytes.
 MUL_PH:
-	ld	b, $08
+	ld	b, $04
 MUL_PHL:
 	jr	nc, MUL_PH1
 	add	hl, de
@@ -49,6 +51,19 @@ MUL_PHL:
 	adc	hl, de
 	exx
 MUL_PH1:
+	exx
+	rr	h
+	rr	l
+	exx
+	rr	h
+	rr	l
+	rra
+	jr	nc, MUL_PH2
+	add	hl, de
+	exx
+	adc	hl, de
+	exx
+MUL_PH2:
 	exx
 	rr	h
 	rr	l

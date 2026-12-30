@@ -55,11 +55,11 @@ This eliminates the intermediate rounding errors of the previous methods. There 
 
 If N reaches or exceeds 2³² (typically with literals of around 10 digits or more), it can no longer be represented exactly in the 32-bit integer accumulator. The routine therefore falls back to the method of the Looking Glass ROM: the integer part x and the fraction F are converted separately, as integers, and the result is x + F/10^f, with two roundings. The digit-by-digit method of 1982 is no longer in the ROM.
 
-This fallback has a small cost, because the integer path is tried first and then abandoned. For 11-digit literals with the decimal point at a random place the new ROM takes on average 164,261 T-states, against 164,955 with the Looking Glass method and 177,178 in 1982 (Table 11.1). The cost shows in literals with a long fraction: 0.12345678901 takes 238,977 T-states (239,059 in 1982 and 230,340 with the Looking Glass method), 1.2345678901 takes 220,502 (219,507 and 209,831) and 1.0000000001 takes 191,752 (167,614 and 177,067). An 11-digit integer without a fraction is faster (82,651 against 120,236). In these three cases the result is the closest value, as with the Looking Glass method; in 1982, 0.12345678901 was 2.1 units of the last bit away.
+This fallback has a small cost, because the integer path is tried first and then abandoned. For 11-digit literals with the decimal point at a random place the new ROM takes on average 161,973 T-states, against 164,955 with the Looking Glass method and 177,178 in 1982 (Table 11.1). The cost shows in literals with a long fraction: 0.12345678901 takes 234,890 T-states (239,059 in 1982 and 230,340 with the Looking Glass method), 1.2345678901 takes 216,831 (219,507 and 209,831) and 1.0000000001 takes 189,185 (167,614 and 177,067). An 11-digit integer without a fraction is faster (81,363 against 120,236). In these three cases the result is the closest value, as with the Looking Glass method; in 1982, 0.12345678901 was 2.1 units of the last bit away.
 
 **Summary**
 
-The main improvement over Wearmouth’s method is the elimination of the remaining rounding errors, correcting the last bit in approximately 1% of literals. For literals of up to 9 digits it is also faster than Wearmouth’s method (26% to 31%) and than the 1982 routine (32% to 37%): the constant stk-ten, which every digit uses, costs 830 T-states instead of 2,498, and the addition and the multiplication are faster too (Chapters 10, 12 and 16).
+The main improvement over Wearmouth’s method is the elimination of the remaining rounding errors, correcting the last bit in approximately 1% of literals. For literals of up to 9 digits it is also faster than Wearmouth’s method (27% to 31%) and than the 1982 routine (33% to 37%): the constant stk-ten, which every digit uses, costs 830 T-states instead of 2,498, and the addition and the multiplication are faster too (Chapters 10, 12 and 16).
 
 Beyond that limit, the constraint is imposed by the available integer precision, not by the conversion algorithm itself. Whenever a decimal literal can be accumulated exactly in 32 bits, this ROM converts it into the closest floating-point value that the mantissa can represent.
 
@@ -73,10 +73,10 @@ Table 11.1 — Time of DEC-TO-FP itself, from its entry to its return (T-states,
 
 | **Digits** | **1982 time** | **1982 correct** | **Looking Glass time** | **Looking Glass correct** | **New time** | **New correct** |
 |------------|---------------|------------------|------------------------|---------------------------|--------------|-----------------|
-| 3          | 53,637        | 78%              | 48,950                 | 98%                       | 33,833       | 100%            |
-| 6          | 96,096        | 76%              | 84,608                 | 99%                       | 61,955       | 100%            |
-| 9          | 143,403       | 66%              | 130,473                | 99%                       | 96,996       | 100%            |
-| 11         | 177,178       | 68%              | 164,955                | 96%                       | 164,261      | 96%             |
+| 3          | 53,637        | 78%              | 48,950                 | 98%                       | 33,785       | 100%            |
+| 6          | 96,096        | 76%              | 84,608                 | 99%                       | 61,502       | 100%            |
+| 9          | 143,403       | 66%              | 130,473                | 99%                       | 95,683       | 100%            |
+| 11         | 177,178       | 68%              | 164,955                | 96%                       | 161,973      | 96%             |
 
 Table 11.2 — Mantissas (hexadecimal, as stored) of three numbers, 1982 ROM and new ROM.
 

@@ -2,7 +2,7 @@
 
 Faster and more accurate replacements for routines of the ZX Spectrum 48K ROM: graphics (PLOT, CIRCLE, DRAW arcs), arithmetic (SQR, ABS/NEGATE, integer powers, RND, EXP, LN, SIN/COS/TAN/ATN, the multiplication loop, INT, decimal literals, a new addition, a faster entry of the operators and the functions in expressions, a faster NEXT and a faster search for the variables, and a tolerant comparison), SCREEN\$ that recognises the UDGs, a faster POINTERS, corrections of errors of the 1982 ROM and a letter-by-letter editor with a tokenizer.
 
-Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The README of each folder has, below its description, the chapter of the *New ZX Spectrum ROM Reference Manual* that explains the routine (for release 0.2.3 of the ROM), and [`routines/20-corrections/faults.md`](routines/20-corrections/faults.md) has the complete list of the faults of the 1982 ROM (Appendix B of the manual). The ROM itself, ready to use, is in the [Releases](../../releases).
+Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The README of each folder has, below its description, the chapter of the *New ZX Spectrum ROM Reference Manual* that explains the routine (for release 0.2.3 of the ROM; the folders 15, 23, 24 and 25 and the times of the tables are those of v0.2.4, which is in preparation and has no release yet), and [`routines/20-corrections/faults.md`](routines/20-corrections/faults.md) has the complete list of the faults of the 1982 ROM (Appendix B of the manual). The ROM itself, ready to use, is in the [Releases](../../releases).
 
 > Status: all the measurements were made in an emulator of the Z80 with the ROM in place; none was repeated on real hardware. The entry points of the 1982 ROM are kept.
 
@@ -16,15 +16,15 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 04 | [PLOT](routines/04-plot) | 21% fewer T-states for the pixel part; 14.5% for the whole routine |
 | 05 | [SQR](routines/05-sqr) | 25 times faster; maximum error 0.8 ulp (45 in 1982) |
 | 06 | [ABS and NEGATE](routines/06-abs-negate) | NEGATE 3.5 times faster on floats; ABS up to 3 times faster on integers |
-| 07 | [Integer powers](routines/07-integer-powers) | 10 to 27 times faster for positive exponents; X^0.5 through SQR; negative bases work |
+| 07 | [Integer powers](routines/07-integer-powers) | 10 to 28 times faster for positive exponents; X^0.5 through SQR; negative bases work |
 | 08 | [RND](routines/08-rnd) | 32 times faster; the same numbers as the 1982 ROM |
 | 09 | [Multiply by 2](routines/09-mul-by-2) | About 2,400 T-states become about 290 per use |
-| 10 | [EXP](routines/10-exp) | Maximum error from 81 ulp to 1.1 ulp; 45% faster |
+| 10 | [EXP](routines/10-exp) | Maximum error from 81 ulp to 1.1 ulp; 46% faster |
 | 11 | [LN](routines/11-ln) | The mean error of 1982; 72% less time (229,000 → 65,000 T-states) |
-| 12 | [Decimal literals](routines/12-decimal-literals) | Literals of up to 9 digits always correctly rounded, 32% to 37% faster |
-| 13 | [Trigonometric functions](routines/13-trigonometry) | SIN and COS 2.0 times faster, TAN 2.5 times, all accurate to about 1 unit up to 100,000 rad, also near the zeros; ATN 2.8 to 2.9 times; ASN and ACS 5.7 to 7.7 times |
+| 12 | [Decimal literals](routines/12-decimal-literals) | Literals of up to 9 digits always correctly rounded, 33% to 37% faster |
+| 13 | [Trigonometric functions](routines/13-trigonometry) | SIN 2.0 times faster, COS 2.1, TAN 2.5 times, all accurate to about 1 unit up to 100,000 rad, also near the zeros; ATN 2.8 to 3.0 times; ASN and ACS 4.7 to 5.9 times |
 | 14 | [INT and FP-TO-BC / FP-TO-A](routines/14-int-fp-to-bc) | Same results as in 1982, 3 to 10 times faster |
-| 15 | [The loop of the multiplication](routines/15-multiplication-loop) | Multiplication 15.5% faster; the functions 6% to 9% |
+| 15 | [The loop of the multiplication](routines/15-multiplication-loop) | Multiplication 19.2% faster (15.5% in v0.2.2, 4.3% more in v0.2.4); the functions 6% to 9% and 2% to 3% more |
 | 16 | [The new addition](routines/16-new-addition) | Addition and subtraction correctly rounded in 100% of the cases tested (86% and 87% before); the addition 16% and the subtraction 23% faster than in 1982 |
 | 17 | [Tolerant comparison](routines/17-tolerant-comparison) | 40 of 40 test equalities true (26 in 1982); 32 bytes |
 | 18 | [SCREEN\$ and the UDGs](routines/18-screen-udg) | UDGs found: 0 of 21 → 21 of 21; the same 75 bytes; 12 bytes in free blocks |
@@ -34,12 +34,13 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 22 | [FASTOP: operators and functions in expressions](routines/22-fastop) | 259 T-states less in every operator and every function of a BASIC expression; 10 bytes in a free block, the same size in the scanner |
 | 23 | [LOOK-VARS: the variables of one letter](routines/23-look-vars) | The last of 26 variables found 22% faster; `LET z=z+1` with 26 variables 26% faster; 14 bytes in a free block |
 | 24 | [NEXT: one script of the calculator](routines/24-next) | About 1,000 T-states less in every turn of a FOR loop (7% of an empty one); the same results; the same 47 bytes as the NEXT of 1982 |
+| 25 | [NEXT-CHAR: the reading of the program](routines/25-next-char) | Every PCW benchmark 1.1% to 3.4% faster; 20 bytes (v0.2.4, not released yet) |
 
 Times are T-states at 3.5 MHz measured in the emulator; "ulp" is one unit in the last place of the 32-bit mantissa.
 
 ## The PCW benchmarks
 
-The eight BASIC programs that *Personal Computer World* ran on every computer it reviewed, run on this ROM (v0.2.3, in the emulator) and set beside the published times of the machines of the time. The mean of the eight, in seconds (lower is better), and the mean of the seven tests that every machine ran (benchmarks 1 to 7):
+The eight BASIC programs that *Personal Computer World* ran on every computer it reviewed, run on this ROM (v0.2.4, in the emulator, not released yet) and set beside the published times of the machines of the time. The mean of the eight, in seconds (lower is better), and the mean of the seven tests that every machine ran (benchmarks 1 to 7):
 
 | Machine | Mean of 8 | Mean of 1 to 7 |
 |---|---|---|
@@ -48,7 +49,7 @@ The eight BASIC programs that *Personal Computer World* ran on every computer it
 | Sinclair ZX80 | 14.6* | 14.6 |
 | ACT Apricot | 16.7 | 14.2 |
 | Memotech MTX-500 | 19.3 | 15.6 |
-| **ZX48K HSP v0.2.3 (this ROM)** | **28.0** | **24.0** |
+| **ZX48K HSP v0.2.4 (this ROM)** | **27.3** | **23.5** |
 | Atari 800XL | 25.7* | 25.7 |
 | Commodore 64 | 33.1 | 20.8 |
 | Sinclair ZX81, fast mode | 42.8 | 25.8 |
@@ -56,9 +57,30 @@ The eight BASIC programs that *Personal Computer World* ran on every computer it
 | Casio CFX-9850G calculator | 65.3 | 58.1 |
 | HP 39g+ calculator | 71.7 | 70.3 |
 
-\* No result for benchmark 8 (the ZX80 has no floating point; the Atari was not tested), so its mean is of seven tests: on those seven this ROM has 24.0 s and the Atari 25.7 s, and the Atari is placed behind it. The times of the ROM are from an emulator without the contention of the ULA: with the 1982 ROM the same method gives a mean 3.2% below the published one. The programs, the times of each test and the comparison are in section 18.9.4 of the manual.
+\* No result for benchmark 8 (the ZX80 has no floating point; the Atari was not tested), so its mean is of seven tests: on those seven this ROM has 23.5 s and the Atari 25.7 s, and the Atari is placed behind it. The times of the ROM are from an emulator without the contention of the ULA: with the 1982 ROM the same method gives a mean 3.2% below the published one. The programs, the times of each test and the comparison are in section 18.9.4 of the manual.
 
 ![The mean of the eight PCW benchmarks](images/manual/ch18_pcw.png)
+
+### The seven tests, the Z80 machines and the Atari
+
+The seven tests that every machine ran, with the processor of each one. This ROM, with a Z80 at 3.5 MHz, has 23.5 s: 1.10 times faster than the Atari 800XL (25.7 s, 6502) on the mean, and 1.25 times faster than the Spectrum of 1982 (29.4 s) on the same processor. The ZX80 and the Memotech MTX-500 (a Z80A at 4 MHz) are faster than this ROM on these seven tests.
+
+| Machine | Processor | BM1 | BM2 | BM3 | BM4 | BM5 | BM6 | BM7 | Mean 7 |
+|---|---|---|---|---|---|---|---|---|---|
+| Acorn BBC Micro B | 6502, 2 MHz | 0.8 | 3.1 | 8.1 | 8.7 | 9.0 | 13.9 | 21.2 | 9.3 |
+| Hewlett-Packard Integral PC | 68000, 8 MHz | 1.9 | 3.5 | 6.9 | 7.1 | 8.8 | 18.3 | 27.3 | 10.5 |
+| ACT Apricot | 8086, 5 MHz | 1.6 | 5.2 | 10.6 | 11.0 | 12.4 | 22.9 | 35.4 | 14.2 |
+| Sinclair ZX80* | Z80A, 3.5 MHz | 1.5 | 4.7 | 9.2 | 9.0 | 12.7 | 25.9 | 39.2 | 14.6 |
+| Memotech MTX-500 | Z80A, 4 MHz | 1.6 | 4.8 | 11.3 | 11.0 | 13.2 | 23.9 | 43.3 | 15.6 |
+| Commodore 64 | 6510, 1 MHz | 1.2 | 9.3 | 17.6 | 19.5 | 21.0 | 29.5 | 47.5 | 20.8 |
+| **ZX48K HSP v0.2.4 (this ROM)** | **Z80A, 3.5 MHz** | **3.7** | **6.3** | **15.9** | **15.1** | **18.0** | **43.0** | **62.1** | **23.5** |
+| Atari 800XL* | 6502, 2 MHz | 2.2 | 7.3 | 19.7 | 24.1 | 26.3 | 40.3 | 60.1 | 25.7 |
+| Sinclair ZX81, fast mode | Z80A, 3.5 MHz | 4.5 | 6.9 | 16.4 | 15.8 | 18.6 | 49.7 | 68.5 | 25.8 |
+| Spectrum 48K, ROM of 1982 | Z80A, 3.5 MHz | 4.4 | 8.2 | 20.0 | 19.2 | 23.1 | 53.4 | 77.6 | 29.4 |
+| Casio CFX-9850G calculator | — | 4.4 | 19.9 | 57.6 | 60.7 | 66.3 | 91.4 | 106.4 | 58.1 |
+| HP 39g+ calculator | — | 1.5 | 18.0 | 38.6 | 37.2 | 45.7 | 58.4 | 292.7 | 70.3 |
+
+![The mean of the seven tests: the Z80 machines and the Atari](images/manual/ch18_pcw_seven.png)
 
 ## How to use the code
 

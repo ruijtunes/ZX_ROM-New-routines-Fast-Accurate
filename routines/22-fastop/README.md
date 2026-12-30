@@ -35,7 +35,7 @@ Table 18.3 — Six BASIC programs in the 1982 ROM and in the new ROM. Times in T
 
 The results of the programs are the same, and so are all the answers of the two tables: the 256 codes were asked of INDEXER and of the new routines, and HL, A, BC, DE and the flags carry and zero are the same in all of them (the flag H differs: the end marker is cleared with XOR A and not with AND A, and nothing reads that flag). 61 lines with valid expressions, syntax errors and run-time errors give the same result, the same error code and the same position of the error. Entering a line gains only 1.2%, because the time of ENTER is spent mostly elsewhere. The cost is 80 bytes of free space, and no address of the 1982 ROM changed.
 
-Table 18.3 compares the two ROMs and so includes every change: the shortcut of the scanner, the multiplication, the addition, the integer powers and SQR. The shortcut alone saved 3% to 14% of these programs when it was added. The results of five of the six programs are the same in both ROMs; in the one with SQR and i^2 they differ in the last bits, because the new SQR and the integer power are more exact. Table 18.3 was measured before `VNO_FAST` and the new NEXT (v0.2.3), described below, which shorten every turn of a FOR loop by about 1,000 T-states and the search for the variables that are not among the first.
+Table 18.3 compares the two ROMs and so includes every change: the shortcut of the scanner, the multiplication, the addition, the integer powers and SQR. The shortcut alone saved 3% to 14% of these programs when it was added. The results of five of the six programs are the same in both ROMs; in the one with SQR and i^2 they differ in the last bits, because the new SQR and the integer power are more exact. Table 18.3 was measured before `VNO_FAST`, the new NEXT (v0.2.3), NEXT-CHAR and the multiplication of two steps (v0.2.4), described below, which shorten every turn of a FOR loop by about 1,000 T-states and by about 230 more, the search for the variables that are not among the first, the reading of every program and the multiplication.
 
 ##### FASTOP: the operators and the functions without the entry of 1982
 
@@ -56,27 +56,27 @@ Table 18.3a — FOR loops of 300 iterations, before and after FASTOP. T-states p
 
 ##### The times of the tables, measured again on the final ROM
 
-The times of the routines in the tables of the chapters were measured again with the final ROM (the ROM with the RND of 1982, without the shortcut of SQR, with the pages compacted, with FASTOP, with `VNO_FAST` and with the new NEXT: v0.2.3), in the same emulator, with new samples of random arguments of the kind that each caption says. Table 18.3b gives the new ROM against Table 18.1. The differences are those of the samples (the largest, 9% for x^n with n from 1 to 8, comes from the exponents that were drawn: the cost of x^n grows with the number of bits of n), and no routine of the tables changed since they were measured, except those that this chapter and Chapter 8 already say (RND, the exact squares of SQR, FASTOP); `VNO_FAST` and the new NEXT are not used by the routines of the tables, which are timed from the entry in the calculator to the return, so that the times of Table 18.3b are those of the measurement before them. The 1982 ROM, measured in the same way, gives again the times of the tables within 1% to 3%, the Creative Computing benchmark (4:28 and the error 0.000669, the same as in Table 18.6) and, for the new ROM, 28.0 s and the error 0.0002866 (v0.2.2: 29.3 s); the test of Rugg and Feldman gives 52.1 s against 225 s (v0.2.2: 52.4 s). The times of the BASIC programs of Table 18.3 and of the operations of BASIC of Table 21.1 depend on the exact program that was measured, which is not described; the figures changed in them are the ones that FASTOP changes. They were measured before `VNO_FAST` and the new NEXT; the programs of Tables 18.3c, 18.3d and 18.10, and the benchmarks of Table 18.6, are given in full.
+The times of the routines in the tables of the chapters were measured again with the final ROM (the ROM with the RND of 1982, without the shortcut of SQR, with the pages compacted, with FASTOP, with `VNO_FAST`, with the new NEXT, with NEXT-CHAR, with the multiplication of two steps and with the spare area rearranged: v0.2.4), in the same emulator, with new samples of random arguments of the kind that each caption says. Table 18.3b gives the new ROM against Table 18.1. The differences are those of the samples (the largest, 9% for x^n with n from 1 to 8 in the measurement of v0.2.3, comes from the exponents that were drawn: the cost of x^n grows with the number of bits of n), and no routine of the tables changed since they were measured, except those that this chapter and Chapters 8 and 16 already say (RND, the exact squares of SQR, FASTOP, the two steps of the multiplication); the times of Tables 7.1, 9.1, 10.1, 11.1, 14.1 and 18.1 are the earlier ones minus the saving of Table 16.1. `VNO_FAST` and the new NEXT are not used by the routines of the tables, which are timed from the entry in the calculator to the return. The 1982 ROM, measured in the same way, gives again the times of the tables within 1% to 3%, the Creative Computing benchmark (4:28 and the error 0.000669, the same as in Table 18.6) and, for the new ROM, 27.4 s and the error 0.0002866 (v0.2.3: 28.0 s; v0.2.2: 29.3 s); the test of Rugg and Feldman gives 50.6 s against 225 s (v0.2.3: 52.1 s; v0.2.2: 52.4 s). The times of the BASIC programs of Table 18.3 and of the operations of BASIC of Table 21.1 depend on the exact program that was measured, which is not described; the figures changed in them are the ones that FASTOP changes. They were measured before `VNO_FAST`, the new NEXT, NEXT-CHAR and the multiplication of two steps; the programs of Tables 18.3c, 18.3d, 18.3e, 18.10 and 18.12, and the benchmarks of Table 18.6, are given in full.
 
-Table 18.3b — Times of Table 18.1 for the new ROM, measured again with the final ROM (T-states, mean over a new sample of random arguments of the same kind).
+Table 18.3b — Times of Table 18.1 for the new ROM, measured again with the final ROM (v0.2.4) (T-states, mean over a new sample of random arguments of the same kind).
 
 | **Operation**     | **Table 18.1** | **Measured again** | **Difference** |
 |-------------------|----------------|--------------------|----------------|
-| Addition          | 1,992          | 1,894              | −4.9%          |
-| Multiplication    | 4,844          | 4,825              | −0.4%          |
-| Division          | 7,547          | 7,492              | −0.7%          |
-| SQR               | 15,216         | 15,002             | −1.4%          |
-| x^n, n = 1 to 8   | 14,153         | 12,860             | −9.1%          |
-| RND               | 1,460          | 1,460              | 0.0%           |
-| EXP, 2 to 10      | 78,502         | 78,529             | +0.0%          |
-| LN, 10⁻³⁰ to 10³⁰ | 65,005         | 65,016             | 0.0%           |
-| x^y               | 148,432        | 148,677            | +0.2%          |
-| SIN, \|x\| ≤ 10   | 73,583         | 73,599             | +0.0%          |
-| COS, \|x\| ≤ 10   | 73,586         | 73,557             | −0.0%          |
-| TAN, \|x\| ≤ 10   | 122,527        | 121,341            | −1.0%          |
-| ATN, \|x\| ≤ 1    | 72,644         | 73,066             | +0.6%          |
-| ASN, \|x\| ≤ 1    | 105,732        | 107,248            | +1.4%          |
-| ACS, \|x\| ≤ 1    | 108,499        | 109,214            | +0.7%          |
+| Addition | 1,992 | 1,856 | −6.8% |
+| Multiplication | 4,636 | 4,630 | −0.1% |
+| Division | 7,547 | 7,506 | −0.5% |
+| SQR | 15,216 | 15,361 | +1.0% |
+| x^n, n = 1 to 8 | 13,652 | 14,548 | +6.6% |
+| RND | 1,460 | 1,460 | 0.0% |
+| EXP, 2 to 10 | 76,318 | 75,824 | −0.6% |
+| LN, 10⁻³⁰ to 10³⁰ | 63,469 | 62,712 | −1.2% |
+| x^y | 144,550 | 143,908 | −0.4% |
+| SIN, \|x\| ≤ 10 | 71,447 | 71,078 | −0.5% |
+| COS, \|x\| ≤ 10 | 71,455 | 71,110 | −0.5% |
+| TAN, \|x\| ≤ 10 | 119,099 | 117,508 | −1.3% |
+| ATN, \|x\| ≤ 1 | 70,758 | 70,507 | −0.4% |
+| ASN, \|x\| ≤ 1 | 103,664 | 102,535 | −1.1% |
+| ACS, \|x\| ≤ 1 | 106,402 | 107,107 | +0.7% |
 
 ![](images/ch22_fastop.png)
 
