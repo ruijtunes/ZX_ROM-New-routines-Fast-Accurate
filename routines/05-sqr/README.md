@@ -37,11 +37,7 @@ Table 6.1 — Three ways of computing SQR.
 | Looking Glass (lg18v08, measured) | exponent halved, about 1 bit                       | 5 or 6, as stated in \[7\] | 63,901              | \$20000000               |
 | This ROM                          | Júlia’s progression + straight line, about 17 bits | 1                          | 11,109              | \$20000000               |
 
-## 6.4 In the ROM
-
-SQR is the calculator literal \$28 (91 bytes). It uses calculator memory 3 and the routine STK-STORE. Only SQR, ASN and ACS call it, so ASN and ACS are faster for this reason and because of the new ATN (Chapter 14).
-
-## 6.5 Results
+## 6.4 Results
 
 Table 6.2 — SQR in the 1982 ROM, in the real Looking Glass ROM (lg18v08) and in the new ROM, over 150 random arguments from 10⁻³⁸ to 10³⁸ and 20 exact squares (powers of 4), against the exact root.
 

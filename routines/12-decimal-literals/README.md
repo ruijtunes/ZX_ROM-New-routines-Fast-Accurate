@@ -63,11 +63,7 @@ The main improvement over Wearmouth’s method is the elimination of the remaini
 
 Beyond that limit, the constraint is imposed by the available integer precision, not by the conversion algorithm itself. Whenever a decimal literal can be accumulated exactly in 32 bits, this ROM converts it into the closest floating-point value that the mantissa can represent.
 
-## 11.3 In the ROM
-
-DEC-STO-1 jumps to DEC_FRAC (27 bytes), with DEC_BIG (22 bytes) and DEC_DIV (12 bytes). The digit loop of INT-TO-FP is reused and calculator memory 0 is the only memory used.
-
-## 11.4 Results
+## 11.3 Results
 
 Table 11.1 — Time of DEC-TO-FP itself, from its entry to its return (T-states, mean of 200 random literals per row), and share of correctly rounded values (the same 200 literals), with the decimal point at a random place, from before the first digit to before the last. The Looking Glass column is the real lg18v08 ROM.
 
@@ -86,9 +82,9 @@ Table 11.2 — Mantissas (hexadecimal, as stored) of three numbers, 1982 ROM and
 | 0.987654325 | \$7CD6E9F0   | \$7CD6E9F2  | \$7CD6E9F2            |
 | 1/3         | \$2AAAAAAA   | \$2AAAAAAB  | \$2AAAAAAB            |
 
-A visible consequence is that a literal equals the same number computed by a division: PRINT 3.6=36/10 prints 1, where the 1982 ROM printed 0. Section 11.5 compares the three ROMs by set of literals, also for literals with an exponent, which the new ROM converts almost as the Looking Glass ROM does. Verification: 1,000 random literals of 1 to 9 digits were all correctly rounded against the exact value in rational arithmetic (ties away from zero, the convention of the ROM).
+A visible consequence is that a literal equals the same number computed by a division: PRINT 3.6=36/10 prints 1, where the 1982 ROM printed 0. Section 11.4 compares the three ROMs by set of literals, also for literals with an exponent, which the new ROM converts almost as the Looking Glass ROM does. Verification: 1,000 random literals of 1 to 9 digits were all correctly rounded against the exact value in rational arithmetic (ties away from zero, the convention of the ROM).
 
-## 11.5 Accuracy by set of literals
+## 11.4 Accuracy by set of literals
 
 DEC-TO-FP converts a decimal literal of a BASIC program into the five-byte number of the calculator. The examples in this section were produced by running the routine, unmodified, in a Z80 emulator on the ROM images concerned, and comparing the five bytes with the exact value rounded to nearest (ties away from zero, the convention of the ROM’s own multiplication and division).
 

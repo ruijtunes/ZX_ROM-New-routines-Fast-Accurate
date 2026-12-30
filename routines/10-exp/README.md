@@ -29,11 +29,7 @@ The 1982 routine multiplied x by 1/ln 2 and rounded the product to 32 bits, so t
 - Polynomial. e^r is 1 + r·(a₀ + r·(a₁ + … + r·a₆)), evaluated by the series literal of the calculator, the same one that SIN, COS, ATN and LN use, in 7 turns (Chapter 14). The coefficients are those of the Remez algorithm for the smallest maximum relative error on \[−ln 2/2, ln 2/2\] (a₀ comes out as 1), and are stored with only the mantissa bytes that matter (1 to 4 bytes), since the high-order terms are small.
 - Result. n is added to the exponent of the result. Overflow gives report 6; underflow gives zero.
 
-### 9.3 In the ROM
-
-EXP calls EXP_REDUCE (49 bytes) and uses EXP_NEGT (13 bytes) for n \< 0. The polynomial is evaluated by the series literal (series-07), with its eight constants after the literal in the format of STK-DATA without the opcode; the loop of its own that EXP had (get-mem-0, multiply, addition and dec-jr-nz, and the opcode of each constant) is gone, and EXP takes 55 bytes. It uses only calculator memory 0 (the 1982 series generator also destroyed memories 1 and 2). The limits are those of 1982: EXP 88.02 is 1.6850015E+38, EXP 88.03 and above give report 6, EXP −88.72 is 2.9470911E-39 and EXP −88.73 and below give 0. The general power x^y uses this EXP.
-
-### 9.4 Results
+### 9.3 Results
 
 Table 9.1 — EXP in the 1982 ROM and in the new ROM: mean / maximum error (ulp) and mean time (T-states), 1,000 random arguments per row with all 32 bits of the mantissa, against the exact value.
 
@@ -57,7 +53,7 @@ What the programmer sees. PRINT EXP n, for n from −85 to −1 and from 1 to 85
 
 *Figure 9.2 — EXP in the 1982 ROM and in the new ROM: mean time and largest error in five ranges of the argument, with 1,000 random arguments in each (Table 9.1).*
 
-### 9.5 The polynomial and its coefficients
+### 9.4 The polynomial and its coefficients
 
 eʳ is evaluated as 1 + r·(a₀ + a₁·r + … + a₆·r⁶) by Horner’s rule, with r between −ln 2/2 and ln 2/2. Table 9.2 gives the coefficients as they are stored, from the highest degree to the lowest, as the series literal reads them: a header byte (bits 7 and 6: the number of mantissa bytes minus one; bits 5 to 0: the exponent minus $50) and the mantissa bytes, without the sign byte of a full number. The polynomial alone has a maximum relative error of 6.6×10⁻¹¹ (0.28 units of 2⁻³²) on the whole range.
 

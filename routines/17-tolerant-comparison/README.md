@@ -29,20 +29,9 @@ The comparison operators of BASIC (=, \<\>, \<, \>, \<=, \>=) subtract the two n
 
 The tolerance is relative and about 4 ulp: 1+1E-9=1 is true and 1+2E-9=1 is false. Because the addition is faster than in 1982, the comparison costs less than it did: two different floats take 3,076 T-states instead of 3,852 (20% less), two equal floats 2,605 instead of 6,331, a float and a small integer 3,427 instead of 4,382, and two small integers 2,027 instead of 2,258; only two floats that differ by a few ulp take about as long as before (5,766 and 5,837).
 
-### 13.3 In the ROM
+### 13.3 Results
 
-Table 13.1 — The pieces of the tolerant comparison (32 bytes).
-
-| **Piece**                                                                           | **Bytes**     |
-|-------------------------------------------------------------------------------------|---------------|
-| the call in NU-OR-STR (CALL SUBTRACT became CALL FUZZ_SUB)                          | 3 (same size) |
-| FUZZ_SUB, up to the comparison with \$9F, and a jump                                | 19            |
-| FUZZ_2: the guard of the large numbers, the subtraction of the exponents and a jump | 8             |
-| FUZZ_3: the comparison with 30 and the call of FP-0/1                               | 5             |
-
-### 13.4 Results
-
-Table 13.2 — The 40 test equalities in the 1982 ROM and in the new ROM (F = false, T = true).
+Table 13.1 — The 40 test equalities in the 1982 ROM and in the new ROM (F = false, T = true).
 
 | **Equality**                                                      | **1982 ROM** | **New ROM** |
 |-------------------------------------------------------------------|--------------|-------------|
@@ -57,7 +46,7 @@ Table 13.2 — The 40 test equalities in the 1982 ROM and in the new ROM (F = fa
 **VERIFICATION:** 12,990 comparisons were checked against the rule above with no mismatch; 480 calls of MUL, DIV, SIN, COS, TAN, ATN, ASN, ACS, LN, EXP, SQR and the power give the same result as before the change. The loops FOR and NEXT, strings and the comparison with 0 are not changed (Chapter 22).
 ![](images/image31.png)
 
-*Figure 13.1 — The 40 test equalities of Table 13.2: how many come out true in the 1982 ROM and in the new ROM.*
+*Figure 13.1 — The 40 test equalities of Table 13.1: how many come out true in the 1982 ROM and in the new ROM.*
 
 ## Code
 

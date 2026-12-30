@@ -27,19 +27,9 @@ The routine of 1982 (S-SCRN\$-S) forms the address of the screen cell and compar
 - Two passes. If the 96 characters have been tried and none matched, the same loop is entered again with the pointer to the UDGs (the system variable UDG, \$5C7B) and a count of 21. Which pass is running is kept in register C, which the loop saves and restores with B at every turn: C = 1 for the characters and C = 38 for the UDGs.
 - The code. When a glyph matches, the code is \$7F − B + C, where B is what is left of the count. For the characters B = 96 − index and C = 1, which gives 32 + index, as before; for the UDGs B = 21 − index and C = 38, which gives 144 + index.
 
-### 19.3 In the ROM
+### 19.3 Results
 
-Table 19.1 — The pieces of the new SCREEN\$ (75 + 12 bytes).
-
-| **Piece**                                                                                                             | **Bytes** |
-|-----------------------------------------------------------------------------------------------------------------------|-----------|
-| The loop of SCREEN\$ (S-SCRN\$-S, with the entry shorter by 3 bytes, the code with C and the test of the second pass) | 75        |
-| SCRN_UDG: the pointer to the UDGs                                                                                     | 6         |
-| SCRN_UDG2: the count of the UDGs and the offset of the code, and back to the loop                                     | 6         |
-
-### 19.4 Results
-
-Table 19.2 — SCREEN\$ in the previous ROM and in the new ROM. The times are T-states of one call, without the loop and the assignment around it.
+Table 19.1 — SCREEN\$ in the previous ROM and in the new ROM. The times are T-states of one call, without the loop and the assignment around it.
 
 | **Case**                                              | **Previous ROM**       | **New ROM**                 |
 |-------------------------------------------------------|------------------------|-----------------------------|

@@ -3,7 +3,7 @@
 ; ZX Spectrum 48K ROM replacement routine -- excerpt of the ROM source
 ; Replaces: RND (S-RND)
 ; Free to use. Credit: sn3j (Germany) for the idea of a faster RND that keeps the sequence of 1982; Dr. Andy Wright (SAM Coupe ROM v3.0)
-; for the reduction modulo 65537 (2^16 = -1) of the first version; in 2008 he allowed all his SAM Coupe ROMs to be freely redistributed.
+; for the reduction modulo 65537 (2^16 = -1); in 2008 he allowed all his SAM Coupe ROMs to be freely redistributed.
 ; The routine assembles inside the ROM source (sjasmplus); the labels are those of the ROM source.
 ; RND_MUL75 sits after SQR in the ROM (20 bytes).
 ; ---------------------------------------------------------------------------
@@ -24,10 +24,6 @@
 ; (RND_MUL75, 20 bytes, in the place of the exact-square shortcut that SQR had), and the reduction uses 2^16 = -1 (mod 65537):
 ; 75 * Y = high * 2^16 + low = low - high (mod 65537). The result is stacked by STACK-BC and RE-STACK, and its exponent is lowered by 16.
 ; The new SEED and the five bytes of the number are the same as those of the 1982 routine, for every seed.
-; (An earlier version of this ROM used the multiplier 254 of the SAM Coupe ROM 3.0 (Andrew J.A. Wright, https://github.com/simonowen/samrom)
-; and left the calculator out of the conversion as well, following the idea of sn3j (Germany), thread "ZX original RND number generator,
-; sped up", Spectrum Computing forum: 608 T-states in 57 bytes. But its sequence was another one, and a program that calls RND without
-; RANDOMIZE, like the game Moria, gets another dungeon: it was dropped for the sequence of 1982.)
 ;************************************************************************************
 ; S-RND 
 label_25F8:

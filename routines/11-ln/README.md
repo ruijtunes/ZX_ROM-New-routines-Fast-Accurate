@@ -28,13 +28,7 @@ The 1982 routine evaluated a Chebyshev series of 12 terms in t = m − 1, with m
 - z = (m − 1)/(m + 1) lies between −0.143 and 0.2, and ln m = 2 · atanh z = z · P(z²). The subtraction m − 1 is a single exact operation, because the addition of this ROM (Chapter 12) is exact for two numbers this close; the 1982 addition was not, and would have lost the last bit of m. P has degree 4 (5 constants) and was computed with the Remez algorithm; its error is 0.18 of the last bit.
 - P is evaluated by the same series literal as in EXP (4 turns, series-04): its five constants follow the literal in the format of STK-DATA without the opcode, with 1 to 4 mantissa bytes, and the last of them is c₀ = 2. The result is z · P(z²) + e · ln 2.
 
-### 10.3 In the ROM
-
-LN keeps its error exit (report A for zero and negative arguments). It takes 86 bytes instead of 112 and uses only calculator memory 0. LN EXP 1 is exactly 1.
-
-The constants of the calculator. The literals stk-zero, stk-one, stk-half, stk-pi/2 and stk-ten (\$A0 to \$A4) take their value from a table in which the five numbers are compressed. In 1982 the routine that found the n-th one (SKIP-CONS) decoded all the constants before it, so stk-one cost 1,255 T-states, stk-half 1,684, stk-pi/2 2,074 and stk-ten 2,498, against 683 for the same number given with stk-data. The new routine keeps the compressed table and adds a table of five offsets (0, 3, 7, 9 and 14: the lengths of the constants, added) that takes the place of SKIP-CONS in the same bytes, so that the constant asked for is decoded directly: each of the five now costs about 830 T-states. Every user of these literals gains: the INT of a negative number is 3.3% faster, ATN 2.4%, ACS 2.7% and ASN 1.9%, and so are the loop that converts the digits of a decimal literal (stk-ten) and the 1 of FOR. The stk-zero is 13 T-states slower, since it was the one that had nothing to skip. LN uses stk-one for its two 1 of m − 1 and m + 1, and the reduction of the angle stk-half, as in 1982.
-
-### 10.4 Results
+### 10.3 Results
 
 Table 10.1 — LN and x^y in the 1982 ROM and in the new ROM. Errors in ulp (LN, over 2,000 arguments from 10⁻³⁰ to 10³⁰) or in units of 2⁻³² (LN of 0.5 to 2, absolute; x^y with x from 0.5 to 9 and non-integer y from 0.3 to 3.7, relative; 1,000 pairs; the LN of 0.5 to 2 over 2,000 arguments).
 
@@ -50,7 +44,7 @@ The mean error of LN is that of 1982 (0.40 ulp) and so is its error for all the 
 
 *Figure 10.1 — LN and x^y in the 1982 ROM and in the new ROM: mean time and mean error (Table 10.1).*
 
-### 10.5 The polynomial and its coefficients
+### 10.4 The polynomial and its coefficients
 
 ln m = 2·atanh z = z·P(z²), with z = (m − 1)/(m + 1), is evaluated with w = z² as P(w) = c₀ + w·(c₁ + w·(c₂ + w·(c₃ + w·c₄))); for the exact series P would be 2·(1 + w/3 + w²/5 + w³/7 + …). Table 10.2 gives the five coefficients as the series literal reads them. For m between 3/4 and 3/2 the polynomial alone has a maximum absolute error of 1.7×10⁻¹¹ (0.07 units of 2⁻³²).
 
@@ -66,9 +60,9 @@ Table 10.2 — The polynomial of LN: the coefficients and the bytes after the li
 
 ##### Historical note
 
-Both the routine of 1982 and this one reduce the argument and then approximate a small remainder, which is also the structure of the first logarithm algorithms: Briggs (1624) decomposed the argument into factors 1 + q/10ⁱ with tabulated logarithms, and CORDIC, the pseudo-division of Meggitt (1962) and the Intel 8087 (1980) do the same in binary, with factors 1 + 2⁻ᵏ \[27\]. The form used here, ln m = 2·atanh((m − 1)/(m + 1)), is the one that Shirriff considers the probable basis of the first CORDIC logarithm. Appendix F tells the story and checks LN near 1 (Table F.2).
+Both the routine of 1982 and this one reduce the argument and then approximate a small remainder, which is also the structure of the first logarithm algorithms: Briggs (1624) decomposed the argument into factors 1 + q/10ⁱ with tabulated logarithms, and CORDIC, the pseudo-division of Meggitt (1962) and the Intel 8087 (1980) do the same in binary, with factors 1 + 2⁻ᵏ \[27\]. The form used here, ln m = 2·atanh((m − 1)/(m + 1)), is the one that Shirriff considers the probable basis of the first CORDIC logarithm. Appendix E tells the story and checks LN near 1 (Table E.2).
 
-### 10.6 An example: a Geiger counter
+### 10.5 An example: a Geiger counter
 
 A program of the kind that a BASIC programmer of the time would write uses both routines. Each atom of a sample decays after a time t that follows the exponential law, and t = −LN(1 − RND)/λ gives it from a random number. EXP gives the number of decays expected in each of 256 columns of time, N·(e^(−λx) − e^(−λ(x+1))), which line 30 draws in red before the counting starts (the 256 columns span five times 1/λ). The decays are then counted in green, one more pixel each time.
 

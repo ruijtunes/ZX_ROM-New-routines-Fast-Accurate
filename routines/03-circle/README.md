@@ -84,7 +84,7 @@ Raster fidelity also improves: the maximum deviation is at most 0.50 pixel for t
 
 ##### Historical note
 
-The integer walk along one octant, with an error that is updated by additions only, belongs to the family of Bresenham’s algorithm \[4\], developed at IBM in 1962 and published in 1965, which draws lines and circles without multiplications or square roots. The circle drawn by the arc machinery in 1982 is the opposite choice: all the generality of the arcs, at the price of time and of the shape (Appendix F).
+The integer walk along one octant, with an error that is updated by additions only, belongs to the family of Bresenham’s algorithm \[4\], developed at IBM in 1962 and published in 1965, which draws lines and circles without multiplications or square roots. The circle drawn by the arc machinery in 1982 is the opposite choice: all the generality of the arcs, at the price of time and of the shape (Appendix E).
 
 ![](images/image21.png)
 

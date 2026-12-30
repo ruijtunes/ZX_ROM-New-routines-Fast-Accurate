@@ -20,11 +20,11 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 08 | [RND](routines/08-rnd) | 32 times faster; the same numbers as the 1982 ROM |
 | 09 | [Multiply by 2](routines/09-mul-by-2) | About 2,400 T-states become about 290 per use |
 | 10 | [EXP](routines/10-exp) | Maximum error from 81 ulp to 1.1 ulp; 46% faster |
-| 11 | [LN](routines/11-ln) | The mean error of 1982; 72% less time (229,000 → 65,000 T-states) |
+| 11 | [LN](routines/11-ln) | The mean error of 1982; 72% less time (229,000 → 63,500 T-states) |
 | 12 | [Decimal literals](routines/12-decimal-literals) | Literals of up to 9 digits always correctly rounded, 33% to 37% faster |
 | 13 | [Trigonometric functions](routines/13-trigonometry) | SIN 2.0 times faster, COS 2.1, TAN 2.5 times, all accurate to about 1 unit up to 100,000 rad, also near the zeros; ATN 2.8 to 3.0 times; ASN and ACS 4.7 to 5.9 times |
 | 14 | [INT and FP-TO-BC / FP-TO-A](routines/14-int-fp-to-bc) | Same results as in 1982, 3 to 10 times faster |
-| 15 | [The loop of the multiplication](routines/15-multiplication-loop) | Multiplication 19.2% faster (15.5% in v0.2.2, 4.3% more in v0.2.4); the functions 6% to 9% and 2% to 3% more |
+| 15 | [The loop of the multiplication](routines/15-multiplication-loop) | Multiplication 19.2% faster (5,735 → 4,636 T-states); a sine saves about 10,700 T-states |
 | 16 | [The new addition](routines/16-new-addition) | Addition and subtraction correctly rounded in 100% of the cases tested (86% and 87% before); the addition 16% and the subtraction 23% faster than in 1982 |
 | 17 | [Tolerant comparison](routines/17-tolerant-comparison) | 40 of 40 test equalities true (26 in 1982); 32 bytes |
 | 18 | [SCREEN\$ and the UDGs](routines/18-screen-udg) | UDGs found: 0 of 21 → 21 of 21; the same 75 bytes; 12 bytes in free blocks |
@@ -32,15 +32,15 @@ Each folder in [`routines/`](routines/) has the **code** of the routine (an exce
 | 20 | [Corrections](routines/20-corrections) | 30 of the 45 cataloged entries corrected, resolved or not reproducible |
 | 21 | [Small changes of the calculator and of BEEP](routines/21-calculator-small-changes) | The dispatch of the literals 0.6% to 2.0% faster in the functions; EXCHANGE 1 byte shorter; exact semitone table; the division always registers the 34th bit |
 | 22 | [FASTOP: operators and functions in expressions](routines/22-fastop) | 259 T-states less in every operator and every function of a BASIC expression; 10 bytes in a free block, the same size in the scanner |
-| 23 | [LOOK-VARS: the variables of one letter](routines/23-look-vars) | The last of 26 variables found 22% faster; `LET z=z+1` with 26 variables 26% faster; 14 bytes in a free block |
-| 24 | [NEXT: one script of the calculator](routines/24-next) | About 1,000 T-states less in every turn of a FOR loop (7% of an empty one); the same results; the same 47 bytes as the NEXT of 1982 |
-| 25 | [NEXT-CHAR: the reading of the program](routines/25-next-char) | Every PCW benchmark 1.1% to 3.4% faster; 20 bytes (v0.2.4) |
+| 23 | [LOOK-VARS: the variables of one letter](routines/23-look-vars) | A statement with the last of 26 variables costs 30% less than in 1982, and `LET z=z+1` 33% less; 14 bytes in a free block |
+| 24 | [NEXT: one script of the calculator](routines/24-next) | About 1,000 T-states less in every turn of a FOR loop; the loops are 13% to 16% shorter than in 1982; the same 47 bytes as the NEXT of 1982 |
+| 25 | [NEXT-CHAR: the reading of the program](routines/25-next-char) | A letter, a digit or a sign is read in 73 T-states instead of 130; 20 bytes |
 
 Times are T-states at 3.5 MHz measured in the emulator; "ulp" is one unit in the last place of the 32-bit mantissa.
 
 ## The PCW benchmarks
 
-The eight BASIC programs that *Personal Computer World* ran on every computer it reviewed, run on this ROM (v0.2.4, in the emulator) and set beside the published times of the machines of the time. The mean of the eight, in seconds (lower is better), and the mean of the seven tests that every machine ran (benchmarks 1 to 7):
+The eight BASIC programs that *Personal Computer World* ran on every computer it reviewed, run on this ROM (in the emulator) and set beside the published times of the machines of the time. The mean of the eight, in seconds (lower is better), and the mean of the seven tests that every machine ran (benchmarks 1 to 7):
 
 | Machine | Mean of 8 | Mean of 1 to 7 |
 |---|---|---|
@@ -49,7 +49,7 @@ The eight BASIC programs that *Personal Computer World* ran on every computer it
 | Sinclair ZX80 | 14.6* | 14.6 |
 | ACT Apricot | 16.7 | 14.2 |
 | Memotech MTX-500 | 19.3 | 15.6 |
-| **ZX48K HSP v0.2.4 (this ROM)** | **27.3** | **23.5** |
+| **ZX48K HSP (this ROM)** | **27.3** | **23.5** |
 | Atari 800XL | 25.7* | 25.7 |
 | Commodore 64 | 33.1 | 20.8 |
 | Sinclair ZX81, fast mode | 42.8 | 25.8 |
@@ -57,7 +57,7 @@ The eight BASIC programs that *Personal Computer World* ran on every computer it
 | Casio CFX-9850G calculator | 65.3 | 58.1 |
 | HP 39g+ calculator | 71.7 | 70.3 |
 
-\* No result for benchmark 8 (the ZX80 has no floating point; the Atari was not tested), so its mean is of seven tests: on those seven this ROM has 23.5 s and the Atari 25.7 s, and the Atari is placed behind it. The times of the ROM are from an emulator without the contention of the ULA: with the 1982 ROM the same method gives a mean 3.2% below the published one. The programs, the times of each test and the comparison are in section 18.9.4 of the manual.
+\* No result for benchmark 8 (the ZX80 has no floating point; the Atari was not tested), so its mean is of seven tests: on those seven this ROM has 23.5 s and the Atari 25.7 s, and the Atari is placed behind it. The times of the ROM are from an emulator without the contention of the ULA: with the 1982 ROM the same method gives a mean 3.2% below the published one. The programs, the times of each test and the comparison are in section 18.6.4 of the manual.
 
 ![The mean of the eight PCW benchmarks](images/manual/ch18_pcw.png)
 
@@ -73,7 +73,7 @@ The seven tests that every machine ran, with the processor of each one. This ROM
 | Sinclair ZX80* | Z80A, 3.5 MHz | 1.5 | 4.7 | 9.2 | 9.0 | 12.7 | 25.9 | 39.2 | 14.6 |
 | Memotech MTX-500 | Z80A, 4 MHz | 1.6 | 4.8 | 11.3 | 11.0 | 13.2 | 23.9 | 43.3 | 15.6 |
 | Commodore 64 | 6510, 1 MHz | 1.2 | 9.3 | 17.6 | 19.5 | 21.0 | 29.5 | 47.5 | 20.8 |
-| **ZX48K HSP v0.2.4 (this ROM)** | **Z80A, 3.5 MHz** | **3.7** | **6.3** | **15.9** | **15.1** | **18.0** | **43.0** | **62.1** | **23.5** |
+| **ZX48K HSP (this ROM)** | **Z80A, 3.5 MHz** | **3.7** | **6.3** | **15.9** | **15.1** | **18.0** | **43.0** | **62.1** | **23.5** |
 | Atari 800XL* | 6502, 2 MHz | 2.2 | 7.3 | 19.7 | 24.1 | 26.3 | 40.3 | 60.1 | 25.7 |
 | Sinclair ZX81, fast mode | Z80A, 3.5 MHz | 4.5 | 6.9 | 16.4 | 15.8 | 18.6 | 49.7 | 68.5 | 25.8 |
 | Spectrum 48K, ROM of 1982 | Z80A, 3.5 MHz | 4.4 | 8.2 | 20.0 | 19.2 | 23.1 | 53.4 | 77.6 | 29.4 |
@@ -92,7 +92,7 @@ sjasmplus --lst=zxrom.lst rom.asm
 
 ## Credits
 
-- Random numbers: sn3j (Germany), whose faster RND that keeps the sequence of 1982 is the idea of this RND (thread “ZX original RND number generator, sped up” on the Spectrum Computing forum, t=8510); Dr. Andy Wright (SAM Coupé ROM v3.0), who in 2008 allowed all his SAM Coupé ROMs to be freely redistributed, for the reduction modulo 65537 of the first version.
+- Random numbers: sn3j (Germany), whose faster RND that keeps the sequence of 1982 is the idea of this RND (thread “ZX original RND number generator, sped up” on the Spectrum Computing forum, t=8510); Dr. Andy Wright (SAM Coupé ROM v3.0), who in 2008 allowed all his SAM Coupé ROMs to be freely redistributed, for the reduction modulo 65537.
 - Square root: Júlia Helena Pimenta Ferreira (the progression of sums of consecutive odd numbers, formalized by her teacher Frederico Ferreira as the “Regressão de Júlia”); the Newton-Raphson step is the classic method, as in the Jupiter Ace manual (Steve Vickers) and in the Looking Glass ROM of Geoff Wearmouth.
 - Decimal literals: Geoff Wearmouth (author of the Gosh Wonderful ROM, GW03, and of the Looking Glass ROM, LG18): the `DIVISOR` routine (10^f) on which the new conversion relies.
 - Editor keys and SCREEN\$ with the UDGs: Andrew Owen (OpenSE BASIC, GPL v2): the key assignments SYMBOL SHIFT + Q, E, W (LOAD, RUN, CODE), the symbols of the digit keys in extended mode and the idea of the UDGs in SCREEN\$; only the behavior was adopted, the code is new.

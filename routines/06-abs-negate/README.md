@@ -27,11 +27,7 @@ The routines ABS and NEGATE were rewritten in the same 40-byte slot and now take
 - A small integer is negated as a 24-bit two’s complement number of its three bytes, with no INT-FETCH, INT-STORE, push or pop. Zero stays zero by itself.
 - ABS tests the sign and, if it is set, continues into NEGATE. Clearing bit 7 would be enough only for floats: in a small integer the sign byte is \$FF or \$00, so ABS checks the format first.
 
-### 15.3 In the ROM
-
-The routines take 38 bytes, 4 of them free. ABS is a 2-byte jump to its body, which sits after NEGATE so that NEGATE keeps its entry point. B and C are no longer changed; HL and DE are preserved as before. SUBTRACT calls NEGATE, and the calculator literals negate (\$1B) and abs (\$2A) are the unary minus and ABS of BASIC.
-
-### 15.4 Results
+### 15.3 Results
 
 Table 15.1 — Time of the routines, called directly (T-states, mean of 40 values), 1982 code and new code.
 

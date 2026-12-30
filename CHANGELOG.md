@@ -2,14 +2,10 @@
 
 ## v0.2.4
 
-- Multiplication: `MUL_PH` does two steps in every turn of its loop (41 bytes, 23 before): 52 T-states less in every call and 208 in every multiplication (4,838 → 4,630 T-states, 4.3%, the same arguments in both ROMs), the functions 1.8% to 2.9% faster (`SIN` 73,214 → 71,078, `TAN` 120,936 → 117,508, `EXP` 78,008 → 75,824, `LN` 62,201 → 60,785, `x^y` 147,790 → 143,908, `x^n` 3.3% to 3.7%, a 9-digit decimal literal 1.4%). The results are the same, bit by bit, in all the arguments tried.
-- NEXT-CHAR: RST 20 is a JP to `NCF` (20 bytes) that decides at once the characters of `$21` or more, without SKIP-OVER. Every PCW benchmark 1.1% to 3.4% faster. GET-CHAR, TEST-CHAR (`$001C`), CH-ADD+1 and SKIP-OVER are as in 1982; the same test in GET-CHAR (14 bytes) gave 0.65% more and was not adopted.
-- The spare area (`$386E` to `$3CFE`) rearranged with a program that tried over 200 million orders: 10 jumps to the routine that follows removed, 8 jumps of 3 bytes made 2, two jumps that share the jump of another routine (`FOP_FULL`, `DEC_FRAC`); the area is full, and the 3 free bytes of v0.2.3 are used. The addition 10 T-states and the subtraction 13 shorter. Free space in the ROM: 60 bytes in 25 blocks, the largest of 8.
-- PCW benchmarks, mean of the eight: 27.3 s (v0.2.3: 28.0 s, -2.6%; 1982 ROM, published: 55.6 s). The seven tests that every machine ran: 23.5 s, against the Atari 800XL 25.7 s; the table with the processors and the figure of the Z80 machines are in the README and in section 18.9.5 of the manual. Creative Computing 27.4 s (v0.2.3: 28.0 s), Rugg and Feldman, test 8, 50.6 s (52.1 s). FOR loops about 230 T-states less in every turn, the variables 2% to 4% less.
-- Tested against v0.2.3: `MUL_PH` 20,000 random inputs (all registers, alternate set and flags); GET-CHAR, TEST-CHAR and NEXT-CHAR 3,000 sequences each; the symbol gate 2,048 cases; `TK_LET`, `TK_ALNUM`, `RND_MUL75`, `FAST_SF`, `FAST_OP`; 31 BASIC programs with the same screen, program and variables; the operations of Table 16.1 with 100 to 300 arguments each, the same results bit by bit. The ROM differs from v0.2.3 outside the spare area only in the addresses of the calls and jumps into it and in the JP at `$0020`.
-- The manual: chapter 16 rewritten (section 16.5 and Table 16.1), the times of Tables 7.1, 9.1, 10.1, 11.1, 14.1, 18.1, 18.4 and 18.8 and their figures, new Tables 18.3e and 18.12, Figures 18.3a and 18.7, Appendix D (the map of the spare area), chapter 22. Two figures of times from before were not those of the ROM and are corrected: ASN and ACS near ±1 in Table 14.1 (125,000 and 128,000 T-states, not 91,175 and 77,043) and the SIN of Table 18.4.
-- The repository: the folder `25-next-char`, the READMEs of the chapters changed, the PCW section.
-
+- Multiplication: `MUL_PH` does two steps in every turn of its loop (41 bytes): 208 T-states less in every multiplication, and 1.8% to 2.9% less in the functions. The results are the same, bit by bit.
+- NEXT-CHAR: RST 20 is a JP to `NCF` (20 bytes) that decides at once the characters of `$21` or more: 57 T-states less for every letter, digit or sign that the interpreter reads. GET-CHAR and TEST-CHAR are as in 1982.
+- The spare area (`$386E` to `$3CFE`) in a new order: it is full, and the ROM has 60 free bytes in 25 blocks.
+- The manual: the small improvements of the interpreter and of the calculator are in one chapter (21), the chapter 18 is shorter, the PCW benchmarks have the seven tests and the Z80 machines, the sections *In the ROM* and the Appendix D are gone or shorter, and the character set is the last appendix.
 
 ## v0.2.3
 

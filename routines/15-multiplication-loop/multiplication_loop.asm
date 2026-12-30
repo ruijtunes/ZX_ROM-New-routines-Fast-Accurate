@@ -38,7 +38,7 @@ MUL_LOOP:
 
 
 ; MUL_PH: the 8 steps of the multiplication with the byte of the multiplier that is in A (the carry is its bit 0), in four turns of
-; two steps (v0.2.4; the loop of v0.2.2 had eight turns of one step: 23 bytes, and 52 T-states more in every call).
+; two steps (41 bytes; the 8 turns of one step would take 23 bytes and 52 T-states more in every call).
 ; In every step: if the carry is set, the multiplicand is added to the product; the product is shifted right,
 ; and its lowest bit goes into A, which gives the carry of the next step. At the end A holds the 8 low bits.
 ; The multiplication calls MUL_PH four times, so the saving is 208 T-states in every multiplication, whatever the numbers. 41 bytes.

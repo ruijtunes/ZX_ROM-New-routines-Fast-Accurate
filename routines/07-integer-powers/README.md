@@ -15,11 +15,7 @@ Write n in binary. Start with r = x for the leading 1; for each following bit, s
 
 The routine reads the exponent with INT-FETCH, walks the bits of n with ADD A,A and a sentinel bit, keeps x in calculator memory 0 and, for a negative n, ends with a division 1/r. The limit of 64 comes from accuracy: each squaring doubles the error accumulated so far, so above 64 the 1982 LN/EXP route is the more accurate one.
 
-## 7.3 In the ROM
-
-The table entry of the literal \$06 (to-power) points to IPOW (84 bytes). The 1982 TO-POWER routine is untouched and can still be reached. IPOW changes AF, BC, DE, HL and calculator memory 0. Overflow gives report 6, underflow gives 0, 0⁰ is 1, and (−2)^0.5 still gives report A. A floating-point exponent that is exactly 0.5 is handled by IPW_FL (20 bytes of the 84): it deletes Y and jumps to SQR, so that X^0.5 is SQR X.
-
-## 7.4 Results
+## 7.3 Results
 
 Table 7.1 — x^n in the 1982 ROM and in the new ROM: time (T-states) / mean error / maximum error (ulp). 45 random bases and exponents per row; x between 0.8 and 2 for \|n\| ≤ 8 and between 0.9 and 1.3 above.
 
