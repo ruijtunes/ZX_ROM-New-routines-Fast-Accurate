@@ -8,7 +8,7 @@
 - Free space: 63 bytes in 27 blocks, the largest of 8 (`$188C` to `$1893`).
 - Tested against v0.2.2: 45 FOR loops (25 with whole numbers, 20 with decimal limits and steps, negative steps, limits of 16 bits, loops that do not run), the errors 1 and 2 of NEXT, nested loops, a loop left with GO TO, a body that changes the variable, NEXT as a command and a line with NEXT entered; 4 programs with variables of one and of several letters, strings, arrays and FOR variables: the same screen and the same variables at every step. The ROM differs from v0.2.2 in 43 bytes (`$1DBD`–`$1DD7`, `$292C`–`$292D`, `$3704`–`$3711`).
 - The manual: chapter 18 measured again with this ROM, with two new subsections (the search for the variables and NEXT) and the PCW benchmarks (18.9.4); Appendix D updated.
-- File: `rom/v0.2.3/ZX48k_HSP.rom` (and the release), 16,384 bytes, SHA-256 26892d9baad033c167d89e78ec188dafce132c90452658ebf71f6fda3fd5c6fd.
+- File: ZX48k_HSP.rom, 16,384 bytes, SHA-256 26892d9baad033c167d89e78ec188dafce132c90452658ebf71f6fda3fd5c6fd.
 
 ## v0.2.2
 
