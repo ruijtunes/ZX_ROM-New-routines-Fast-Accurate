@@ -1,18 +1,18 @@
 # Visual comparisons: 1982 ROM against the new ROM
 
-The GIFs were recorded with release 0.1 of the ROM (the ones with SIN, COS or TAN take about 1% to 5% longer in release 0.2, see the changelog); the charts show release 0.2.
+The GIFs and the charts were made with release 0.2.5 of the ROM.
 
-Each GIF runs the same BASIC program on the 1982 ROM (left) and on the new ROM (right), in an emulator (BORDER 0, PAPER 0, INK 7) at 3.5 MHz without the contention of the ULA (which adds about 4.5% on real hardware). The clock is real time. In every program the final picture is identical pixel for pixel and colour for colour, except in the circles, where the new CIRCLE is more accurate and a few pixels differ.
+Each GIF runs the same BASIC program on the 1982 ROM (left) and on the new ROM (right), in an emulator (BORDER 0, PAPER 0, INK 7) at 3.5 MHz without the contention of the ULA (which adds about 4.5% on real hardware). The clock counts the T-states of the emulated Z80 (the times are those of the manual). In every program the final picture is identical pixel for pixel and colour for colour, except in the circles, where the 1982 CIRCLE is less accurate (up to more than one pixel from the ideal circle, against never more than 0.50 in the new one) and about 1,700 pixels of the 12 circles differ.
 
 | GIF | What it shows | 1982 ROM | New ROM | Faster |
 |---|---|---|---|---|
-| [`race_sqr.gif`](race_sqr.gif) | SQR | 21.6 s | 3.6 s | 5.9x |
-| [`race_powers.gif`](race_powers.gif) | Powers | 17.3 s | 2.8 s | 6.2x |
-| [`race_rnd_plot.gif`](race_rnd_plot.gif) | RND and PLOT | 22.2 s | 6.0 s | 3.7x |
-| [`race_exp_ln_tan.gif`](race_exp_ln_tan.gif) | EXP, LN and TAN | 29.8 s | 14.7 s | 2.0x |
-| [`race_chaos.gif`](race_chaos.gif) | RND and PLOT: the chaos game | 22.4 s | 13.4 s | 1.7x |
-| [`race_circles.gif`](race_circles.gif) | CIRCLE, SIN and COS | 14.5 s | 1.7 s | 8.6x |
-| [`race_wave.gif`](race_wave.gif) | PLOT, SIN and COS | 19.1 s | 9.9 s | 1.9x |
+| [`race_sqr.gif`](race_sqr.gif) | SQR | 15.4 s | 2.5 s | 6.3x |
+| [`race_powers.gif`](race_powers.gif) | Powers | 12.3 s | 1.9 s | 6.6x |
+| [`race_rnd_plot.gif`](race_rnd_plot.gif) | RND and PLOT | 15.9 s | 3.9 s | 4.1x |
+| [`race_exp_ln_tan.gif`](race_exp_ln_tan.gif) | EXP, LN and TAN | 21.3 s | 9.7 s | 2.2x |
+| [`race_chaos.gif`](race_chaos.gif) | RND and PLOT: the chaos game | 16.1 s | 9.0 s | 1.8x |
+| [`race_circles.gif`](race_circles.gif) | CIRCLE, SIN and COS | 10.4 s | 1.2 s | 8.9x |
+| [`race_wave.gif`](race_wave.gif) | PLOT, SIN and COS | 13.6 s | 7.0 s | 2.0x |
 
 The gain depends on how much of the time of a program is spent in the mathematical routines: the chaos game spends most of it in the BASIC interpreter (arrays, LET, divisions), which this ROM does not speed up, so it gains the least.
 
