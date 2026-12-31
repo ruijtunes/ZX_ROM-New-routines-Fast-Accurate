@@ -7,7 +7,7 @@
 ; assembles inside the ROM source (sjasmplus).
 ; ---------------------------------------------------------------------------
 
-; THE LOOP OF THE MULTIPLICATION, ONE BYTE OF THE MULTIPLIER AT A TIME  (Chapter 18)
+; THE LOOP OF THE MULTIPLICATION, ONE BYTE OF THE MULTIPLIER AT A TIME  (Chapter 16)
 ;   The registers are as for the old loop: HL, HL' = 0 (the high half of the product), DE, DE' = the multiplicand,
 ;   A, C, C', B' = the multiplier (the lowest byte in A), the carry is clear. The old loop shifted the four bytes of
 ;   the multiplier, which received the low half of the product, in every one of the 33 steps. Here only the byte
@@ -37,12 +37,26 @@ MUL_LOOP:
 	DEFB	$FF
 
 
-; MUL_PH: the 8 steps of the multiplication with the byte of the multiplier that is in A (the carry is its bit 0), in four turns of
-; two steps (41 bytes; the 8 turns of one step would take 23 bytes and 52 T-states more in every call).
+; MUL_PH: 8 steps of the multiplication with the byte of the multiplier that is in A (the carry is its bit 0).
 ; In every step: if the carry is set, the multiplicand is added to the product; the product is shifted right,
 ; and its lowest bit goes into A, which gives the carry of the next step. At the end A holds the 8 low bits.
-; The multiplication calls MUL_PH four times, so the saving is 208 T-states in every multiplication, whatever the numbers. 41 bytes.
+; MUL_PH: the 8 steps of a byte of the multiplier, in four turns of two steps. A byte that is zero adds nothing: the accumulator is shifted right by 8 bits at once.
 MUL_PH:
+	adc	a, a			; A = the byte of the multiplier shifted right and the carry = its bit 0: 2A + carry = the byte, and Z if it is zero
+	rra				; A and the carry as they were; Z is kept
+	jr	nz, MUL_PHR
+	ld	a, l			; a zero byte: the 40 bits H'L'HLA are shifted right by 8 (A = L, L = H, H = L', L' = H', H' = 0)
+	ld	l, h
+	push	af			; the new A (old L) waits on the stack
+	exx
+	ld	a, l
+	ld	l, h
+	ld	h, 0
+	exx
+	ld	h, a			; H = the old L'
+	pop	af
+	ret
+MUL_PHR:
 	ld	b, $04
 MUL_PHL:
 	jr	nc, MUL_PH1

@@ -5,7 +5,7 @@
 
 ## Summary
 
-LN takes about 63,500 T-states instead of 229,000, 72% less, with the same mean error as the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 145,000 T-states instead of 377,000.
+LN takes about 61,800 T-states instead of 229,000, 73% less, with the same mean error as the 1982 routine. The general power x^y, which is EXP(y · LN x), takes about 140,000 T-states instead of 377,000.
 
 ## Result
 
@@ -34,9 +34,9 @@ Table 10.1 — LN and x^y in the 1982 ROM and in the new ROM. Errors in ulp (LN,
 
 | **Operation**     | **1982 time** | **New time** | **1982 error mean / max** | **New error mean / max** |
 |-------------------|---------------|--------------|---------------------------|--------------------------|
-| LN, 10⁻³⁰ to 10³⁰ | 228,648       | 63,207       | 0.40 / 1.24               | 0.40 / 1.84              |
-| LN, 0.5 to 2      | 227,539       | 61,256       | 0.23 / 1.12               | 0.25 / 1.12              |
-| x^y               | 377,276       | 144,550      | 1.93 / 13.8               | 1.74 / 11.8              |
+| LN, 10⁻³⁰ to 10³⁰ | 228,648       | 61,508       | 0.40 / 1.24               | 0.40 / 1.84              |
+| LN, 0.5 to 2      | 227,539       | 60,202       | 0.23 / 1.12               | 0.25 / 1.12              |
+| x^y               | 377,276       | 139,964      | 1.93 / 13.8               | 1.74 / 11.8              |
 
 The mean error of LN is that of 1982 (0.40 ulp) and so is its error for all the arguments tested but one: the gain is time. The exception is x = 1.1066, where ln x is only 0.10 and one ulp is very small: the error is 1.84 ulp there (0.84 in 1982), which is 0.12 units of 2⁻³² in absolute terms, as in the row for 0.5 to 2. Figure 9.1 (right) shows the errors of both routines. The error of x^y is dominated by the rounding of the product y · LN x, whatever the accuracy of EXP. Verification: 2,000 arguments with 32 significant bits and seventeen special values (1, 0.5, 2, e, 10, 10⁻³⁸, 10³⁸ and the points around 3/4 and 1.5) were compared with the exact value.
 

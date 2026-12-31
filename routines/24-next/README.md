@@ -10,24 +10,24 @@ In 1982 every turn of a FOR loop ran two scripts of the calculator: NEXT added t
 
 ## Result
 
-- The new NEXT saves about 1,000 T-states in every turn of a FOR loop, and the faster reading of the program (NEXT-CHAR) about 230 more: an empty loop takes 13,043 T-states per turn against 15,115 in 1982 (13.7% less), and the five loops of Table 21.3 are 13% to 16% shorter.
+- The new NEXT saves about 1,000 T-states in every turn of a FOR loop, and the faster reading of the program (NEXT-CHAR, `SYNTAX-Z` and `ALPHANUM`) about 360 more: an empty loop takes 12,911 T-states per turn against 15,115 in 1982 (14.6% less), and the five loops of Table 21.3 are 14% to 18% shorter.
 - The whole NEXT, with `NEXT_ADD`, takes the 47 bytes of the NEXT of 1982 (`$1DAB` to `$1DD9`); REPORT-1 is still at `$1DD8` and NEXT-LOOP at `$1DDA`. No free byte was used.
 
 ## The manual: section 21.6, FOR loops: one script of the calculator in NEXT
 
 In 1982 every turn of a FOR loop ran two scripts of the calculator. NEXT added the step to the variable (get-mem-0, get-mem-2, addition, st-mem-0, delete) and then called NEXT-LOOP, which fetched the limit and the new value again and compared them (get-mem-1, get-mem-0, get-mem-2, less-0, jump-true, exchange, subtract, greater-0, jump-true). Every entry into the calculator has a cost of its own (RST 28, the dispatch of each literal, end-calc), and the second script repeated two of the fetches of the first. NEXT now calls `NEXT_ADD` (8 bytes), a script that fetches the limit, the value and the step once, adds, stores the sum and goes on inside NEXT-LOOP, at its get-mem-2, with the limit and the new value on the stack, as NEXT-LOOP would have found them (the literal jump goes to the label `NEXT_LOOP_S2`). NEXT-LOOP is the same as in 1982 and FOR still calls it, to test the first iteration; its AND A / RET and SCF / RET return to the CALL of NEXT. The address of the value is kept on the stack, in place of being read again from MEM after the test: that is the byte that makes the whole NEXT, with `NEXT_ADD`, take 47 bytes, as many as the NEXT of 1982 (`\$1DAB` to `\$1DD9`), and no address changed. The sum is the same and it is rounded in the same way, so the loops with decimal limits and steps are as exact as in 1982.
 
-Verification: 25 loops with whole numbers and 20 with decimal limits and steps (negative steps, limits of 16 bits, loops that do not run at all), the two errors of NEXT (1, NEXT without FOR, and 2, Variable not found), nested loops, a loop that is left with GO TO, a body that changes the variable, NEXT typed as a command and a line with NEXT entered, give the same screen and the same variables as the NEXT of 1982. Table 21.3 gives the time of one turn of five loops in the 1982 ROM and in this one, and Figure 21.2 shows it. The new NEXT saves about 1,000 T-states in every turn, whatever the loop, and the faster reading of the program (Section 21.7) about 230 more; in the nested loops the shorter search for the variables of the inner statement (Section 21.5) adds to them. The five programs are: (1) 10 FOR k=1 TO 1000, 20 NEXT k; (2) 10 FOR k=1000 TO 1 STEP -1, 20 NEXT k; (3) 10 FOR k=0 TO 99.95 STEP .1, 20 NEXT k; (4) 5 LET n=2000, 10 FOR k=1 TO n/2, 20 NEXT k; (5) 10 LET s=0, 20 FOR j=1 TO 30, 30 FOR k=1 TO 30, 40 LET s=s+1, 50 NEXT k, 60 NEXT j (900 turns of the inner loop).
+Verification: 25 loops with whole numbers and 20 with decimal limits and steps (negative steps, limits of 16 bits, loops that do not run at all), the two errors of NEXT (1, NEXT without FOR, and 2, Variable not found), nested loops, a loop that is left with GO TO, a body that changes the variable, NEXT typed as a command and a line with NEXT entered, give the same screen and the same variables as the NEXT of 1982. Table 21.3 gives the time of one turn of five loops in the 1982 ROM and in this one, and Figure 21.2 shows it. The new NEXT saves about 1,000 T-states in every turn, whatever the loop, and the faster reading of the program (Sections 21.7 to 21.9) about 360 more; in the nested loops the shorter search for the variables of the inner statement (Section 21.5) adds to them. The five programs are: (1) 10 FOR k=1 TO 1000, 20 NEXT k; (2) 10 FOR k=1000 TO 1 STEP -1, 20 NEXT k; (3) 10 FOR k=0 TO 99.95 STEP .1, 20 NEXT k; (4) 5 LET n=2000, 10 FOR k=1 TO n/2, 20 NEXT k; (5) 10 LET s=0, 20 FOR j=1 TO 30, 30 FOR k=1 TO 30, 40 LET s=s+1, 50 NEXT k, 60 NEXT j (900 turns of the inner loop).
 
 *Table 21.3 — The time of one turn of five FOR loops, in the 1982 ROM and in this one (T-states: the time of the program divided by the number of turns; measured in the emulator).*
 
 | **Loop** | **1982 ROM** | **This ROM** | **Saved** |
 |---|---|---|---|
-| empty loop, FOR k=1 TO 1000 | 15,115 | 13,043 | 13.7% |
-| countdown, FOR k=1000 TO 1 STEP -1 | 15,327 | 13,278 | 13.4% |
-| step of 0.1, FOR k=0 TO 99.95 STEP .1 | 18,673 | 15,873 | 15.0% |
-| limit n/2, FOR k=1 TO n/2 (n=2000) | 17,145 | 14,848 | 13.4% |
-| two nested loops of 30, LET s=s+1 inside | 27,992 | 23,420 | 16.3% |
+| empty loop, FOR k=1 TO 1000 | 15,115 | 12,911 | 14.6% |
+| countdown, FOR k=1000 TO 1 STEP -1 | 15,327 | 13,147 | 14.2% |
+| step of 0.1, FOR k=0 TO 99.95 STEP .1 | 18,673 | 15,742 | 15.7% |
+| limit n/2, FOR k=1 TO n/2 (n=2000) | 17,145 | 14,716 | 14.2% |
+| two nested loops of 30, LET s=s+1 inside | 27,992 | 22,926 | 18.1% |
 
 ![](images/ch21_loops.png)
 

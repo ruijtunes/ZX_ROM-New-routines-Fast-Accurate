@@ -22,10 +22,10 @@ Table 8.1 — RND in the 1982 ROM and in the new ROM (T-states, emulator; the fu
 | **Operation**           | **1982 ROM** | **New ROM** | **Faster** |
 |-------------------------|--------------|-------------|------------|
 | The function RND        | 46,996       | 1,460       | 32.2×      |
-| LET A=RND               | 53,322       | 7,317       | 7.3×       |
-| FOR loop with LET A=RND | 68,373       | 21,524      | 3.2×       |
+| LET A=RND               | 53,349       | 6,957       | 7.7×       |
+| FOR loop with LET A=RND | 68,465       | 19,870      | 3.4×       |
 
-The new RND costs about as much as reading a variable: LET A=I takes 6,799 T-states in this ROM and 7,902 in the 1982 ROM. Verification: for the 65,536 seeds the routine gives the new seed (75·(X + 1) mod 65537) − 1 and the five bytes that the 1982 routine leaves on the stack, and the two ROMs were compared on 1,509 seeds, among them 0, 1, 74, 253, 65,534 and 65,535, with no difference; the recurrence started at 0 visits 65,536 distinct states and returns to 0. The game Moria (Severn Software, 1983) generates the same labyrinth, room by room, in the two ROMs (see below).
+The new RND costs about as much as reading a variable: LET A=I takes 6,368 T-states in this ROM and 7,983 in the 1982 ROM. Verification: for the 65,536 seeds the routine gives the new seed (75·(X + 1) mod 65537) − 1 and the five bytes that the 1982 routine leaves on the stack, and the two ROMs were compared on 1,509 seeds, among them 0, 1, 74, 253, 65,534 and 65,535, with no difference; the recurrence started at 0 visits 65,536 distinct states and returns to 0. The game Moria (Severn Software, 1983) generates the same labyrinth, room by room, in the two ROMs (see below).
 
 A program that calls RND without RANDOMIZE always gets the same numbers: the ROM starts with SEED = 0 (measured in the 1982 ROM from a reset, with three different contents of the RAM), and the program depends on the sequence without knowing it. The example is the game Moria (Severn Software, 1983), written in BASIC. When it starts it generates a labyrinth of 6 × 6 × 6 rooms with 250 random placements of monsters and objects, the stairs, the warps, the Ring and the exit, all with RND and with no RANDOMIZE, so that in the 1982 ROM the first labyrinth after loading the game is always the same: the Ring on floor 3, room (3, 3), and the exit on floor 4, room (6, 2). The same happens to any program that relies on the seed of the start, or on RANDOMIZE n to repeat a sequence. That is why this RND keeps the sequence of 1982 for every seed: the 216 rooms of Moria are the same in the two ROMs, and so is the seed at the end of the generation.
 

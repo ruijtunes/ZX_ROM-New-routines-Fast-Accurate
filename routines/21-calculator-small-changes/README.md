@@ -1,7 +1,7 @@
 # Small changes of the calculator and of BEEP
 
 **Replaces:** EXCHANGE, STR-&-NO, the semitone table of BEEP, the dispatch of the calculator and the end of the loop of the division  
-**Manual:** section 21.8 of the *New ZX Spectrum ROM Reference Manual*; this page has the detail.
+**Manual:** section 21.10 of the *New ZX Spectrum ROM Reference Manual*; this page has the detail.
 
 *Kind: improvement.*
 

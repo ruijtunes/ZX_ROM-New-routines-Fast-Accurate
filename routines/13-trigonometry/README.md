@@ -18,7 +18,7 @@ SIN is 2.0 times faster, COS 2.1 times, TAN 2.5 times, ATN 2.8 to 3.0 times, and
 
 ### 14.1 What it does
 
-SIN is 2.0 times faster, COS 2.1 times, TAN 2.5 times, ATN 2.8 to 3.0 times, and ASN and ACS 4.7 to 5.9 times faster than in the 1982 ROM, with the same entry points. SIN and COS have an absolute error of about one unit of the last bit for angles up to 100,000 radians (up to 80,000 units in 1982), and near their zeros the relative error stays at 1.3 to 3.6 units whatever the angle (1982: up to 758 million units, 14.4); ASN and ACS are far more accurate near ±1 (maximum error 2 units instead of 160), SIN and COS give an exact zero at the multiples of π/2, and ATN 1 is exactly π/4.
+SIN is 2.1 times faster, COS 2.2 times, TAN 2.6 times, ATN 2.8 to 3.0 times, and ASN and ACS 4.7 to 5.9 times faster than in the 1982 ROM, with the same entry points. SIN and COS have an absolute error of about one unit of the last bit for angles up to 100,000 radians (up to 80,000 units in 1982), and near their zeros the relative error stays at 1.3 to 3.6 units whatever the angle (1982: up to 758 million units, 14.4); ASN and ACS are far more accurate near ±1 (maximum error 2 units instead of 160), SIN and COS give an exact zero at the multiples of π/2, and ATN 1 is exactly π/4.
 
 ### 14.2 How it works
 
@@ -35,15 +35,15 @@ Table 14.1 — The six functions in the 1982 ROM and in the new ROM: mean time (
 
 | **Function and range**     | **1982 time** | **New time** | **Speed** | **1982 error mean / max** | **New error mean / max** |
 |----------------------------|---------------|--------------|-----------|---------------------------|--------------------------|
-| SIN, \|x\| ≤ 10            | 144,301       | 71,447       | 2.0×      | 2.20 / 11.5               | 0.23 / 1.0               |
-| COS, \|x\| ≤ 10            | 150,822       | 71,455       | 2.1×      | 2.61 / 10.3               | 0.22 / 0.8               |
-| TAN, \|x\| ≤ 10 (relative) | 302,826       | 119,099      | 2.5×      | 12.70 / 116.6             | 0.67 / 2.7               |
-| ATN, \|x\| ≤ 1             | 199,965       | 70,758       | 2.8×      | 0.26 / 0.9                | 0.23 / 0.8               |
+| SIN, \|x\| ≤ 10            | 144,301       | 67,481       | 2.1×      | 2.20 / 11.5               | 0.23 / 1.0               |
+| COS, \|x\| ≤ 10            | 150,822       | 67,610       | 2.2×      | 2.61 / 10.3               | 0.22 / 0.8               |
+| TAN, \|x\| ≤ 10 (relative) | 302,826       | 114,812      | 2.6×      | 12.70 / 116.6             | 0.67 / 2.7               |
+| ATN, \|x\| ≤ 1             | 199,965       | 70,494       | 2.8×      | 0.26 / 0.9                | 0.23 / 0.8               |
 | ATN, 1 \< \|x\| ≤ 50       | 214,491       | 72,065       | 3.0×      | 0.56 / 1.2                | 0.54 / 1.2               |
-| ASN, \|x\| ≤ 1             | 609,619       | 103,664      | 5.9×      | 0.67 / 6.9                | 0.39 / 1.7               |
-| ASN, near ±1               | 595,433       | 122,494       | 4.9×      | 49.94 / 160.2             | 0.71 / 2.1               |
-| ACS, \|x\| ≤ 1             | 617,015       | 106,402      | 5.8×      | 1.27 / 4.3                | 0.79 / 2.3               |
-| ACS, near ±1               | 590,598       | 126,393       | 4.7×      | 55.02 / 160.0             | 0.72 / 1.9               |
+| ASN, \|x\| ≤ 1             | 609,619       | 103,463      | 5.9×      | 0.67 / 6.9                | 0.39 / 1.7               |
+| ASN, near ±1               | 595,433       | 121,845       | 4.9×      | 49.94 / 160.2             | 0.71 / 2.1               |
+| ACS, \|x\| ≤ 1             | 617,015       | 106,185      | 5.8×      | 1.27 / 4.3                | 0.79 / 2.3               |
+| ACS, near ±1               | 590,598       | 125,771       | 4.7×      | 55.02 / 160.0             | 0.72 / 1.9               |
 
 The error no longer grows with the angle up to 102,942 radians: SIN with \|x\| up to 1,000 has a maximum error of 0.95 units and, up to 100,000, of 1.1 (1982: 977 and 81,000). Near the zeros the relative error is small too, and it does not grow with the angle: at 10⁻⁴ to 0.05 from a multiple n·π the largest is 1.3 times 2⁻³² for n = 10, 1.5 for n = 1,000 and 3.6 for n = 30,000 (1982: 51,662, 20,309,712 and 758,212,216). Above 102,942 radians the three functions give report A, Invalid argument, where the 1982 ROM gave wrong values.
 

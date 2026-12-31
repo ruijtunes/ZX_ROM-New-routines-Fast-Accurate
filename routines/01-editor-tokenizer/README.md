@@ -24,7 +24,7 @@ The new ROM has a single editor, and the old keyword mode (K) is gone. Keywords 
 
 Compared with the original ROM, listings from books and magazines can be typed as they appear, you no longer have to remember which key holds which keyword or which mode you are in, and the cursor starts every line in L instead of K.
 
-When you press ENTER a tokenizer converts every keyword in the line in one pass, whatever the capitalization. It is careful about what it touches: text inside quotes, text after REM, numbers, and longer names such as printer, print_out or print\$ stay exactly as typed, and so does anything typed as the answer to an INPUT. It is also forgiving. The space in two-word keywords is optional (GOTO becomes GO TO), FN accepts a one-letter name with no space (fna(2) is read as FN a(2)), and the spaces around each new token are removed so the line lists exactly as it does in the original ROM.
+When you press ENTER a tokenizer converts every keyword in the line in one pass, whatever the capitalization. It is careful about what it touches: text inside quotes, text after REM, numbers, and longer words such as printer, print_out or print\$ stay exactly as typed (the syntax check that follows accepts printer and refuses the other two, as it did in 1982), and so does anything typed as the answer to an INPUT. It is also forgiving. The space in two-word keywords is optional (GOTO becomes GO TO), FN accepts a one-letter name with no space (fna(2) is read as FN a(2)), and the spaces around each new token are removed so the line lists exactly as it does in the original ROM.
 
 VAL and VAL\$ tokenize their strings too, so `VAL "sqr 16"` gives 4.
 
@@ -81,6 +81,23 @@ The tokenizer makes a single pass over the line and has no table of its own: it 
 - The symbol gate (the routine that decides what a keyword from a key press becomes) has 8 pairs: AND, OR, AT, STOP, NOT, STEP, TO and THEN become the characters of the keys. A token that is not in the table (LOAD, RUN, CODE) passes through, and in graphics mode a token is swallowed: nothing is inserted and the mode does not change. It takes 28 bytes.
 - **ERR_NR.** As in the 1982 ROM, the report of the last error stays in ERR_NR (23610) while the editor waits for the next line, until ENTER is pressed, and LINE-SCAN sets it to 255. The tokenizer is not inside ED_ENTRY but in ED_POST ($38FB, 11 bytes), which MAIN-EXEC calls after the editor in place of the call of LINE-SCAN ($12B4) and which goes on to LINE-SCAN. The reason is that the editor has two ways out, which meet at the instruction after the call of ED_ENTRY: the normal one and that of ED-ENTER ($1026) when ERR_NR holds a report, which skips whatever follows a CALL EDITOR. INPUT does not need ED_POST: its line stays as it was typed.
 - Credit: the idea of typing the keywords letter by letter and tokenizing the line at ENTER, with a thin wrapper around the original editor, comes from the Looking Glass ROM and the Gosh Wonderful ROM, both by Geoff Wearmouth (the wrapper ED_ENTRY and the TOKENIZE routine of this ROM are written anew). The assignment of SYMBOL SHIFT + Q, E and W (LOAD, RUN, CODE) and the symbols of the digit keys in extended mode follow OpenSE BASIC by Andrew Owen (Source Solutions, GPL v2). Only the behavior was adopted.
+
+### 2.7 Names that are keywords
+
+Because the tokenizer works on whole words, some names that the 1982 ROM accepts cannot be typed in this editor. In the 1982 ROM a keyword came only from its key, so the letters of PRINT typed in L mode were never converted, and LET print out=5 made a variable called printout (the spaces of a name are ignored). Here a name that is a keyword (to, if), a keyword followed by digits (print2, if1) or a keyword as a separate word (print out, a print) is converted when ENTER is pressed, and the syntax check refuses the line, as it would refuse LET to=5 typed with the keyword key. This affects typing only: a program that is loaded from tape, or is already in memory, uses its names as the 1982 ROM does.
+
+| **Typed after LET** | **The editor** | **Why** |
+|---|---|---|
+| printout, printer, aprint, a1print, myif, tomato, stepper, fnord | kept as typed | the keyword is inside a longer word |
+| to, if, if1, print2, ink2 | refused | a keyword, alone or followed by digits |
+| print out, a print | refused | a keyword as a separate word |
+| print\$, print_out, pt\$ | refused | the tokenizer leaves them as typed, but they are not valid names in 1982 either |
+| p rint, pri ntout, t o, a1 p rint | kept as typed | every keyword is split with a space |
+| pri nt out, a1 print | refused | out and print are still whole words |
+
+- The way round is a space inside the keyword, because the spaces of a name are ignored. p rint o ut reads the same variable as the print out of a program typed on the 1982 ROM or loaded from tape (LET print out=5 and PRINT printout give 5 on the 1982 ROM, and the same program gives 5 here, and so does PRINT p rint o ut), and pri ntout is the same variable as printout. Every word that is a keyword has to be split: pri nt out fails because out is a keyword on its own.
+
+- The rule could not be made softer without cost. A keyword followed by a digit is the same pattern in print2 and in to10, and only the context tells them apart. If the tokenizer took every word followed by a digit for a name, print2 and if1 would be accepted, but goto10, to10, step2, print1 and list10 would stop working and sin1 would silently become a variable; it was tried and left out (Chapter 22). The Gosh Wonderful ROM of Geoff Wearmouth, which also takes keywords letter by letter, documents the same consequence (keywords should not be used as variable names), and OpenSE BASIC keeps such names only in Insert mode, with a lowercase letter in the name, where just uppercase keywords are converted.
 
 ## Code
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.5
+
+- Multiplication: `MUL_PH` skips a byte of the multiplier that is zero (57 bytes in all): 81 T-states for the byte instead of 511. SIN is 5.6% faster, EXP 4% and LN 2.7%; a multiplication of two numbers with full mantissas takes 71 T-states more (1.5%), and one whose first operand has zero bytes (`10*x`, `k*k` with a whole `k`) is up to 1.8 times faster than in 1982.
+- ALPHANUM: `CP $3A` / `JP C,ALN3` (`ALN3`, 4 bytes, in a free block): 27 to 42 T-states less in every call.
+- SYNTAX-Z in line in S-DECIMAL, S-STK-LST and V-RUN/SYN: 27 T-states less in every call, with no byte more.
+- NEXT-CHAR: `NCF` has 17 bytes (3 less): the slow path does not load HL again, which saves 16 T-states for every space or control code.
+- Free space: 36 bytes, in 21 blocks of 1 to 3. Six small routines (`SER_Z`, `ADD2_OVF`, `PO_RIGHT2`, `TK_NO`, `EXP_RED_ZERO` and the new `ALN3`) are in free blocks of the 1982 code.
+- PCW benchmarks: mean of the eight 26.4 s, of the seven 22.8 s. Creative Computing 26.9 s; Rugg and Feldman, test 8, 48.1 s.
+- The manual (142 pages): the names that are keywords (section 2.7), the zero byte in Chapter 16, sections 21.8 and 21.9, the tables and figures measured again. The repository: folders `26-syntax-z` and `27-alphanum`; the charts and the GIFs of `images/comparisons` (the ones that the posts of the forum link to) were made again with this ROM.
+- File: ZX48k_HSP.rom, 16,384 bytes, SHA-256 6e5726fa3a8dce3b40a5a32e67e01406572696cb9390319e27fff2c98f3ba0b0.
+
 ## v0.2.4
 
 - Multiplication: `MUL_PH` does two steps in every turn of its loop (41 bytes): 208 T-states less in every multiplication, and 1.8% to 2.9% less in the functions. The results are the same, bit by bit.

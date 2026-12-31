@@ -30,10 +30,10 @@ The routine receives in HL the address where the block was opened or closed and 
 | The address in the middle (7 move) | 2,251 | 1,392 |
 | The address above all the pointers (none moves) | 1,824 | 1,091 |
 | Mean of 3,000 calls with random pointers | 2,118 | 1,298 |
-| LET b$=a$+c$, two strings of 26 characters | 32,035 | 29,316 |
-| LET b$=a$ | 15,194 | 13,556 |
-| LET b$=a$(5 TO 20) | 19,583 | 17,945 |
-| LET b$=a$+"x" | 24,507 | 21,787 |
+| LET b$=a$+c$, two strings of 26 characters | 31,713 | 28,994 |
+| LET b$=a$ | 14,996 | 13,358 |
+| LET b$=a$(5 TO 20) | 19,261 | 17,623 |
+| LET b$=a$+"x" | 24,283 | 21,562 |
 
 > VERIFICATION: 3,000 calls with random pointers (some equal to the address) and with the address below, among and above the pointers, with BC positive and negative, give the same HL, DE, BC, A and fourteen pointers in the two routines. Three BASIC programs (strings with concatenation, slices, STR\$ and VAL; lines inserted and deleted, with variables and arrays; FOR loops, GOSUB and many variables) leave the same RAM after RUN, except for 5 or 6 bytes of the unused bottom of the machine stack. Nothing was tested on hardware.
 

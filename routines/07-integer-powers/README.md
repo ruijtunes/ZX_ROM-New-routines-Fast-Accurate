@@ -7,7 +7,7 @@
 
 ## 7.1 What it does
 
-The power operator ^ has a fast path, IPOW, for an integer exponent n with 1 ≤ \|n\| ≤ 64. It computes xⁿ by repeated squaring, and 1/x^\|n\| for a negative n. Positive exponents are 10 to 28 times faster and negative ones 9 to 18 times faster. Negative bases now work: (−2)^3 is −8, where the 1982 ROM gives report A. The exponent 0.5 is sent to SQR (see Chapter 6): X^0.5 is 22 times faster and its error falls from 3.0 to 1.3 units. Every other exponent goes to the general power, which computes EXP(y · LN x) in about 148,000 T-states (377,000 in 1982).
+The power operator ^ has a fast path, IPOW, for an integer exponent n with 1 ≤ \|n\| ≤ 64. It computes xⁿ by repeated squaring, and 1/x^\|n\| for a negative n. Positive exponents are 10 to 27 times faster and negative ones 9 to 17 times faster. Negative bases now work: (−2)^3 is −8, where the 1982 ROM gives report A. The exponent 0.5 is sent to SQR (see Chapter 6): X^0.5 is 22 times faster and its error falls from 3.0 to 1.3 units. Every other exponent goes to the general power, which computes EXP(y · LN x) in about 148,000 T-states (377,000 in 1982).
 
 ## 7.2 How it works
 
@@ -21,10 +21,10 @@ Table 7.1 — x^n in the 1982 ROM and in the new ROM: time (T-states) / mean err
 
 | **Exponent**  | **1982 ROM**         | **New ROM**         | **Faster** |
 |---------------|----------------------|---------------------|------------|
-| n = 1 to 8    | 376,158 / 0.9 / 3.5  | 13,652 / 0.6 / 2.6  | 27.6×      |
-| n = 9 to 64   | 377,213 / 3.6 / 13.7 | 36,377 / 5.1 / 21.0 | 10.4×      |
-| n = −1 to −8  | 382,941 / 1.5 / 6.8  | 21,943 / 0.6 / 3.9  | 17.5×      |
-| n = −9 to −64 | 382,926 / 3.0 / 15.2 | 44,504 / 3.9 / 13.6 | 8.6×       |
+| n = 1 to 8    | 376,158 / 0.9 / 3.5  | 13,816 / 0.6 / 2.6  | 27.2×      |
+| n = 9 to 64   | 377,213 / 3.6 / 13.7 | 36,871 / 5.1 / 21.0 | 10.2×      |
+| n = −1 to −8  | 382,941 / 1.5 / 6.8  | 22,127 / 0.6 / 3.9  | 17.3×      |
+| n = −9 to −64 | 382,926 / 3.0 / 15.2 | 44,999 / 3.9 / 13.6 | 8.5×       |
 
 For \|n\| ≤ 8 the new results are also more accurate. For \|n\| above 8 the error of the squares is a little larger than that of LN/EXP (Chapter 22). Verification: 694 positive and 693 negative exponents gave exact results when the result fits in 32 bits; n = 0 and \|n\| above 64 give the same bytes as the 1982 routine.
 
