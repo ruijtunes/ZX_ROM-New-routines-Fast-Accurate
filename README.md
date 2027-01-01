@@ -4,6 +4,8 @@ Faster and more accurate replacements for routines of the ZX Spectrum 48K ROM: g
 
 Each folder in [`routines/`](routines/) has the **code** of the routine (an excerpt of the ROM source) and a short **description**. The README of each folder has, below its description, the chapter of the *New ZX Spectrum ROM Reference Manual* that explains the routine (for release 0.2.5 of the ROM), and [`routines/20-corrections/faults.md`](routines/20-corrections/faults.md) has the complete list of the faults of the 1982 ROM (Appendix B of the manual). The ROM itself, ready to use, is in the [Releases](../../releases).
 
+The whole manual, 142 pages, is in this repository: [**New ZX Spectrum 48K ROM Reference Manual (PDF)**](ZX_Spectrum_48K_New_ROM_Reference_Manual.pdf).
+
 > Status: all the measurements were made in an emulator of the Z80 with the ROM in place; none was repeated on real hardware. The entry points of the 1982 ROM are kept.
 
 ## The routines
